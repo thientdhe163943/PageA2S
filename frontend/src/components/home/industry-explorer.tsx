@@ -1,0 +1,92 @@
+'use client';
+
+import { useState, useSyncExternalStore } from 'react';
+import { Icon } from '@/components/site/icons';
+import { useI18n } from '@/lib/i18n/lang-provider';
+import { Section, SectionTitle } from '@/components/site/section';
+import { industries } from '@/lib/site/industries';
+import { cn } from '@/lib/utils/cn';
+
+const DEFAULT_INDEX = 1;
+
+function subscribeHash(onChange: () => void) {
+  addEventListener('hashchange', onChange);
+  return () => removeEventListener('hashchange', onChange);
+}
+
+/** Danh sách ngành; chọn một ngành để xem ba việc cần theo dõi sát. Link `/#nganh-…` mở sẵn ngành đó. */
+export function IndustryExplorer() {
+  const { t } = useI18n();
+  const hash = useSyncExternalStore(
+    subscribeHash,
+    () => location.hash.slice(1),
+    () => '',
+  );
+  // Lựa chọn bằng tay chỉ có hiệu lực với hash lúc đó: bấm link ngành khác trên menu thì theo link mới.
+  const [picked, setPicked] = useState<{ index: number; hash: string }>();
+  const fromHash = industries.findIndex((item) => item.id === hash);
+  const active = picked?.hash === hash ? picked.index : fromHash >= 0 ? fromHash : DEFAULT_INDEX;
+  const current = industries[active]!;
+
+  return (
+    <Section
+      id="nganh-nghe"
+      innerClassName="grid grid-cols-[repeat(auto-fit,minmax(min(420px,100%),1fr))] gap-x-20 gap-y-12"
+    >
+      <div className="flex flex-col items-start gap-6">
+        <SectionTitle className="text-ink">
+          {t('Chúng tôi hiểu ngành của bạn trước khi mở sổ sách')}
+        </SectionTitle>
+        <p className="max-w-[460px] text-[19px] text-pretty text-soft">
+          {t(
+            'Mỗi ngành có loại chứng từ, cơ cấu chi phí và rủi ro thuế riêng. Công việc được sắp xếp theo đúng đặc thù đó.',
+          )}
+        </p>
+        <div
+          aria-live="polite"
+          className="mt-auto w-full max-w-[460px] border-t border-ink pt-6 max-desk:hidden"
+        >
+          <p className="mb-3 font-semibold text-gold-deep">
+            {t('{industry}: việc cần theo dõi sát', { industry: t(current.name) })}
+          </p>
+          <ul className="text-[21px] text-ink">
+            {current.points.map((point) => (
+              <li key={point}>{t(point)}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <div className="flex flex-col">
+        {industries.map(({ id, name, points }, index) => {
+          const on = index === active;
+          const pick = () => setPicked({ index, hash });
+          return (
+            <button
+              key={id}
+              id={id}
+              type="button"
+              aria-expanded={on}
+              onClick={pick}
+              onMouseEnter={pick}
+              onFocus={pick}
+              className={cn(
+                'flex min-h-[78px] scroll-mt-32 flex-col justify-center gap-2.5 border-b py-4 text-left transition-[background-color,color,padding] duration-250',
+                on ? 'border-ink bg-ink px-6 text-white' : 'border-line text-ink',
+              )}
+            >
+              <span className="flex w-full items-center justify-between gap-5 text-[clamp(23px,2.1vw,29px)] leading-snug font-light">
+                {t(name)}
+                <Icon name="arrow" className={cn('size-[22px]', on ? 'text-gold' : 'text-soft')} />
+              </span>
+              {on && (
+                <span className="text-base leading-relaxed text-pale desk:hidden">
+                  {points.map((point) => t(point)).join(' · ')}
+                </span>
+              )}
+            </button>
+          );
+        })}
+      </div>
+    </Section>
+  );
+}

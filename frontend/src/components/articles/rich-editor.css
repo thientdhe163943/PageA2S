@@ -1,0 +1,123 @@
+/* Phần chỉ có trong vùng soạn thảo. Kiểu chữ của nội dung dùng chung ở `app/article-body.css`. */
+.rich-editor .ProseMirror {
+  min-height: 460px;
+  padding: 28px clamp(16px, 4cqi, 40px) 64px;
+  outline: 0;
+}
+/* Khung nét đứt để thấy ranh giới cột và ô bảng trong lúc soạn. */
+.rich-editor .article-column {
+  min-height: 60px;
+  padding: 12px;
+  outline: 1px dashed var(--color-line);
+}
+.rich-editor :is(td, th) {
+  position: relative;
+  outline: 1px dashed var(--color-line);
+  outline-offset: -1px;
+}
+.rich-editor .selectedCell {
+  background: #dbe7f5;
+}
+.rich-editor .ProseMirror-selectednode:is(hr, .article-callout, .article-columns) {
+  outline: 2px solid var(--color-gold);
+}
+.rich-editor :is(td, th) > p:first-child {
+  margin: 0;
+}
+
+.re-frame {
+  position: relative;
+}
+.re-frame[data-selected] {
+  outline: 2px solid var(--color-gold-deep);
+}
+.re-frame iframe {
+  pointer-events: none; /* bấm vào video là chọn khối, không phát */
+}
+.re-size {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 2px 9px;
+  background: var(--color-ink);
+  color: #fff;
+  font:
+    600 13px/1.5 system-ui,
+    sans-serif;
+}
+.re-handle {
+  position: absolute;
+  z-index: 3;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--color-gold-deep);
+  background: #fff;
+  touch-action: none;
+}
+.re-handle[data-corner^='n'] {
+  top: -8px;
+}
+.re-handle[data-corner^='s'] {
+  bottom: -8px;
+}
+.re-handle[data-corner$='w'] {
+  left: -8px;
+}
+.re-handle[data-corner$='e'] {
+  right: -8px;
+}
+.re-handle:is([data-corner='nw'], [data-corner='se']) {
+  cursor: nwse-resize;
+}
+.re-handle:is([data-corner='ne'], [data-corner='sw']) {
+  cursor: nesw-resize;
+}
+.re-bubble {
+  position: absolute;
+  z-index: 4;
+  bottom: calc(100% + 12px);
+  left: 50%;
+  translate: -50%;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  width: max-content;
+  padding: 4px;
+  border: 1px solid var(--color-line);
+  background: #fff;
+  color: var(--color-copy);
+  box-shadow: 0 4px 16px #06162b26;
+}
+.re-bubble button {
+  display: grid;
+  place-items: center;
+  min-width: 34px;
+  height: 34px;
+  padding-inline: 6px;
+  font:
+    600 13px/1 system-ui,
+    sans-serif;
+}
+.re-bubble button:hover {
+  background: var(--color-mist);
+}
+.re-bubble button[aria-pressed='true'] {
+  background: var(--color-navy);
+  color: #fff;
+}
+.re-separator {
+  width: 1px;
+  height: 20px;
+  margin-inline: 4px;
+  background: var(--color-line);
+}
+.re-caption {
+  width: 100%;
+  margin-top: 8px;
+  padding: 6px 10px;
+  border: 1px solid var(--color-gold-deep);
+  background: #fff;
+  font:
+    400 15px/1.5 system-ui,
+    sans-serif;
+}

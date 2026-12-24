@@ -1,0 +1,22 @@
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: o2s
+      POSTGRES_PASSWORD: o2s_dev # chỉ dùng cho máy phát triển
+      POSTGRES_DB: o2s
+      # ICU để tìm kiếm không phân biệt hoa thường và sắp xếp đúng với tiếng Việt có dấu
+      POSTGRES_INITDB_ARGS: --encoding=UTF8 --locale-provider=icu --icu-locale=vi-VN
+    ports:
+      - '127.0.0.1:5432:5432'
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U o2s -d o2s']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  db_data:

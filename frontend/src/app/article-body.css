@@ -1,0 +1,214 @@
+/*
+ * Kiểu chữ của nội dung bài viết. Trang bài trên website, bản xem trước và vùng soạn thảo dùng chung lớp này,
+ * nên admin thấy đúng những gì khách sẽ thấy. Co theo bề rộng của chính khung nội dung, không theo màn hình.
+ */
+.article-body {
+  container-type: inline-size;
+  display: flow-root;
+  color: var(--color-copy);
+  font-size: 19px;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+.article-body > * {
+  margin-block: 24px 0;
+}
+.article-body > :first-child {
+  margin-top: 0;
+}
+.article-body > p:first-child {
+  color: var(--color-ink);
+  font-size: 23px;
+  font-weight: 300;
+  line-height: 1.58;
+}
+.article-body :is(p, h2, h3, h4)[data-indent] {
+  margin-left: calc(var(--indent) * clamp(16px, 5cqi, 40px));
+}
+.article-body p {
+  text-wrap: pretty;
+}
+.article-body h2 {
+  margin-top: 52px;
+  color: var(--color-ink);
+  font-size: clamp(27px, 5cqi, 36px);
+  line-height: 1.28;
+  letter-spacing: -0.015em;
+  scroll-margin-top: 112px;
+}
+.article-body h3 {
+  margin-top: 36px;
+  color: var(--color-ink);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.375;
+}
+.article-body h4 {
+  margin-top: 30px;
+  color: var(--color-ink);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.article-body :is(h2, h3, h4) + * {
+  margin-top: 16px;
+}
+.article-body :is(h2, h3, h4, hr, pre, .article-columns, .article-table, .tableWrapper) {
+  clear: both;
+}
+.article-body :is(ul, ol) {
+  padding-left: 22px;
+}
+.article-body ul {
+  list-style: disc;
+}
+.article-body ol {
+  list-style: decimal;
+}
+.article-body li + li,
+.article-body li > * + * {
+  margin-top: 10px;
+}
+.article-body :is(blockquote, .article-callout, .article-column, td, th) > * + * {
+  margin-top: 12px;
+}
+.article-body strong {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+.article-body [style*='color'] strong,
+.article-body strong [style*='color'] {
+  color: inherit;
+}
+.article-body u {
+  text-underline-offset: 4px;
+}
+.article-body mark {
+  background: #fbe9bd;
+  color: inherit;
+}
+.article-body a {
+  color: var(--color-navy);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.article-body a:hover {
+  color: var(--color-gold-deep);
+}
+.article-body blockquote {
+  padding-left: 28px;
+  border-left: 3px solid var(--color-gold);
+  color: var(--color-ink);
+  font-size: 21px;
+  line-height: 1.6;
+}
+.article-body .article-callout {
+  padding: 24px 28px;
+  background: var(--color-mist);
+  font-size: 17px;
+  line-height: 1.65;
+}
+.article-body hr {
+  border: 0;
+  border-top: 1px solid var(--color-line);
+  margin-block: 40px 16px;
+}
+.article-body pre {
+  padding: 18px 20px;
+  background: var(--color-mist);
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 15px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+}
+.article-body code {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.9em;
+}
+.article-body :is(.article-table, .tableWrapper) {
+  overflow-x: auto;
+}
+.article-body table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 17px;
+  line-height: 1.5;
+  text-align: left;
+}
+.article-body th {
+  min-width: 110px;
+  padding: 14px 16px 14px 0;
+  border-bottom: 1px solid var(--color-ink);
+  color: var(--color-ink);
+  font-weight: 600;
+  vertical-align: bottom;
+}
+.article-body td {
+  min-width: 110px;
+  padding: 16px 16px 16px 0;
+  border-bottom: 1px solid var(--color-line);
+  vertical-align: top;
+}
+.article-body tr > td:first-child {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+.article-body .article-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  align-items: start;
+}
+
+/* Ảnh và video: bề rộng đặt trong thuộc tính style, vị trí trong data-align. */
+.article-body .article-media {
+  max-width: 100%;
+  margin-inline: auto;
+  clear: both;
+}
+.article-body .article-media[data-align='left'] {
+  margin-inline: 0 auto;
+}
+.article-body .article-media[data-align='right'] {
+  margin-inline: auto 0;
+}
+.article-body .article-media[data-align='float-left'] {
+  float: left;
+  clear: none;
+  margin: 8px 28px 16px 0;
+}
+.article-body .article-media[data-align='float-right'] {
+  float: right;
+  clear: none;
+  margin: 8px 0 16px 28px;
+}
+.article-body .article-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.article-body .article-media iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+}
+.article-body figcaption {
+  margin-top: 10px;
+  color: var(--color-soft);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* Khung hẹp: xếp một cột, ảnh hết bề ngang để chữ không bị bó. */
+@container (max-width: 520px) {
+  .article-body .article-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .article-body .article-media {
+    float: none !important;
+    width: 100% !important;
+    margin: 24px 0 0 !important;
+  }
+}
