@@ -12,3 +12,5 @@ backend/src/infrastructure/persistence/prisma/generated/
 .playwright-mcp/
 # Bản tải về của github.com/anthropics/skills, không thuộc dự án
 /skill/
+
+.vercel

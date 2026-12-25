@@ -91,6 +91,9 @@ export const common: Dictionary = {
     ],
   '{industry}: việc cần theo dõi sát': ['{industry}: what to watch closely', '{industry}：特に注意すべき点'],
 
+  'Xem chi tiết': ['View details', '詳しく見る'],
+  'Xem chi tiết ngành {name}': ['View details: {name}', '詳しく見る：{name}'],
+
   // Băng ảnh trang chủ
   'Kê khai thuế': ['Tax filing', '税務申告'],
   'Hóa đơn, chứng từ': ['Invoices and receipts', '請求書・証憑'],
@@ -135,10 +138,11 @@ export const common: Dictionary = {
     'ご入力の情報は、ご相談への連絡にのみ使用します。',
   ],
   'Chính sách bảo mật': ['Privacy policy', 'プライバシーポリシー'],
+  'Điều khoản sử dụng': ['Terms of use', '利用規約'],
   'Đã nhận yêu cầu của bạn': ['We have received your request', 'お申し込みを受け付けました'],
-  'Chuyên viên sẽ gọi lại trong {time}. Nếu cần gấp, hãy gọi {phone}.': [
-    'A specialist will call you back within {time}. If it is urgent, call {phone}.',
-    '{time}以内に担当者からお電話します。お急ぎの場合は {phone} までお電話ください。',
+  'Chuyên viên sẽ gọi lại cho bạn. Nếu cần gấp, hãy gọi {phone}.': [
+    'A specialist will call you back. If it is urgent, call {phone}.',
+    '担当者から折り返しお電話します。お急ぎの場合は {phone} までお電話ください。',
   ],
   'Gửi yêu cầu khác': ['Send another request', '別の相談を送る'],
   'Nhập họ và tên để chúng tôi tiện xưng hô.': [

@@ -72,8 +72,7 @@ export function ConsultationForm({ service }: { service?: AccountingService }) {
           <Icon name="check" stroke={1.5} className="size-11 text-gold-deep" />
           <h3 className="text-[28px] leading-snug font-medium text-ink">{t('Đã nhận yêu cầu của bạn')}</h3>
           <p className="text-soft">
-            {t('Chuyên viên sẽ gọi lại trong {time}. Nếu cần gấp, hãy gọi {phone}.', {
-              time: t(company.responseTime),
+            {t('Chuyên viên sẽ gọi lại cho bạn. Nếu cần gấp, hãy gọi {phone}.', {
               phone: company.phone,
             })}
           </p>

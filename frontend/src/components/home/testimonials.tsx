@@ -4,17 +4,21 @@ import { useState } from 'react';
 import { Icon } from '@/components/site/icons';
 import { useI18n } from '@/lib/i18n/lang-provider';
 import { Section, SectionTitle } from '@/components/site/section';
-import { company } from '@/lib/site/company';
+import { company, filledOnly } from '@/lib/site/company';
+
+const testimonials = filledOnly(company.testimonials);
 
 const buttonClass =
   'grid size-12 place-items-center border border-navy text-navy transition-colors hover:bg-navy hover:text-white';
 
+/** Tự ẩn khi chưa có phản hồi thật nào. */
 export function Testimonials() {
   const { t } = useI18n();
-  const { testimonials } = company;
   const [index, setIndex] = useState(0);
   const go = (by: number) => setIndex((i) => (i + by + testimonials.length) % testimonials.length);
-  const { quote, author, role } = testimonials[index]!;
+  const current = testimonials[index];
+  if (!current) return null;
+  const { quote, author, role } = current;
 
   return (
     <Section tone="mist">

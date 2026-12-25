@@ -73,7 +73,7 @@ const details: ServiceDetail[] = [
       ['Công ty mới lập, chưa có doanh thu thì có cần kế toán không?', 'Thông thường vẫn cần. Doanh nghiệp vẫn phải lưu sổ sách, và nhiều loại hồ sơ thuế vẫn phải nộp dù chưa phát sinh doanh thu. Chúng tôi sẽ kiểm tra nghĩa vụ cụ thể theo hồ sơ của bạn.'],
       ['Phí dịch vụ được tính thế nào?', 'Phí phụ thuộc vào ngành nghề, số lượng hóa đơn và số lao động. Bạn nhận báo giá bằng văn bản sau khi chúng tôi xem hồ sơ.'],
       ['Đang có kế toán nội bộ thì chuyển giao ra sao?', 'Hai bên lập biên bản bàn giao sổ sách, tờ khai và số dư. Chúng tôi rà soát trước khi nhận trách nhiệm cho kỳ tiếp theo.'],
-      ['Tôi gửi chứng từ bằng cách nào?', '[Kênh gửi chứng từ công ty đang dùng: email, phần mềm hoặc nhận tận nơi.]'],
+      ['Tôi gửi chứng từ bằng cách nào?', 'Cách gửi được thống nhất khi bắt đầu hợp đồng, theo cách doanh nghiệp của bạn đang lưu chứng từ. Người phụ trách sẽ hướng dẫn cụ thể.'],
       PRIVACY,
     ],
     related: ['bao-cao-tai-chinh', 'quyet-toan-thue', 'ra-soat-so-sach'],
@@ -345,7 +345,7 @@ const details: ServiceDetail[] = [
     faqs: [
       ['Có tư vấn một câu hỏi riêng lẻ không?', 'Có. Bạn mô tả tình huống, chúng tôi báo phạm vi và phí trước khi bắt đầu.'],
       ['Ý kiến tư vấn có thay cho trả lời của cơ quan thuế không?', 'Không. Với vấn đề còn nhiều cách hiểu, chúng tôi đề xuất gửi văn bản hỏi cơ quan có thẩm quyền.'],
-      ['Công ty có đại diện doanh nghiệp tại tòa án không?', '[Công ty xác nhận phạm vi được phép cung cấp. Việc tranh tụng cần luật sư hoặc tổ chức hành nghề luật phụ trách.]'],
+      ['Công ty có đại diện doanh nghiệp tại tòa án không?', 'Việc tranh tụng cần luật sư hoặc tổ chức hành nghề luật phụ trách. Chúng tôi hỗ trợ phần số liệu, sổ sách và hồ sơ thuế liên quan.'],
       FEE,
       PRIVACY,
     ],
@@ -361,6 +361,23 @@ export function serviceBySlug(slug: string): Service | undefined {
   const summary = serviceList.find((s) => s.slug === slug);
   const detail = details.find((s) => s.slug === slug);
   return summary && detail && { ...summary, ...detail };
+}
+
+/** Mọi câu hỏi thường gặp, chữ đã dịch: nhóm chung trước, rồi tới phần riêng của từng dịch vụ. */
+export function faqGroups(t: Translate) {
+  const shared = [FEE, PRIVACY];
+  const translate = (list: Pair[]) => list.map(([question, answer]): Pair => [t(question), t(answer)]);
+  return [
+    { id: 'chung', title: t('Câu hỏi chung'), faqs: translate(shared), serviceSlug: undefined },
+    ...serviceList.map(({ slug, name }) => ({
+      id: slug,
+      title: t(name),
+      faqs: translate(
+        serviceBySlug(slug)!.faqs.filter(([question]) => !shared.some(([common]) => common === question)),
+      ),
+      serviceSlug: slug,
+    })),
+  ];
 }
 
 export function localizeService(service: Service, t: Translate): Service {

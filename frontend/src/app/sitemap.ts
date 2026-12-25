@@ -3,7 +3,8 @@ import { articleQueries } from '@/hooks/article-queries';
 import { getServerQueryClient } from '@/lib/api/server-query';
 import { DEFAULT_LANG, LANGS, localePath } from '@/lib/i18n/lang';
 import { ARTICLE_CATEGORIES } from '@/lib/site/articles';
-import { articlePath, categoryPath, PATHS, servicePath } from '@/lib/site/navigation';
+import { industries } from '@/lib/site/industries';
+import { articlePath, categoryPath, industryPath, PATHS, servicePath } from '@/lib/site/navigation';
 import { languageUrls, SITE_URL } from '@/lib/site/seo';
 import { serviceList } from '@/lib/site/service-list';
 import type { Lang } from '@/types/lang';
@@ -26,10 +27,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     PATHS.about,
     PATHS.services,
     ...serviceList.map((s) => servicePath(s.slug)),
+    PATHS.industries,
+    ...industries.map((i) => industryPath(i.slug)),
     PATHS.news,
     ...ARTICLE_CATEGORIES.map((c) => categoryPath(c.slug)),
     PATHS.contact,
+    PATHS.faq,
     PATHS.privacy,
+    PATHS.terms,
   ];
   // API lỗi thì vẫn có sitemap của các trang cố định.
   const articles = await getServerQueryClient()

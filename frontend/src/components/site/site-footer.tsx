@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { LOGIN_PATH } from '@/lib/auth/routes';
 import { getI18n } from '@/lib/i18n/server';
-import { company } from '@/lib/site/company';
+import { company, isFilled } from '@/lib/site/company';
 import { type NavLink, PATHS, servicePath } from '@/lib/site/navigation';
 import { serviceList } from '@/lib/site/service-list';
 import { BrandLogo } from './brand-logo';
@@ -18,7 +18,9 @@ const COLUMNS: { title: string; links: NavLink[] }[] = [
     title: 'Công ty',
     links: [
       { label: 'Giới thiệu', href: PATHS.about },
+      { label: 'Ngành nghề', href: PATHS.industries },
       { label: 'Tin tức', href: PATHS.news },
+      { label: 'Câu hỏi thường gặp', href: PATHS.faq },
       { label: 'Liên hệ', href: PATHS.contact },
     ],
   },
@@ -38,10 +40,11 @@ export async function SiteFooter() {
             <p className="max-w-[300px]">{t(company.description)}</p>
             <address className="text-base not-italic">
               {t(company.address)}
-              <br />
-              {company.phone}
-              <br />
-              {company.email}
+              {[company.phone, company.email].filter(isFilled).map((line) => (
+                <span key={line} className="block">
+                  {line}
+                </span>
+              ))}
             </address>
           </div>
           {COLUMNS.map(({ title, links }) => (
@@ -63,9 +66,12 @@ export async function SiteFooter() {
           <p>
             © {new Date().getFullYear()} {t(company.legalName)}. {t('Mã số thuế')} {company.taxCode}
           </p>
-          <div className="flex gap-6">
+          <div className="flex flex-wrap gap-x-6">
             <SiteLink href={PATHS.privacy} className={linkClass}>
               {t('Chính sách bảo mật')}
+            </SiteLink>
+            <SiteLink href={PATHS.terms} className={linkClass}>
+              {t('Điều khoản sử dụng')}
             </SiteLink>
             <Link href={LOGIN_PATH} className={linkClass}>
               {t('Dành cho nhân viên')}

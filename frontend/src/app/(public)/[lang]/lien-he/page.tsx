@@ -4,7 +4,7 @@ import { MovingArrow } from '@/components/site/links';
 import { Reveal } from '@/components/site/reveal';
 import { PageIntro, PictureSlot, Section, SectionTitle } from '@/components/site/section';
 import { getI18n } from '@/lib/i18n/server';
-import { company, contactLinks } from '@/lib/site/company';
+import { company, contactLinks, isFilled } from '@/lib/site/company';
 import { PATHS } from '@/lib/site/navigation';
 import { pageMetadata } from '@/lib/site/seo';
 
@@ -13,18 +13,16 @@ export async function generateMetadata() {
   return pageMetadata({
     lang,
     title: t('Liên hệ'),
-    description: t(
-      'Gọi điện, nhắn Zalo, gửi email hoặc để lại số điện thoại để được tư vấn kế toán và thuế miễn phí.',
-    ),
+    description: t('Gọi điện, nhắn Zalo hoặc để lại số điện thoại để được tư vấn kế toán và thuế miễn phí.'),
     path: PATHS.contact,
   });
 }
 
-const CHANNELS: { icon: IconName; label: string; value: string; href?: string }[] = [
-  { icon: 'phone', label: 'Gọi điện', value: company.phone, href: contactLinks.phone },
-  { icon: 'chat', label: 'Nhắn Zalo', value: company.zalo, href: contactLinks.zalo },
-  { icon: 'mail', label: 'Gửi email', value: company.email, href: contactLinks.email },
-];
+const CHANNELS = [
+  { icon: 'phone' as IconName, label: 'Gọi điện', value: company.phone, href: contactLinks.phone },
+  { icon: 'chat' as IconName, label: 'Nhắn Zalo', value: company.zalo, href: contactLinks.zalo },
+  { icon: 'mail' as IconName, label: 'Gửi email', value: company.email, href: contactLinks.email },
+].filter(({ value }) => isFilled(value));
 
 const PREPARE = [
   ['Ngành nghề và quy mô', 'Bạn bán gì, có bao nhiêu nhân viên.'],
@@ -61,9 +59,7 @@ export default async function ContactPage() {
 
       <ConsultationSection
         title={t('Đăng ký tư vấn miễn phí')}
-        description={t('Điền tên và số điện thoại là đủ. Chuyên viên gọi lại trong {time}.', {
-          time: t(company.responseTime),
-        })}
+        description={t('Điền tên và số điện thoại là đủ. Chuyên viên sẽ gọi lại cho bạn.')}
         showNextSteps
       />
 
@@ -77,13 +73,15 @@ export default async function ContactPage() {
                 [t('Giờ làm việc'), t(company.workingHours)],
                 [t('Điện thoại'), company.phone],
                 [t('Email'), company.email],
-              ].map(([label, value, note]) => (
-                <div key={label} className="border-t border-line py-5">
-                  <dt className="text-soft">{label}</dt>
-                  <dd className="text-[21px] leading-normal text-pretty text-ink">{value}</dd>
-                  {note && <dd className="mt-1 text-base text-soft">{note}</dd>}
-                </div>
-              ))}
+              ]
+                .filter(([, value]) => isFilled(value!))
+                .map(([label, value, note]) => (
+                  <div key={label} className="border-t border-line py-5">
+                    <dt className="text-soft">{label}</dt>
+                    <dd className="text-[21px] leading-normal text-pretty text-ink">{value}</dd>
+                    {note && <dd className="mt-1 text-base text-soft">{note}</dd>}
+                  </div>
+                ))}
             </dl>
             {contactLinks.directions && (
               <a

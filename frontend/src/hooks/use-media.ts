@@ -2,7 +2,7 @@ import { useInfiniteQuery, useMutation, useQueryClient } from '@tanstack/react-q
 import { toast } from 'sonner';
 import { mediaApi } from '@/lib/api/endpoints/media';
 import { useI18n } from '@/lib/i18n/lang-provider';
-import { imageFileError } from '@/lib/utils/image-file';
+import { imageFileError, shrinkForUpload } from '@/lib/utils/image-file';
 import type { MediaAsset } from '@/types/media';
 
 /** Thư viện ảnh, ảnh mới nhất trước, tải thêm từng trang. */
@@ -30,7 +30,7 @@ export function useUploadMedia() {
         try {
           const problem = imageFileError(file);
           if (problem) throw new Error(problem);
-          saved.push(await mediaApi.upload(file));
+          saved.push(await mediaApi.upload(await shrinkForUpload(file)));
         } catch (error) {
           errors.push(`${file.name}: ${t((error as Error).message)}`);
         }
@@ -51,7 +51,8 @@ export function useImportPastedImage() {
     mutationFn: async (src: string) => {
       if (!src.startsWith('data:')) return mediaApi.importFromUrl(src);
       const blob = await (await fetch(src)).blob();
-      return mediaApi.upload(new File([blob], t('Ảnh dán vào bài'), { type: blob.type }));
+      const file = new File([blob], t('Ảnh dán vào bài'), { type: blob.type });
+      return mediaApi.upload(await shrinkForUpload(file));
     },
     onSuccess: () => void queryClient.invalidateQueries({ queryKey: ['media'] }),
   });

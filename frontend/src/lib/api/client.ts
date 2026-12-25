@@ -1,9 +1,18 @@
 import axios, { AxiosError, type InternalAxiosRequestConfig } from 'axios';
 import { ApiError, type ApiResponse, type Paginated } from '@/types/api';
 
+/**
+ * Trên Vercel, website và API chung một tên miền nên `NEXT_PUBLIC_API_URL` là đường dẫn `/api/v1`. Phần dựng trang ở
+ * máy chủ không có tên miền để ghép vào, nên gọi thẳng API qua địa chỉ nội bộ do Vercel cấp (xem `vercel.json`).
+ */
+const INTERNAL_URL = process.env.API_INTERNAL_URL;
+const API_URL = INTERNAL_URL
+  ? new URL('/api/v1', INTERNAL_URL).href
+  : (process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000/api/v1');
+
 /** HTTP client duy nhất. Token nằm trong cookie httpOnly nên code ở đây không bao giờ thấy token. */
 export const client = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000/api/v1',
+  baseURL: API_URL,
   withCredentials: true,
   timeout: 30_000,
 });
@@ -58,8 +67,7 @@ function toApiError(error: AxiosError<ApiResponse<null>>): ApiError {
 
 client.interceptors.response.use(undefined, async (error: AxiosError<ApiResponse<null>>) => {
   const config = error.config as (InternalAxiosRequestConfig & { retried?: boolean }) | undefined;
-  const canRefresh =
-    error.response?.status === 401 && config && !NO_REFRESH.includes(config.url ?? '');
+  const canRefresh = error.response?.status === 401 && config && !NO_REFRESH.includes(config.url ?? '');
 
   if (canRefresh) {
     const result = config.retried ? 'expired' : await refreshOnce();

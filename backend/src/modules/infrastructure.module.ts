@@ -30,6 +30,7 @@ import { PrismaMediaAssetRepository } from '../infrastructure/persistence/reposi
 import { PrismaRefreshTokenRepository } from '../infrastructure/persistence/repositories/prisma-refresh-token.repository.js';
 import { PrismaUserRepository } from '../infrastructure/persistence/repositories/prisma-user.repository.js';
 import { LocalDiskStorageAdapter } from '../infrastructure/storage/local-disk-storage.adapter.js';
+import { VercelBlobStorageAdapter } from '../infrastructure/storage/vercel-blob-storage.adapter.js';
 import { MyMemoryTranslatorAdapter } from '../infrastructure/translation/my-memory-translator.adapter.js';
 
 /** Nơi nối interface với implementation. Thêm repository hoặc port mới thì đăng ký ở đây. */
@@ -71,7 +72,10 @@ import { MyMemoryTranslatorAdapter } from '../infrastructure/translation/my-memo
     {
       provide: FILE_STORAGE_PORT,
       inject: [APP_CONFIG],
-      useFactory: (c: AppConfig) => new LocalDiskStorageAdapter(c.uploadDir),
+      useFactory: (c: AppConfig) =>
+        c.blobToken
+          ? new VercelBlobStorageAdapter(c.blobToken)
+          : new LocalDiskStorageAdapter(c.uploadDir),
     },
     {
       provide: TRANSLATOR_PORT,

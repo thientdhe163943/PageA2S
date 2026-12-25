@@ -34,6 +34,8 @@ const envSchema = z.object({
   TRUST_PROXY_HOPS: int(0, 10, 0),
   WEB_URL: z.url().default('http://localhost:3000'),
   DATABASE_URL: z.string().regex(/^postgres(ql)?:\/\//, 'phải bắt đầu bằng postgresql://'),
+  /** Địa chỉ qua bộ gộp kết nối, dùng khi API chạy nhiều bản cùng lúc (Vercel). Migration vẫn dùng DATABASE_URL. */
+  DATABASE_URL_POOLED: optionalText,
   JWT_SECRET: z
     .string()
     .min(32, 'cần ít nhất 32 ký tự')
@@ -54,6 +56,7 @@ const envSchema = z.object({
   CONSULTATION_NOTIFY_EMAIL: z.preprocess(emptyToUndefined, z.email().optional()),
   MYMEMORY_EMAIL: z.preprocess(emptyToUndefined, z.email().optional()),
   UPLOAD_DIR: z.string().min(1).default('uploads'),
+  BLOB_READ_WRITE_TOKEN: optionalText,
 });
 
 export type Env = z.infer<typeof envSchema>;

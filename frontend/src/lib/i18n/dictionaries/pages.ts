@@ -64,7 +64,6 @@ export const pages: Dictionary = {
   'Tư vấn miễn phí': ['Free consultation', '無料で相談する'],
   'Khám phá dịch vụ': ['Explore our services', 'サービスを見る'],
   'So sánh các dịch vụ': ['Compare services', 'サービスを比較する'],
-  'Xem chi tiết': ['View details', '詳しく見る'],
   'Phòng họp nhìn ra khung cửa kính lớn': [
     'Meeting room with floor-to-ceiling windows',
     '大きなガラス窓に面した会議室',
@@ -244,9 +243,9 @@ export const pages: Dictionary = {
   ],
 
   // Liên hệ
-  'Gọi điện, nhắn Zalo, gửi email hoặc để lại số điện thoại để được tư vấn kế toán và thuế miễn phí.': [
-    'Call, message us on Zalo, email or leave your phone number for a free accounting and tax consultation.',
-    'お電話、Zalo、メール、または電話番号をお残しいただければ、会計・税務の無料相談をご利用いただけます。',
+  'Gọi điện, nhắn Zalo hoặc để lại số điện thoại để được tư vấn kế toán và thuế miễn phí.': [
+    'Call, message us on Zalo or leave your phone number for a free accounting and tax consultation.',
+    'お電話、Zalo、または電話番号をお残しいただければ、会計・税務の無料相談をご利用いただけます。',
   ],
   'Gọi điện': ['Call us', '電話する'],
   'Nhắn Zalo': ['Message on Zalo', 'Zaloで連絡'],
@@ -276,12 +275,28 @@ export const pages: Dictionary = {
       'お電話、メッセージ、または電話番号をお残しください。簡単な質問のあと、最初に取り組むべきことをご提案します。',
     ],
   'Đăng ký tư vấn miễn phí': ['Book a free consultation', '無料相談のお申し込み'],
-  'Điền tên và số điện thoại là đủ. Chuyên viên gọi lại trong {time}.': [
-    'Your name and phone number are enough. A specialist will call back within {time}.',
-    'お名前と電話番号だけで結構です。{time}以内に担当者からお電話します。',
+  'Điền tên và số điện thoại là đủ. Chuyên viên sẽ gọi lại cho bạn.': [
+    'Your name and phone number are enough. A specialist will call you back.',
+    'お名前と電話番号だけで結構です。担当者から折り返しお電話します。',
   ],
   'Văn phòng': ['Office', 'オフィス'],
   'Địa chỉ': ['Address', '住所'],
+  'Thứ Hai đến Thứ Bảy, 8:00 đến 17:00': ['Monday to Saturday, 8:00 to 17:00', '月曜日～土曜日 8:00～17:00'],
+  'Công ty bắt đầu hoạt động từ tháng 8 năm 2024 tại Vĩnh Yên, trong hệ sinh thái Asia Group. Người trực tiếp làm hồ sơ cho bạn thuộc đội ngũ có 20 năm kinh nghiệm.':
+    [
+      'The company has been operating since August 2024 in Vinh Yen, within the Asia Group ecosystem. The people who handle your records belong to a team with 20 years of experience.',
+      '当社はアジアグループの一員として、2024年8月にヴィンイエンで営業を開始しました。お客様の書類は、20年の経験を持つチームが直接担当します。',
+    ],
+  'Hiện chúng tôi đồng hành cùng hơn 20 doanh nghiệp, từ ghi sổ, khai thuế hằng kỳ đến báo cáo tài chính và quyết toán. Việc nào cũng giữ ba điều: trung thực, tận tâm, chính xác.':
+    [
+      'We currently work with more than 20 businesses, from bookkeeping and periodic tax filing to financial statements and finalization. Every task follows three principles: honesty, dedication and accuracy.',
+      '現在、20社以上の企業様を、記帳や定期的な税務申告から財務諸表、確定申告までお手伝いしています。どの業務でも、誠実・献身・正確の三つを大切にしています。',
+    ],
+  'Chúng tôi giữ thông tin để liên hệ tư vấn cho đến khi không còn cần dùng, hoặc cho đến khi bạn yêu cầu xóa.':
+    [
+      'We keep your information to contact you about our services until it is no longer needed, or until you ask us to delete it.',
+      'ご相談へのご連絡のために情報を保管し、不要になった時点、または削除のご依頼をいただいた時点まで保持します。',
+    ],
   'Trước sáp nhập: phường Khai Quang, thành phố Vĩnh Yên, tỉnh Vĩnh Phúc': [
     'Before the merger: Khai Quang Ward, Vinh Yen City, Vinh Phuc Province',
     '合併前の住所：ヴィンフック省 ヴィンイエン市 カイクアン坊',
@@ -321,10 +336,71 @@ export const pages: Dictionary = {
   ],
   'Thời gian lưu giữ': ['How long we keep it', '保存期間'],
   'Quyền của bạn': ['Your rights', 'お客様の権利'],
-  'Bạn có thể yêu cầu xem, sửa hoặc xóa thông tin đã gửi bằng cách liên hệ {phone} hoặc {email}.': [
-    'You can ask to view, correct or delete the information you sent by contacting {phone} or {email}.',
-    '送信された情報の閲覧、訂正、削除は、{phone} または {email} までご依頼ください。',
+  'Bạn có thể yêu cầu xem, sửa hoặc xóa thông tin đã gửi bằng cách liên hệ {contact}.': [
+    'You can ask to view, correct or delete the information you sent by contacting {contact}.',
+    '送信された情報の閲覧、訂正、削除は、{contact} までご依頼ください。',
   ],
+
+  // Điều khoản sử dụng
+  'Phạm vi áp dụng, cách dùng thông tin, bản quyền nội dung và bản dịch trên website.': [
+    'Scope, use of information, content ownership and translations on this website.',
+    '適用範囲、情報の利用、コンテンツの著作権、翻訳についてご案内します。',
+  ],
+  'Phạm vi áp dụng': ['Scope', '適用範囲'],
+  'Điều khoản này áp dụng khi bạn xem website của {company}. Dịch vụ kế toán, thuế được thực hiện theo hợp đồng ký riêng giữa hai bên.':
+    [
+      'These terms apply when you use the website of {company}. Accounting and tax services are provided under a separate contract signed by both parties.',
+      '本規約は、{company} のウェブサイトをご覧になる際に適用されます。会計・税務サービスは、別途締結する契約に基づいて提供します。',
+    ],
+  'Thông tin trên website': ['Information on this website', 'ウェブサイト上の情報'],
+  'Bài viết và nội dung dịch vụ mang tính tham khảo chung, có thể chưa kịp cập nhật khi quy định thay đổi. Vui lòng hỏi chuyên viên trước khi áp dụng cho trường hợp của bạn.':
+    [
+      'Articles and service descriptions are general information and may not yet reflect recent rule changes. Please ask a specialist before applying them to your case.',
+      '記事やサービスの説明は一般的な参考情報であり、規定の変更が反映されていない場合があります。ご自身の状況に当てはめる前に、担当者へご相談ください。',
+    ],
+  'Yêu cầu tư vấn qua form': ['Sending a request', '相談のお申し込み'],
+  'Gửi form chưa tạo ra hợp đồng dịch vụ hay nghĩa vụ thanh toán. Vui lòng cung cấp thông tin đúng, và chỉ gửi thông tin của người khác khi họ đã đồng ý.':
+    [
+      'Sending the form does not create a service contract or any payment obligation. Please provide accurate information, and only send details of other people with their consent.',
+      'フォームの送信によって、サービス契約や支払義務が生じることはありません。正確な情報をご入力いただき、他の方の情報は本人の同意がある場合にのみお送りください。',
+    ],
+  'Bản quyền nội dung': ['Content ownership', 'コンテンツの著作権'],
+  'Nội dung do chúng tôi biên soạn thuộc về công ty. Bạn có thể trích dẫn kèm đường dẫn nguồn. Logo của các công ty đối tác thuộc về chủ sở hữu tương ứng.':
+    [
+      'Content written by us belongs to the company. You may quote it with a link to the source. Partner logos belong to their respective owners.',
+      '当社が作成したコンテンツの権利は当社に帰属します。出典のリンクを添えて引用いただけます。パートナー企業のロゴは各社に帰属します。',
+    ],
+  'Liên kết ra ngoài': ['External links', '外部リンク'],
+  'Website có liên kết tới dịch vụ của bên thứ ba như Google Maps và Zalo. Cách các bên này xử lý dữ liệu do chính sách của họ quy định.':
+    [
+      'This website links to third-party services such as Google Maps and Zalo. Their own policies govern how they handle data.',
+      '本サイトにはGoogleマップやZaloなど第三者サービスへのリンクがあります。データの取り扱いは各社のポリシーに従います。',
+    ],
+  'Bản dịch': ['Translations', '翻訳'],
+  'Nội dung tiếng Anh và tiếng Nhật giúp bạn dễ theo dõi. Nếu có khác biệt, bản tiếng Việt được dùng làm căn cứ.':
+    [
+      'The English and Japanese versions are provided for convenience. If they differ, the Vietnamese version prevails.',
+      '英語版と日本語版は参考のために提供しています。内容に相違がある場合は、ベトナム語版を正とします。',
+    ],
+  'Thay đổi và liên hệ': ['Changes and contact', '変更とお問い合わせ'],
+  'Chúng tôi có thể cập nhật điều khoản và đăng bản mới tại trang này. Nếu có câu hỏi, hãy liên hệ {contact}.':
+    [
+      'We may update these terms and will publish the new version on this page. If you have questions, contact {contact}.',
+      '本規約は更新されることがあり、新しい版をこのページに掲載します。ご質問は {contact} までお問い合わせください。',
+    ],
+
+  // Câu hỏi thường gặp
+  'Giải đáp về phí dịch vụ, bảo mật, khai thuế, báo cáo tài chính và thành lập công ty.': [
+    'Answers about fees, confidentiality, tax filing, financial reporting and company formation.',
+    '料金、秘密保持、税務申告、財務諸表、会社設立についてお答えします。',
+  ],
+  'Câu trả lời ngắn về cách làm việc, phí và từng dịch vụ, để bạn nắm trước khi gọi.': [
+    'Short answers on how we work, our fees and each service, so you know before you call.',
+    '業務の進め方、料金、各サービスについて、お電話の前に知っておきたいことを簡潔にまとめました。',
+  ],
+  'Câu hỏi chung': ['General questions', '全般'],
+  'Xem dịch vụ này': ['View this service', 'このサービスを見る'],
+  'Chưa thấy câu trả lời bạn cần?': ['Did not find your answer?', '答えが見つかりませんか？'],
 
   // Tin tức
   'Tin tức và kiến thức': ['News and insights', 'ニュース・お役立ち情報'],

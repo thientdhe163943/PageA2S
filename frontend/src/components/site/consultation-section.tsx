@@ -1,5 +1,5 @@
 import { getI18n } from '@/lib/i18n/server';
-import { company } from '@/lib/site/company';
+import { company, isFilled } from '@/lib/site/company';
 import type { AccountingService } from '@/types/consultations';
 import { ConsultationForm } from './consultation-form';
 import { Reveal } from './reveal';
@@ -52,15 +52,17 @@ export async function ConsultationSection({
               [t('Điện thoại'), company.phone],
               [t('Email'), company.email],
               [t('Giờ làm việc'), t(company.workingHours)],
-            ].map(([label, value]) => (
-              <div
-                key={label}
-                className="flex flex-wrap justify-between gap-x-6 gap-y-1 border-t border-navy-line py-4"
-              >
-                <dt className="text-pale">{label}</dt>
-                <dd className="font-semibold">{value}</dd>
-              </div>
-            ))}
+            ]
+              .filter(([, value]) => isFilled(value!))
+              .map(([label, value]) => (
+                <div
+                  key={label}
+                  className="flex flex-wrap justify-between gap-x-6 gap-y-1 border-t border-navy-line py-4"
+                >
+                  <dt className="text-pale">{label}</dt>
+                  <dd className="font-semibold">{value}</dd>
+                </div>
+              ))}
           </dl>
         )}
       </Reveal>

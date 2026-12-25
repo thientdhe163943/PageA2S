@@ -5,13 +5,16 @@ export const PATHS = {
   home: '/',
   about: '/gioi-thieu',
   services: '/dich-vu',
-  industries: '/#nganh-nghe',
+  industries: '/nganh-nghe',
   news: '/tin-tuc',
   contact: '/lien-he',
+  faq: '/cau-hoi-thuong-gap',
   privacy: '/chinh-sach-bao-mat',
+  terms: '/dieu-khoan-su-dung',
 } as const;
 
 export const servicePath = (slug: string) => `${PATHS.services}/${slug}`;
+export const industryPath = (slug: string) => `${PATHS.industries}/${slug}`;
 export const articlePath = (slug: string) => `${PATHS.news}/${slug}`;
 export const categoryPath = (slug: string) => `${PATHS.news}/chuyen-muc/${slug}`;
 
@@ -41,7 +44,7 @@ export const MAIN_NAV: NavEntry[] = [
     href: PATHS.industries,
     menu: {
       description: 'Mỗi ngành có loại chứng từ, cơ cấu chi phí và rủi ro thuế riêng.',
-      links: industries.map((i) => ({ label: i.name, href: `/#${i.id}` })),
+      links: industries.map((i) => ({ label: i.name, href: industryPath(i.slug) })),
     },
   },
   { label: 'Tin tức', href: PATHS.news },

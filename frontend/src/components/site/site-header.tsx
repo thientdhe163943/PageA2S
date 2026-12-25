@@ -21,19 +21,7 @@ const useSitePath = () => splitLang(usePathname()).path;
 const LANG_MENU = 'lang';
 
 const isActive = (href: string, pathname: string) =>
-  href === PATHS.home
-    ? pathname === href
-    : !href.includes('#') && (pathname === href || pathname.startsWith(`${href}/`));
-
-/** Link tới một mục ngay trong trang đang xem dùng thẻ thường, để trình duyệt phát sự kiện hashchange. */
-const NavAnchor = ({ href, ...rest }: React.ComponentProps<'a'> & { href: string }) => {
-  const pathname = useSitePath();
-  return href.startsWith('/#') && pathname === '/' ? (
-    <a href={href.slice(1)} {...rest} />
-  ) : (
-    <SiteLink href={href} {...rest} />
-  );
-};
+  pathname === href || (href !== PATHS.home && pathname.startsWith(`${href}/`));
 
 export function SiteHeader() {
   const { lang, t } = useI18n();
@@ -167,7 +155,7 @@ function DesktopItem({
   const { t } = useI18n();
   return (
     <div onMouseEnter={onOpen} className="flex items-center">
-      <NavAnchor
+      <SiteLink
         href={entry.href}
         onClick={onNavigate}
         aria-current={active ? 'page' : undefined}
@@ -182,7 +170,7 @@ function DesktopItem({
             active || open ? 'scale-x-100' : 'scale-x-0',
           )}
         />
-      </NavAnchor>
+      </SiteLink>
       {entry.menu && (
         <button
           type="button"
@@ -222,14 +210,14 @@ function Dropdown({
         <ul className="grid grid-cols-2 gap-x-12">
           {menu.links.map(({ label, href }) => (
             <li key={href}>
-              <NavAnchor
+              <SiteLink
                 href={href}
                 onClick={onNavigate}
                 className="group flex min-h-[58px] items-center justify-between border-b border-navy-line text-xl"
               >
                 {t(label)}
                 <MovingArrow className="text-gold" />
-              </NavAnchor>
+              </SiteLink>
             </li>
           ))}
         </ul>
@@ -257,7 +245,7 @@ function MobileMenu({
         {MAIN_NAV.map(({ label, href }) => {
           const active = isActive(href, pathname);
           return (
-            <NavAnchor
+            <SiteLink
               key={href}
               href={href}
               onClick={href === PATHS.home ? onGoHome : onNavigate}
@@ -269,7 +257,7 @@ function MobileMenu({
             >
               {t(label)}
               <Icon name="arrow" className={active ? undefined : 'text-[#8fa0b5]'} />
-            </NavAnchor>
+            </SiteLink>
           );
         })}
       </nav>

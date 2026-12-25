@@ -1138,4 +1138,14 @@ export const services: Dictionary = {
     'Do you represent businesses in court?',
     '裁判で会社を代理してもらえますか？',
   ],
+  'Cách gửi được thống nhất khi bắt đầu hợp đồng, theo cách doanh nghiệp của bạn đang lưu chứng từ. Người phụ trách sẽ hướng dẫn cụ thể.':
+    [
+      'We agree on the method when the contract starts, based on how your business stores its documents. The person in charge will guide you.',
+      '送付方法は、契約開始時に貴社の書類の保管方法に合わせて決めます。担当者が具体的にご案内します。',
+    ],
+  'Việc tranh tụng cần luật sư hoặc tổ chức hành nghề luật phụ trách. Chúng tôi hỗ trợ phần số liệu, sổ sách và hồ sơ thuế liên quan.':
+    [
+      'Litigation must be handled by a lawyer or a law practice. We support the related figures, books and tax files.',
+      '訴訟は弁護士または法律事務所が担当する必要があります。当社は関連する数値、帳簿、税務書類の面でサポートします。',
+    ],
 };

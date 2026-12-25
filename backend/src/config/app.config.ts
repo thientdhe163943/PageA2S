@@ -11,8 +11,9 @@ export function loadAppConfig(source: Record<string, string | undefined> = proce
     port: env.PORT,
     corsOrigins: env.CORS_ORIGINS,
     trustProxyHops: env.TRUST_PROXY_HOPS,
-    databaseUrl: env.DATABASE_URL,
+    databaseUrl: env.DATABASE_URL_POOLED ?? env.DATABASE_URL,
     uploadDir: env.UPLOAD_DIR,
+    blobToken: env.BLOB_READ_WRITE_TOKEN,
     translatorEmail: env.MYMEMORY_EMAIL,
     jwt: {
       secret: env.JWT_SECRET,

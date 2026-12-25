@@ -3,18 +3,22 @@
 import { useState, useSyncExternalStore } from 'react';
 import { Icon } from '@/components/site/icons';
 import { useI18n } from '@/lib/i18n/lang-provider';
+import { ArrowLink } from '@/components/site/links';
 import { Section, SectionTitle } from '@/components/site/section';
 import { industries } from '@/lib/site/industries';
+import { industryPath } from '@/lib/site/navigation';
 import { cn } from '@/lib/utils/cn';
 
 const DEFAULT_INDEX = 1;
+
+const anchorOf = (slug: string) => `nganh-${slug}`;
 
 function subscribeHash(onChange: () => void) {
   addEventListener('hashchange', onChange);
   return () => removeEventListener('hashchange', onChange);
 }
 
-/** Danh sách ngành; chọn một ngành để xem ba việc cần theo dõi sát. Link `/#nganh-…` mở sẵn ngành đó. */
+/** Danh sách ngành; chọn một ngành để xem ba việc cần theo dõi sát và link tới trang riêng. `/#nganh-…` mở sẵn ngành đó. */
 export function IndustryExplorer() {
   const { t } = useI18n();
   const hash = useSyncExternalStore(
@@ -24,7 +28,7 @@ export function IndustryExplorer() {
   );
   // Lựa chọn bằng tay chỉ có hiệu lực với hash lúc đó: bấm link ngành khác trên menu thì theo link mới.
   const [picked, setPicked] = useState<{ index: number; hash: string }>();
-  const fromHash = industries.findIndex((item) => item.id === hash);
+  const fromHash = industries.findIndex((item) => anchorOf(item.slug) === hash);
   const active = picked?.hash === hash ? picked.index : fromHash >= 0 ? fromHash : DEFAULT_INDEX;
   const current = industries[active]!;
 
@@ -57,33 +61,47 @@ export function IndustryExplorer() {
         </div>
       </div>
       <div className="flex flex-col">
-        {industries.map(({ id, name, points }, index) => {
+        {industries.map(({ slug, name, points }, index) => {
           const on = index === active;
           const pick = () => setPicked({ index, hash });
           return (
-            <button
-              key={id}
-              id={id}
-              type="button"
-              aria-expanded={on}
-              onClick={pick}
+            <div
+              key={slug}
+              id={anchorOf(slug)}
               onMouseEnter={pick}
-              onFocus={pick}
               className={cn(
-                'flex min-h-[78px] scroll-mt-32 flex-col justify-center gap-2.5 border-b py-4 text-left transition-[background-color,color,padding] duration-250',
+                'flex scroll-mt-32 border-b transition-[background-color,color,padding] duration-250 max-desk:flex-col',
                 on ? 'border-ink bg-ink px-6 text-white' : 'border-line text-ink',
               )}
             >
-              <span className="flex w-full items-center justify-between gap-5 text-[clamp(23px,2.1vw,29px)] leading-snug font-light">
-                {t(name)}
-                <Icon name="arrow" className={cn('size-[22px]', on ? 'text-gold' : 'text-soft')} />
-              </span>
-              {on && (
-                <span className="text-base leading-relaxed text-pale desk:hidden">
-                  {points.map((point) => t(point)).join(' · ')}
+              <button
+                type="button"
+                aria-expanded={on}
+                onClick={pick}
+                onFocus={pick}
+                className="flex min-h-[78px] flex-1 flex-col justify-center gap-2.5 py-4 text-left"
+              >
+                <span className="flex w-full items-center justify-between gap-5 text-[clamp(23px,2.1vw,29px)] leading-snug font-light">
+                  {t(name)}
+                  {!on && <Icon name="arrow" className="size-[22px] text-soft" />}
                 </span>
+                {on && (
+                  <span className="text-base leading-relaxed text-pale desk:hidden">
+                    {points.map((point) => t(point)).join(' · ')}
+                  </span>
+                )}
+              </button>
+              {on && (
+                <ArrowLink
+                  href={industryPath(slug)}
+                  aria-label={t('Xem chi tiết ngành {name}', { name: t(name) })}
+                  className="whitespace-nowrap text-white max-desk:mb-4 max-desk:self-start"
+                  arrowClassName="text-gold"
+                >
+                  {t('Xem chi tiết')}
+                </ArrowLink>
               )}
-            </button>
+            </div>
           );
         })}
       </div>

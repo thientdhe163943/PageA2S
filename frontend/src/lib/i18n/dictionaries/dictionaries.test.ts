@@ -4,11 +4,12 @@ import ts from 'typescript';
 import { describe, expect, it } from 'vitest';
 import { admin } from './admin';
 import { common } from './common';
+import { industries } from './industries';
 import { pages } from './pages';
 import { services } from './services';
 
 const SRC = join(import.meta.dirname, '../../..');
-const website = { ...services, ...pages, ...common };
+const website = { ...services, ...industries, ...pages, ...common };
 const adminSite = { ...common, ...admin };
 const VIETNAMESE = /[àáảãạăằắẳẵặâầấẩẫậđèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵ]/i;
 
@@ -26,7 +27,7 @@ const FILES = [
   ...['app/(public)', 'components/home', 'components/news', 'components/services', 'components/site'].flatMap(
     filesIn,
   ),
-  ...['articles', 'company', 'industries', 'navigation', 'service-list', 'services'].map(
+  ...['articles', 'company', 'industries', 'industry-details', 'navigation', 'service-list', 'services'].map(
     (name) => `lib/site/${name}.ts`,
   ),
 ];
@@ -174,7 +175,7 @@ describe('bản dịch của website', () => {
   it('không có câu nào khai báo hai lần ở các file khác nhau', () => {
     // Website và trang quản trị là hai bộ chữ riêng, chỉ dùng chung `common`.
     for (const dictionaries of [
-      [common, pages, services],
+      [common, pages, services, industries],
       [common, admin],
     ]) {
       const keys = dictionaries.flatMap((dictionary) => Object.keys(dictionary));
