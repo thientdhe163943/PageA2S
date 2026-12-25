@@ -1,5 +1,10 @@
 import type { StaticImageData } from 'next/image';
 import city from '@/assets/site/city.jpg';
+import calculator from '@/assets/site/news/calculator.jpg';
+import coins from '@/assets/site/news/coins.jpg';
+import dashboard from '@/assets/site/news/dashboard.jpg';
+import receipt from '@/assets/site/news/receipt.jpg';
+import spreadsheet from '@/assets/site/news/spreadsheet.jpg';
 import room from '@/assets/site/room.jpg';
 import sign from '@/assets/site/sign.jpg';
 import latte from '@/assets/site/tiles/latte.jpg';
@@ -22,6 +27,11 @@ export const categoryLabel = (code: ArticleCategory) =>
 
 /** Ảnh bìa có sẵn, chọn được bên cạnh ảnh admin tải lên. Bài viết lưu tên khóa. */
 export const ARTICLE_COVERS: Record<string, { image: StaticImageData; label: string }> = {
+  receipt: { image: receipt, label: 'Hóa đơn bán hàng' },
+  calculator: { image: calculator, label: 'Tính toán số liệu' },
+  spreadsheet: { image: spreadsheet, label: 'Bảng tính trên máy' },
+  dashboard: { image: dashboard, label: 'Biểu đồ báo cáo' },
+  coins: { image: coins, label: 'Các chồng tiền xu' },
   sign: { image: sign, label: 'Ký hồ sơ' },
   towers: { image: towers, label: 'Tòa nhà văn phòng' },
   room: { image: room, label: 'Phòng họp' },
@@ -41,5 +51,5 @@ export function coverOf(key: string | null): Cover | undefined {
 
 export const coverPath = (cover: Cover) => (typeof cover.src === 'string' ? cover.src : cover.src.src);
 
-/** Bài đầu trang luôn cần ảnh lớn. */
+/** Mọi thẻ bài viết đều có ảnh, bài chưa chọn ảnh thì dùng ảnh này. */
 export const FALLBACK_COVER: Cover = { src: towers, placeholder: 'blur' };

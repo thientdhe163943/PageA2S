@@ -9,13 +9,13 @@ import { useEffect } from 'react';
 import { toast } from 'sonner';
 import { articlesApi } from '@/lib/api/endpoints/articles';
 import { useI18n } from '@/lib/i18n/lang-provider';
-import type { Article, ArticleCategory, ArticleListQuery, ArticleRequest } from '@/types/articles';
+import type { Article, ArticleListQuery, ArticleRequest } from '@/types/articles';
 import type { Lang } from '@/types/lang';
-import { articleQueries } from './article-queries';
+import { articleQueries, type PublishedArticleFilter } from './article-queries';
 
 /** Bài đã đăng trên website, tải thêm từng trang. */
-export const usePublishedArticles = (lang: Lang, category?: ArticleCategory) =>
-  useInfiniteQuery(articleQueries.published(lang, category));
+export const usePublishedArticles = (lang: Lang, filter: PublishedArticleFilter) =>
+  useInfiniteQuery(articleQueries.published(lang, filter));
 
 /** Đếm một lượt xem cho mỗi bài trong mỗi phiên trình duyệt. Hỏng thì bỏ qua, người đọc không cần biết. */
 export function useRecordArticleView(slug: string) {

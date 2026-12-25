@@ -4,99 +4,56 @@
  */
 import 'dotenv/config';
 import { PrismaPg } from '@prisma/adapter-pg';
-import {
-  parseRichContent,
-  type RichMark,
-  type RichNode,
-} from '../src/domain/value-objects/rich-content.vo.js';
 import { slugify } from '../src/domain/value-objects/slug.vo.js';
 import { type Prisma, PrismaClient } from '../src/infrastructure/persistence/prisma/generated/client.js';
+import { bold, callout, doc, h2, link, list, p, table } from './article-content.js';
 
-// ----- Vài hàm ngắn để viết tài liệu của trình soạn thảo -----
-const text = (value: string, ...marks: RichMark[]): RichNode => ({
-  type: 'text',
-  text: value,
-  ...(marks.length && { marks }),
-});
-const link = (value: string, href: string) => text(value, { type: 'link', attrs: { href } });
-const p = (...content: (string | RichNode)[]): RichNode => ({
-  type: 'paragraph',
-  content: content.map((item) => (typeof item === 'string' ? text(item) : item)),
-});
-const h2 = (value: string): RichNode => ({
-  type: 'heading',
-  attrs: { level: 2 },
-  content: [text(value)],
-});
-const list = (...items: RichNode[]): RichNode => ({
-  type: 'bulletList',
-  content: items.map((item) => ({ type: 'listItem', content: [item] })),
-});
-const table = ([head, ...rows]: string[][]): RichNode => {
-  const row = (type: string, cells: string[]) => ({
-    type: 'tableRow',
-    content: cells.map((cell) => ({ type, content: [p(cell)] })),
-  });
-  return {
-    type: 'table',
-    content: [row('tableHeader', head), ...rows.map((r) => row('tableCell', r))],
-  };
-};
-
-const TAX_DEADLINES = parseRichContent({
-  type: 'doc',
-  content: [
+const TAX_DEADLINES = doc(
+  p(
+    'Trễ hạn thường không phải vì thiếu số liệu mà vì chứng từ về muộn. Bài này tóm tắt ba mốc nộp hồ sơ doanh nghiệp gặp nhiều nhất và cách chuẩn bị để không phải chạy vào ngày cuối.',
+  ),
+  h2('Ba mốc cần nhớ'),
+  p(
+    'Hạn nộp phụ thuộc vào kỳ khai của doanh nghiệp. Nếu chưa rõ mình khai theo tháng hay theo quý, hãy xem lại thông báo của cơ quan thuế hoặc hỏi người phụ trách kế toán.',
+  ),
+  table([
+    ['Hồ sơ', 'Hạn nộp chậm nhất', 'Kỳ sắp tới'],
+    ['Khai theo tháng', 'Ngày 20 của tháng sau', 'Tháng 12/2026: ngày 20/1/2027'],
+    ['Khai theo quý', 'Ngày cuối của tháng đầu quý sau', 'Quý IV/2026: ngày 31/1/2027'],
+    ['Quyết toán năm', 'Ngày cuối của tháng thứ ba kể từ khi kết thúc năm', 'Năm 2026: ngày 31/3/2027'],
+  ]),
+  callout(
+    bold('Lưu ý.'),
+    ' Ngày 31/1/2027 rơi vào Chủ nhật. [Kế toán trưởng xác nhận quy định áp dụng khi hạn nộp trùng ngày nghỉ trước khi đăng bài.]',
+  ),
+  h2('Chuẩn bị trước mỗi kỳ'),
+  p('Một lịch làm việc đơn giản giúp giảm phần lớn việc phải làm gấp:'),
+  list(
+    p('Chốt ngày gửi hóa đơn, chứng từ cố định trong tháng.'),
+    p('Đối chiếu hóa đơn đầu vào, đầu ra với sao kê ngân hàng.'),
+    p('Người có thẩm quyền xem số liệu trước hạn nộp vài ngày.'),
+    p('Lưu thông báo tiếp nhận hồ sơ sau khi nộp.'),
+  ),
+  h2('Khi tờ khai có sai sót'),
+  p(
+    'Phát hiện sớm luôn dễ xử lý hơn. Hãy ghi lại kỳ khai, chỉ tiêu bị sai và chứng từ liên quan, sau đó trao đổi với người phụ trách thuế về việc nộp hồ sơ khai bổ sung. [Kế toán trưởng bổ sung điều kiện và thời hạn theo văn bản hiện hành.]',
+  ),
+  h2('Nguồn tham khảo'),
+  list(
     p(
-      'Trễ hạn thường không phải vì thiếu số liệu mà vì chứng từ về muộn. Bài này tóm tắt ba mốc nộp hồ sơ doanh nghiệp gặp nhiều nhất và cách chuẩn bị để không phải chạy vào ngày cuối.',
-    ),
-    h2('Ba mốc cần nhớ'),
-    p(
-      'Hạn nộp phụ thuộc vào kỳ khai của doanh nghiệp. Nếu chưa rõ mình khai theo tháng hay theo quý, hãy xem lại thông báo của cơ quan thuế hoặc hỏi người phụ trách kế toán.',
-    ),
-    table([
-      ['Hồ sơ', 'Hạn nộp chậm nhất', 'Kỳ sắp tới'],
-      ['Khai theo tháng', 'Ngày 20 của tháng sau', 'Tháng 12/2026: ngày 20/1/2027'],
-      ['Khai theo quý', 'Ngày cuối của tháng đầu quý sau', 'Quý IV/2026: ngày 31/1/2027'],
-      ['Quyết toán năm', 'Ngày cuối của tháng thứ ba kể từ khi kết thúc năm', 'Năm 2026: ngày 31/3/2027'],
-    ]),
-    {
-      type: 'callout',
-      content: [
-        p(
-          text('Lưu ý.', { type: 'bold' }),
-          ' Ngày 31/1/2027 rơi vào Chủ nhật. [Kế toán trưởng xác nhận quy định áp dụng khi hạn nộp trùng ngày nghỉ trước khi đăng bài.]',
-        ),
-      ],
-    },
-    h2('Chuẩn bị trước mỗi kỳ'),
-    p('Một lịch làm việc đơn giản giúp giảm phần lớn việc phải làm gấp:'),
-    list(
-      p('Chốt ngày gửi hóa đơn, chứng từ cố định trong tháng.'),
-      p('Đối chiếu hóa đơn đầu vào, đầu ra với sao kê ngân hàng.'),
-      p('Người có thẩm quyền xem số liệu trước hạn nộp vài ngày.'),
-      p('Lưu thông báo tiếp nhận hồ sơ sau khi nộp.'),
-    ),
-    h2('Khi tờ khai có sai sót'),
-    p(
-      'Phát hiện sớm luôn dễ xử lý hơn. Hãy ghi lại kỳ khai, chỉ tiêu bị sai và chứng từ liên quan, sau đó trao đổi với người phụ trách thuế về việc nộp hồ sơ khai bổ sung. [Kế toán trưởng bổ sung điều kiện và thời hạn theo văn bản hiện hành.]',
-    ),
-    h2('Nguồn tham khảo'),
-    list(
-      p(
-        link(
-          'VOV: các mốc thời hạn nộp hồ sơ khai thuế từ 1/7/2026',
-          'https://vov.vn/kinh-te/10-moc-thoi-han-nop-ho-so-khai-thue-nguoi-nop-thue-can-luu-y-tu-172026-post1315704.vov',
-        ),
-      ),
-      p(
-        link(
-          'Thư viện Pháp luật: Luật Quản lý thuế số 108/2025/QH15',
-          'https://thuvienphapluat.vn/van-ban/Thue-Phi-Le-Phi/Luat-Quan-ly-thue-2025-so-108-2025-QH15-675268.aspx?dll=true',
-        ),
+      link(
+        'VOV: các mốc thời hạn nộp hồ sơ khai thuế từ 1/7/2026',
+        'https://vov.vn/kinh-te/10-moc-thoi-han-nop-ho-so-khai-thue-nguoi-nop-thue-can-luu-y-tu-172026-post1315704.vov',
       ),
     ),
-  ],
-}) as unknown as Prisma.InputJsonObject;
+    p(
+      link(
+        'Thư viện Pháp luật: Luật Quản lý thuế số 108/2025/QH15',
+        'https://thuvienphapluat.vn/van-ban/Thue-Phi-Le-Phi/Luat-Quan-ly-thue-2025-so-108-2025-QH15-675268.aspx?dll=true',
+      ),
+    ),
+  ),
+);
 
 type Draft = Pick<Prisma.ArticleCreateManyInput, 'category' | 'title' | 'summary' | 'coverImage' | 'content'>;
 

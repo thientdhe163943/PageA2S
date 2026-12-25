@@ -208,6 +208,11 @@ export const common: Dictionary = {
     'それまでの間、ご質問をお送りいただければ担当者が直接お答えします。',
   ],
   'Đang tải…': ['Loading…', '読み込み中…'],
+  'Chưa có bài viết nào khớp. Hãy thử từ khóa ngắn hơn.': [
+    'No matching articles. Try a shorter keyword.',
+    '該当する記事がありません。短いキーワードでお試しください。',
+  ],
+  'Xem thêm': ['Read more', '続きを読む'],
   'Xem thêm bài viết': ['Show more articles', '記事をもっと見る'],
   '{minutes} phút đọc': ['{minutes} min read', '{minutes}分で読めます'],
 

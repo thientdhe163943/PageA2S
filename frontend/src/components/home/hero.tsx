@@ -1,3 +1,5 @@
+import Image from 'next/image';
+import building from '@/assets/site/asia-group-building.jpg';
 import { ArrowLink, GoldLink } from '@/components/site/links';
 import { PageTitle } from '@/components/site/section';
 import { getI18n } from '@/lib/i18n/server';
@@ -7,7 +9,18 @@ import { ReelCarousel } from './reel-carousel';
 export async function Hero() {
   const { t } = await getI18n();
   return (
-    <section className="overflow-hidden bg-ink text-white">
+    <section className="relative isolate overflow-hidden bg-ink text-white">
+      {/* Tòa nhà Asia Group, nơi đặt văn phòng công ty: chỉ để làm nền nên phủ màu đậm cho chữ luôn dễ đọc. */}
+      <Image
+        src={building}
+        alt=""
+        fill
+        loading="eager"
+        placeholder="blur"
+        sizes="100vw"
+        className="-z-10 object-cover object-[50%_40%]"
+      />
+      <div className="absolute inset-0 -z-10 bg-linear-to-b from-ink via-ink/72 via-30% to-ink/90" />
       <div className="site-wrap flex flex-col items-center gap-6 pt-9 text-center">
         <PageTitle className="animate-unblur">
           {t('Bạn lo kinh doanh,')}

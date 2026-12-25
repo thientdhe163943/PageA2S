@@ -66,6 +66,11 @@ const BACKEND = join(SRC, '../../backend/src/application');
 
 /** Tên các ảnh có sẵn, chỉ hiện trong trang quản trị. */
 const NOT_SHOWN = [
+  'Hóa đơn bán hàng',
+  'Tính toán số liệu',
+  'Bảng tính trên máy',
+  'Biểu đồ báo cáo',
+  'Các chồng tiền xu',
   'Ký hồ sơ',
   'Tòa nhà văn phòng',
   'Phòng họp',

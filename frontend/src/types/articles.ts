@@ -81,11 +81,11 @@ export interface PublishedArticleListQuery {
   page?: number;
   limit?: number;
   category?: ArticleCategory;
+  search?: string;
   lang?: Lang;
 }
 
 export interface ArticleListQuery extends Omit<PublishedArticleListQuery, 'lang'> {
-  search?: string;
   /** Chỉ lấy bài đã có bản dịch sang ngôn ngữ này. */
   translatedTo?: TranslationLang;
   status?: ArticleStatus;

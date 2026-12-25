@@ -1,66 +1,66 @@
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
-import { PageTitle } from '@/components/site/section';
 import { SiteLink } from '@/components/site/site-link';
 import { SlimCta } from '@/components/site/slim-cta';
-import { articleQueries } from '@/hooks/article-queries';
+import { articleQueries, type PublishedArticleFilter } from '@/hooks/article-queries';
 import { getServerQueryClient } from '@/lib/api/server-query';
 import { getI18n } from '@/lib/i18n/server';
 import { ARTICLE_CATEGORIES } from '@/lib/site/articles';
 import { categoryPath, PATHS } from '@/lib/site/navigation';
 import { cn } from '@/lib/utils/cn';
 import type { ArticleCategory } from '@/types/articles';
+import { NewsBanner } from './news-banner';
 import { NewsBrowser } from './news-browser';
+import { NewsSidebar } from './news-sidebar';
 
 const TABS: { label: string; href: string; code?: ArticleCategory }[] = [
   { label: 'Tất cả', href: PATHS.news },
   ...ARTICLE_CATEGORIES.map(({ code, slug, label }) => ({ label, href: categoryPath(slug), code })),
 ];
 
-/** Trang tin tức, dùng cho "Tất cả" và từng chuyên mục. Mỗi chuyên mục là một địa chỉ riêng để chia sẻ được. */
-export async function NewsPage({ category }: { category?: ArticleCategory }) {
+/**
+ * Trang tin tức, dùng cho "Tất cả", từng chuyên mục và kết quả tìm kiếm. Mỗi chuyên mục là một địa chỉ riêng để chia
+ * sẻ được.
+ */
+export async function NewsPage({ category, search }: PublishedArticleFilter) {
   const { lang, t } = await getI18n();
   const queryClient = getServerQueryClient();
   // prefetch không ném lỗi: API chưa sẵn sàng thì trình duyệt tự tải lại và báo lỗi nếu cần.
-  await queryClient.prefetchInfiniteQuery(articleQueries.published(lang, category));
-  const current = TABS.find((tab) => tab.code === category)!;
+  await queryClient.prefetchInfiniteQuery(articleQueries.published(lang, { category, search }));
+  const current = search ? undefined : TABS.find((tab) => tab.code === category);
 
   return (
     <>
-      <div className="site-wrap pt-[clamp(40px,4.6vw,68px)]">
-        <div className="flex flex-wrap items-end justify-between gap-x-16 gap-y-5">
-          <PageTitle className="text-ink animate-unblur">
-            {t(category ? current.label : 'Tin tức và kiến thức')}
-          </PageTitle>
-          <p className="flex-[0_1_400px] text-[19px] text-soft animate-rise">
-            {t('Quy định mới và kinh nghiệm thực tế, viết để chủ doanh nghiệp đọc là hiểu.')}
-          </p>
-        </div>
-        <nav
-          aria-label={t('Chuyên mục')}
-          className="mt-[clamp(28px,3.4vw,48px)] flex gap-8 overflow-x-auto border-b border-ink [scrollbar-width:none]"
-        >
-          {TABS.map((tab) => {
-            const active = tab === current;
-            return (
-              <SiteLink
-                key={tab.href}
-                href={tab.href}
-                aria-current={active ? 'page' : undefined}
-                className={cn(
-                  'flex min-h-[54px] flex-none items-center border-b-3 whitespace-nowrap transition-colors focus-visible:-outline-offset-2',
-                  active
-                    ? 'border-gold-deep font-semibold text-ink'
-                    : 'border-transparent font-medium text-soft hover:text-ink',
-                )}
-              >
-                {t(tab.label)}
-              </SiteLink>
-            );
-          })}
+      <NewsBanner
+        centered
+        title={t(search ? 'Kết quả tìm kiếm' : category ? (current?.label ?? 'Tin tức') : 'Tin tức')}
+      />
+      <div className="site-wrap pt-[clamp(32px,4.6vw,64px)] pb-[clamp(52px,8.4vw,120px)]">
+        <nav aria-label={t('Chuyên mục')} className="flex flex-wrap gap-2.5">
+          {TABS.map((tab) => (
+            <SiteLink
+              key={tab.href}
+              href={tab.href}
+              aria-current={tab === current ? 'page' : undefined}
+              className={cn(
+                'inline-flex min-h-11 items-center px-5 font-medium transition-colors',
+                tab === current ? 'bg-navy text-white' : 'bg-mist text-navy hover:bg-gold hover:text-ink',
+              )}
+            >
+              {t(tab.label)}
+            </SiteLink>
+          ))}
         </nav>
-        <HydrationBoundary state={dehydrate(queryClient)}>
-          <NewsBrowser category={category} />
-        </HydrationBoundary>
+        <div className="mt-[clamp(24px,2.8vw,40px)] grid gap-x-7 gap-y-14 desk:grid-cols-[minmax(0,1fr)_minmax(320px,400px)]">
+          <div className="min-w-0">
+            {search && (
+              <p className="mb-7 text-xl text-ink">{t('Bài viết có “{query}”', { query: search })}</p>
+            )}
+            <HydrationBoundary state={dehydrate(queryClient)}>
+              <NewsBrowser category={category} search={search} />
+            </HydrationBoundary>
+          </div>
+          <NewsSidebar search={search} />
+        </div>
       </div>
       <SlimCta
         title={t('Bài viết chưa trả lời đúng trường hợp của bạn?')}

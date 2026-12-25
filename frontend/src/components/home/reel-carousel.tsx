@@ -52,7 +52,7 @@ export function ReelCarousel() {
             <div className="absolute inset-x-0 top-2/5 bottom-0 bg-linear-to-t from-ink/92 from-12% to-ink/0" />
             <span
               data-label
-              className="absolute right-2.5 left-3.5 text-base leading-tight font-medium text-balance text-white"
+              className="absolute top-0 left-3.5 text-base leading-tight font-medium text-balance text-white"
             >
               {t(label)}
             </span>

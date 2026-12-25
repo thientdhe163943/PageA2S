@@ -13,6 +13,8 @@ const PATHS = {
   search: 'M4.500 10.500a6 6 0 1 0 12 0a6 6 0 1 0-12 0m10.500 4.500 5 5',
   scale: 'M12 4v16M7 20h10M5 7h14M5 7l-2.500 6h5zM19 7l-2.500 6h5z',
   arrow: 'M5 12h14M13 6l6 6-6 6',
+  upRight: 'M7 17 17 7M8.500 7H17v8.500',
+  next: 'm9.500 6 6 6-6 6',
   back: 'M19 12H5M11 6l-6 6 6 6',
   chevron: 'm6 9 6 6 6-6',
   plus: 'M12 5v14M5 12h14',

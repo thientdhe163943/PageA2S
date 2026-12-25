@@ -7,6 +7,7 @@ export const PATHS = {
   services: '/dich-vu',
   industries: '/nganh-nghe',
   news: '/tin-tuc',
+  newsSearch: '/tin-tuc/tim-kiem',
   contact: '/lien-he',
   faq: '/cau-hoi-thuong-gap',
   privacy: '/chinh-sach-bao-mat',

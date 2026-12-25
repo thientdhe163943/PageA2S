@@ -133,9 +133,9 @@ export const pages: Dictionary = {
     'You receive reports, explanations of the figures and deadline reminders.',
     '報告書と数字の説明、期限のお知らせをお届けします。',
   ],
-  'Góc nhìn chuyên môn': ['Expert insights', '専門家の視点'],
+  'Blog và tin tức': ['Blog & news', 'ブログ・お知らせ'],
+  'Tin tức mới nhất, cập nhật kịp thời': ['The latest news, right on time', '最新情報をいち早くお届けします'],
   'Tất cả bài viết': ['All articles', 'すべての記事'],
-  'Xem theo chủ đề': ['Browse by topic', 'テーマから探す'],
   'Trung tâm Thành phố Hồ Chí Minh lúc hoàng hôn': [
     'Central Ho Chi Minh City at dusk',
     '夕暮れのホーチミン市中心部',
@@ -409,10 +409,11 @@ export const pages: Dictionary = {
     '新しい税制、会計の知識、実務の経験を経営者の方にお届けします。',
   ],
   'Tất cả': ['All', 'すべて'],
-  'Quy định mới và kinh nghiệm thực tế, viết để chủ doanh nghiệp đọc là hiểu.': [
-    'New rules and practical experience, written so that business owners can understand them.',
-    '新しい規定や実務の経験を、経営者の方にわかりやすくお伝えします。',
-  ],
+  'Tìm kiếm': ['Search', '検索'],
+  'Tìm bài viết': ['Search articles', '記事を検索'],
+  'Kết quả tìm kiếm': ['Search results', '検索結果'],
+  'Bài viết có “{query}”': ['Articles matching “{query}”', '「{query}」を含む記事'],
+  'Dịch vụ của chúng tôi': ['Our services', 'サービス一覧'],
   'Chuyên mục': ['Categories', 'カテゴリー'],
   'Các bài viết thuộc chuyên mục {category}, dành cho chủ doanh nghiệp và kế toán.': [
     'Articles in {category}, for business owners and accountants.',

@@ -27,9 +27,12 @@ export function IndustryExplorer() {
     () => '',
   );
   // Lựa chọn bằng tay chỉ có hiệu lực với hash lúc đó: bấm link ngành khác trên menu thì theo link mới.
-  const [picked, setPicked] = useState<{ index: number; hash: string }>();
+  const [picked, setPicked] = useState<{ index: number; open: boolean; hash: string }>();
   const fromHash = industries.findIndex((item) => anchorOf(item.slug) === hash);
-  const active = picked?.hash === hash ? picked.index : fromHash >= 0 ? fromHash : DEFAULT_INDEX;
+  const choice = picked?.hash === hash ? picked : undefined;
+  // Khung bên trái luôn giữ ngành xem gần nhất; hàng trong danh sách chỉ mở khi đang được chọn.
+  const active = choice?.index ?? (fromHash >= 0 ? fromHash : DEFAULT_INDEX);
+  const open = choice?.open ?? fromHash >= 0;
   const current = industries[active]!;
 
   return (
@@ -60,15 +63,21 @@ export function IndustryExplorer() {
           </ul>
         </div>
       </div>
-      <div className="flex flex-col">
+      <div
+        className="flex flex-col"
+        // Rời chuột khỏi danh sách thì đóng hàng đang mở. Chạm ngón tay không tính, nếu không hàng vừa mở sẽ đóng ngay.
+        onPointerLeave={(e) => {
+          if (e.pointerType === 'mouse') setPicked({ index: active, open: false, hash });
+        }}
+      >
         {industries.map(({ slug, name, points }, index) => {
-          const on = index === active;
-          const pick = () => setPicked({ index, hash });
+          const on = open && index === active;
+          const pick = () => setPicked({ index, open: true, hash });
           return (
             <div
               key={slug}
               id={anchorOf(slug)}
-              onMouseEnter={pick}
+              onPointerEnter={(e) => e.pointerType === 'mouse' && pick()}
               className={cn(
                 'flex scroll-mt-32 border-b transition-[background-color,color,padding] duration-250 max-desk:flex-col',
                 on ? 'border-ink bg-ink px-6 text-white' : 'border-line text-ink',

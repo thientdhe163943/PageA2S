@@ -18,6 +18,7 @@ cp .env.example .env      # bỏ qua nếu đã có; thay JWT_SECRET, đặt SEE
 npm run db:deploy         # tạo bảng
 npm run db:seed           # tạo admin đầu tiên
 npm run db:seed:articles  # tùy chọn: 10 bài viết mẫu ở dạng bản nháp
+npm run db:seed:news      # tùy chọn: đăng 5 bài tin tức đầu tiên, đủ ba ngôn ngữ
 npm run start:dev         # http://localhost:4000/api/v1, tài liệu ở /docs
 
 cd ../frontend            # mở terminal khác

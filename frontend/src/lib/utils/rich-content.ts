@@ -21,8 +21,16 @@ export const isDocEmpty = (doc: RichNode) =>
 export const hasPendingImage = (doc: RichNode) =>
   someNode(doc, (n) => n.type === 'image' && !isMediaFile(n.attrs?.src));
 
-/** Id của một tiêu đề trong bài. Mục lục và phần nội dung cùng dùng hàm này nên luôn khớp nhau. */
-export const headingId = (text: string) => slugify(text) || 'muc';
+/** Có chữ ngoài bảng Latin, ví dụ tiếng Nhật. */
+const NON_LATIN = /[^\p{Script=Latin}\p{Script=Common}\p{Script=Inherited}]/u;
+
+/**
+ * Id của một tiêu đề trong bài. Mục lục và phần nội dung cùng dùng hàm này nên luôn khớp nhau. `slugify` bỏ hết chữ
+ * Nhật khiến các tiêu đề trùng id, nên tiêu đề loại đó giữ nguyên chữ.
+ */
+export const headingId = (text: string) =>
+  (NON_LATIN.test(text) ? text.replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '') : slugify(text)) ||
+  'muc';
 
 /** Các tiêu đề lớn trong bài, dùng làm mục lục. */
 export const articleHeadings = (doc: RichNode): { id: string; text: string }[] =>

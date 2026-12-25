@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cardBox, cardShape, PITCH, push, unpush, wrap } from './reel-geometry';
+import { cardBox, cardShape, LABEL_BOTTOM, MIDDLE, PITCH, push, unpush, wrap } from './reel-geometry';
 
 const DESKTOP = { radius: 706, maxD: Infinity };
 
@@ -15,6 +15,14 @@ describe('hình học băng thẻ', () => {
     const card = cardShape(3 * PITCH, DESKTOP);
     expect(card.rightHeight).toBeGreaterThan(card.leftHeight);
     expect(card.rightHeight).toBeGreaterThan(365);
+  });
+
+  it('đường đặt nhãn nằm trong mọi thẻ dù thẻ trôi tới đâu', () => {
+    for (let t = -4 * PITCH; t <= 4 * PITCH; t += 7) {
+      const card = cardShape(t, DESKTOP);
+      const bottom = MIDDLE - card.lift + Math.min(card.leftHeight, card.rightHeight) / 2;
+      expect(bottom).toBeGreaterThan(LABEL_BOTTOM - 10);
+    }
   });
 
   it('các thẻ nhìn thấy không chồng lên nhau', () => {

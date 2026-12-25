@@ -3,13 +3,26 @@ import type { RichNode } from '@/types/articles';
 import { articleHeadings, EMPTY_DOC, hasPendingImage, isDocEmpty, normalizeHref } from './rich-content';
 
 const text = (value: string): RichNode => ({ type: 'text', text: value });
-const heading = (level: number, ...content: RichNode[]): RichNode => ({ type: 'heading', attrs: { level }, content });
+const heading = (level: number, ...content: RichNode[]): RichNode => ({
+  type: 'heading',
+  attrs: { level },
+  content,
+});
 const doc = (...content: RichNode[]): RichNode => ({ type: 'doc', content });
 
 describe('articleHeadings', () => {
   it('chỉ lấy tiêu đề lớn, nối chữ khác định dạng và bỏ tiêu đề trống', () => {
     const content = doc(heading(2, text('Kê khai '), text('đúng hạn')), heading(3, text('Con')), heading(2));
     expect(articleHeadings(content)).toEqual([{ id: 'ke-khai-dung-han', text: 'Kê khai đúng hạn' }]);
+  });
+
+  it('tiêu đề tiếng Nhật có id riêng, không trùng nhau', () => {
+    const content = doc(
+      heading(2, text('1月から5月までの期限')),
+      heading(2, text('月ごとの準備')),
+      heading(2, text('1月')),
+    );
+    expect(articleHeadings(content).map(({ id }) => id)).toEqual(['1月から5月までの期限', '月ごとの準備', '1月']);
   });
 });
 

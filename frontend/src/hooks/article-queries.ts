@@ -3,15 +3,22 @@ import { articlesApi } from '@/lib/api/endpoints/articles';
 import type { ArticleCategory } from '@/types/articles';
 import type { Lang } from '@/types/lang';
 
+export interface PublishedArticleFilter {
+  category?: ArticleCategory;
+  /** Từ khóa tìm trong tiêu đề, tóm tắt và thẻ. */
+  search?: string;
+}
+
 /**
  * Truy vấn bài đã đăng, dùng chung cho trang dựng trên server và hook trên trình duyệt.
  * File này không gọi hook React nên Server Component import được.
  */
 export const articleQueries = {
-  published: (lang: Lang, category?: ArticleCategory) =>
+  published: (lang: Lang, { category, search }: PublishedArticleFilter = {}) =>
     infiniteQueryOptions({
-      queryKey: ['articles', 'published', lang, category ?? 'all'],
-      queryFn: ({ pageParam }) => articlesApi.findPublished({ lang, category, page: pageParam, limit: 10 }),
+      queryKey: ['articles', 'published', lang, { category, search }],
+      queryFn: ({ pageParam }) =>
+        articlesApi.findPublished({ lang, category, search, page: pageParam, limit: 10 }),
       initialPageParam: 1,
       getNextPageParam: ({ meta }) => (meta.page < meta.totalPages ? meta.page + 1 : undefined),
     }),
