@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cardBox, cardShape, MIN_WIDTH, PITCH, push, unpush, wrap } from './reel-geometry';
+import { cardBox, cardShape, MAX_VIEW, MIN_WIDTH, PITCH, push, unpush, wrap } from './reel-geometry';
 
 const DESKTOP = { radius: 706, maxD: Infinity };
 
@@ -31,6 +31,18 @@ describe('hình học băng thẻ', () => {
         const gapInFrame = a.right < 720 && b.left > -720;
         if (gapInFrame) expect(b.left - a.right).toBeGreaterThan(15);
       }
+    }
+  });
+
+  it('chín thẻ phủ kín hai mép ở bề ngang tối đa', () => {
+    const half = MAX_VIEW / 2;
+    const curve = { radius: (half * 706) / 720, maxD: 1.3 };
+    const span = 9 * PITCH;
+    for (let offset = 0; offset < PITCH; offset += 4) {
+      const cards = Array.from({ length: 9 }, (_, i) => cardShape(wrap(i * PITCH + offset, span), curve));
+      // Chỗ trống ở mép không được rộng hơn khe giữa hai thẻ.
+      expect(Math.min(...cards.map((card) => card.left)) + half).toBeLessThan(PITCH - MIN_WIDTH);
+      expect(half - Math.max(...cards.map((card) => card.right))).toBeLessThan(PITCH - MIN_WIDTH);
     }
   });
 

@@ -6,6 +6,8 @@ const PUSH = 0.083;
 export const MIDDLE = 207;
 /** Bề rộng thẻ ở tâm, cũng là thẻ hẹp nhất: nhãn lấy theo nó thì vừa mọi thẻ. */
 export const MIN_WIDTH = 170;
+/** Bề ngang nhìn thấy tối đa: rộng hơn nữa thì 9 thẻ không phủ kín hai mép. */
+export const MAX_VIEW = 1680;
 
 export interface Curve {
   /** Khoảng cách từ tâm mà tại đó d = 1. */

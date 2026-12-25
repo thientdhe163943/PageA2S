@@ -1,6 +1,8 @@
 'use client';
 
 import { useState, useSyncExternalStore } from 'react';
+import papers from '@/assets/site/objects/papers.webp';
+import { Drift } from '@/components/site/drift';
 import { Icon } from '@/components/site/icons';
 import { useI18n } from '@/lib/i18n/lang-provider';
 import { ArrowLink } from '@/components/site/links';
@@ -38,6 +40,13 @@ export function IndustryExplorer() {
   return (
     <Section
       id="nganh-nghe"
+      backdrop={
+        <Drift
+          image={papers}
+          from="left"
+          className="top-[30%] -left-14 w-[calc(var(--edge-width)-60px)] max-edge:hidden"
+        />
+      }
       innerClassName="grid grid-cols-[repeat(auto-fit,minmax(min(420px,100%),1fr))] gap-x-20 gap-y-12"
     >
       <div className="flex flex-col items-start gap-6">

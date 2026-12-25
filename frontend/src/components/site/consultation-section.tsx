@@ -1,7 +1,9 @@
 import { getI18n } from '@/lib/i18n/server';
 import { company, isFilled } from '@/lib/site/company';
+import { cn } from '@/lib/utils/cn';
 import type { AccountingService } from '@/types/consultations';
 import { ConsultationForm } from './consultation-form';
+import { Icon } from './icons';
 import { Reveal } from './reveal';
 import { Section, SectionTitle } from './section';
 
@@ -48,18 +50,26 @@ export async function ConsultationSection({
           </ol>
         ) : (
           <dl className="mt-3">
-            {[
-              [t('Điện thoại'), company.phone],
-              [t('Email'), company.email],
-              [t('Giờ làm việc'), t(company.workingHours)],
-            ]
-              .filter(([, value]) => isFilled(value!))
-              .map(([label, value]) => (
+            {(
+              [
+                { icon: 'phone', label: t('Điện thoại'), value: company.phone },
+                { icon: 'mail', label: t('Email'), value: company.email },
+                { icon: 'clock', label: t('Giờ làm việc'), value: t(company.workingHours) },
+              ] as const
+            )
+              .filter(({ value }) => isFilled(value))
+              .map(({ icon, label, value }) => (
                 <div
                   key={label}
                   className="flex flex-wrap justify-between gap-x-6 gap-y-1 border-t border-navy-line py-4"
                 >
-                  <dt className="text-pale">{label}</dt>
+                  <dt className="flex items-center gap-3 text-pale">
+                    <Icon
+                      name={icon}
+                      className={cn('size-5 text-gold', icon === 'phone' && 'animate-ring')}
+                    />
+                    {label}
+                  </dt>
                   <dd className="font-semibold">{value}</dd>
                 </div>
               ))}

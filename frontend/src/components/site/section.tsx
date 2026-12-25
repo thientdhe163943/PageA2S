@@ -1,5 +1,6 @@
 import type { HTMLAttributes } from 'react';
 import { cn } from '@/lib/utils/cn';
+import { Letters } from './letters';
 
 const TONES = {
   white: '',
@@ -19,14 +20,21 @@ export const Section = ({
   spacing = 'normal',
   className,
   innerClassName,
+  backdrop,
   children,
   ...rest
 }: HTMLAttributes<HTMLElement> & {
   tone?: keyof typeof TONES;
   spacing?: keyof typeof SPACING;
   innerClassName?: string;
+  /** Hình trang trí nằm sau nội dung, tính vị trí theo cả chiều ngang trang. */
+  backdrop?: React.ReactNode;
 }) => (
-  <section className={cn('scroll-mt-[76px]', TONES[tone], className)} {...rest}>
+  <section
+    className={cn('scroll-mt-[76px]', backdrop && 'relative isolate overflow-clip', TONES[tone], className)}
+    {...rest}
+  >
+    {backdrop && <div className="absolute inset-0 -z-10 mx-auto max-w-[2300px]">{backdrop}</div>}
     <div className={cn('site-wrap', SPACING[spacing], innerClassName)}>{children}</div>
   </section>
 );
@@ -42,6 +50,7 @@ export const PageTitle = ({ className, children }: { className?: string; childre
   </h1>
 );
 
+/** Tiêu đề là một câu chữ thì từng chữ cái chạy vào khi cuộn tới. */
 export const SectionTitle = ({ className, children }: { className?: string; children: React.ReactNode }) => (
   <h2
     className={cn(
@@ -49,7 +58,7 @@ export const SectionTitle = ({ className, children }: { className?: string; chil
       className,
     )}
   >
-    {children}
+    {typeof children === 'string' ? <Letters text={children} /> : children}
   </h2>
 );
 

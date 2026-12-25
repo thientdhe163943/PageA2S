@@ -27,7 +27,7 @@ export function ReelCarousel() {
   }, [paused]);
 
   return (
-    <div className="mt-3 [--reel-h:clamp(320px,28.5vw,620px)] animate-rise-late">
+    <div className="mt-3 [--reel-h:clamp(320px,24.4vw,620px)] animate-rise-late">
       <div
         ref={box}
         tabIndex={0}
@@ -46,7 +46,7 @@ export function ReelCarousel() {
               fill
               loading="eager"
               draggable={false}
-              sizes="(min-width: 1440px) 15vw, 220px"
+              sizes="(min-width: 1440px) 13vw, 220px"
               className="pointer-events-none object-cover"
             />
             <div className="absolute inset-x-0 top-2/5 bottom-0 bg-linear-to-t from-ink/92 from-12% to-ink/0" />

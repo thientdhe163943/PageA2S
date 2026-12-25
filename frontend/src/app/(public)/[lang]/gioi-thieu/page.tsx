@@ -180,7 +180,7 @@ export default async function AboutPage() {
           <div className="grid grid-cols-[repeat(auto-fit,minmax(min(230px,100%),1fr))] gap-x-12">
             {company.stats.map(({ value, label }) => (
               <p key={label} className="flex flex-col gap-1.5 border-t border-ink pt-6 pb-8">
-                <span className="text-6xl leading-[1.1] font-light tracking-[-0.03em] whitespace-nowrap text-ink">
+                <span className="text-[min(54px,15vw)] leading-[1.1] font-light tracking-[-0.03em] whitespace-nowrap text-ink">
                   {t(value)}
                 </span>
                 <span className="text-lg text-soft">{t(label)}</span>

@@ -1,4 +1,4 @@
-import { cardBox, cardShape, MIDDLE, MIN_WIDTH, PITCH, unpush, wrap } from './reel-geometry';
+import { cardBox, cardShape, MAX_VIEW, MIDDLE, MIN_WIDTH, PITCH, unpush, wrap } from './reel-geometry';
 
 const AUTO = -40; // u mỗi giây, phải sang trái
 const DECAY = 3; // đà mất 95% mỗi giây
@@ -56,7 +56,7 @@ export function mountReel(reel: HTMLElement): Reel {
     const w = reel.clientWidth;
     const h = reel.clientHeight;
     if (!w || !h) return;
-    view.px = Math.max(w / 1440, h / 410);
+    view.px = Math.max(w / MAX_VIEW, h / 410);
     view.half = w / view.px / 2;
     view.radius = (view.half * 706) / 720; // độ cong tính theo phần nhìn thấy
     // Bề rộng nhãn không đổi theo thẻ, để chữ không lúc một dòng lúc hai dòng.

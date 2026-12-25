@@ -21,13 +21,13 @@ export async function Hero() {
         className="-z-10 object-cover object-[50%_40%]"
       />
       <div className="absolute inset-0 -z-10 bg-linear-to-b from-ink via-ink/72 via-30% to-ink/90" />
-      <div className="site-wrap flex flex-col items-center gap-6 pt-9 text-center">
-        <PageTitle className="animate-unblur">
+      <div className="site-wrap flex flex-col items-center gap-5 pt-8 text-center">
+        <PageTitle className="text-[clamp(38px,min(4.6vw,7.2svh),66px)] leading-[1.14] animate-unblur">
           {t('Bạn lo kinh doanh,')}
           <br />
           {t('chúng tôi lo con số')}
         </PageTitle>
-        <p className="max-w-[620px] text-xl leading-normal text-balance text-pale animate-rise">
+        <p className="max-w-[620px] text-lg leading-normal lg:max-w-none text-balance text-pale animate-rise">
           {t('Kế toán, thuế và tư vấn tài chính cho doanh nghiệp thuộc nhiều ngành nghề tại Việt Nam.')}
         </p>
         <div className="flex flex-wrap items-center justify-center gap-x-7 gap-y-2 animate-rise">

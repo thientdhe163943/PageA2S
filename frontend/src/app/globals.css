@@ -67,11 +67,15 @@
   --breakpoint-pad: 43.75rem; /* 700px */
   --breakpoint-desk: 73.75rem; /* 1180px: đủ chỗ cho menu đầy đủ của cả ba ngôn ngữ */
 
+  --breakpoint-edge: 110rem; /* 1760px: hai bên nội dung đủ rộng để đặt vật trang trí ở mép */
+
   --ease-site: cubic-bezier(0.16, 1, 0.3, 1);
   --animate-unblur: unblur 0.9s var(--ease-site) 0.1s backwards;
   --animate-rise: rise 0.8s var(--ease-site) 0.35s backwards;
   --animate-rise-late: rise 1.1s var(--ease-site) 0.5s backwards;
   --animate-drop: drop 0.28s var(--ease-site);
+  --animate-letter: letter 0.65s var(--ease-site) backwards;
+  --animate-ring: ring 4s ease-in-out infinite;
   --animate-logo-draw: logo-draw 1.25s cubic-bezier(0.4, 0, 0.2, 1) backwards;
   --animate-logo-fill: logo-fill 0.75s cubic-bezier(0.65, 0, 0.35, 1) 0.9s backwards;
   --animate-logo-outline-out: fade-out 0.5s ease-out 1.15s forwards;
@@ -87,6 +91,29 @@
     from {
       opacity: 0;
       translate: 0 28px;
+    }
+  }
+  @keyframes letter {
+    from {
+      opacity: 0;
+      translate: 0.6em 0.25em;
+      rotate: 32deg;
+    }
+  }
+  /* Chuông rung ngắn rồi nghỉ, để không gây rối mắt. */
+  @keyframes ring {
+    0%,
+    16%,
+    100% {
+      rotate: 0deg;
+    }
+    3%,
+    9% {
+      rotate: -16deg;
+    }
+    6%,
+    12% {
+      rotate: 16deg;
     }
   }
   /* Danh sách lặp hai lần, dịch đúng một nửa nên vòng chạy liền mạch. */
@@ -226,6 +253,43 @@
     clip-path: inset(0);
   }
 }
+/* Vật trang trí trượt vào từ mép rồi trôi lên theo tay cuộn. Trình duyệt chưa hỗ trợ thì đứng yên. */
+@utility scroll-drift {
+  @supports (animation-timeline: view()) {
+    animation: drift linear both;
+    animation-timeline: view();
+  }
+}
+@keyframes drift {
+  from {
+    translate: calc(var(--drift-from, 1) * 320px) 70px;
+    rotate: calc(var(--drift-from, 1) * 22deg);
+  }
+  45% {
+    translate: 0 0;
+    rotate: 0deg;
+  }
+  to {
+    translate: 0 -70px;
+    rotate: calc(var(--drift-from, 1) * -7deg);
+  }
+}
+/* Ảnh trượt chậm hơn khung của nó khi cuộn. Phóng to sẵn để không hở mép. */
+@utility scroll-pan {
+  @supports (animation-timeline: view()) {
+    scale: 1.14;
+    animation: pan linear both;
+    animation-timeline: view();
+  }
+}
+@keyframes pan {
+  from {
+    translate: 0 -6%;
+  }
+  to {
+    translate: 0 6%;
+  }
+}
 /* Khai báo kiểu màu để trình duyệt chuyển dần được. */
 @property --spot-color {
   syntax: '<color>';
@@ -235,6 +299,8 @@
 
 .site {
   color-scheme: light;
+  --edge-width: min(calc(50vw - 610px), 340px); /* bề rộng vật trang trí ở mép, không chạm nội dung */
+  overflow-x: clip; /* chữ đang trượt vào có lúc chạm mép; `clip` không làm hỏng các khối dính khi cuộn */
 }
 /* Tiếng Nhật: ưu tiên xuống dòng giữa các cụm từ, cụm dài hơn chỗ trống thì vẫn được ngắt; không ép sát chữ. */
 .site:lang(ja) {
@@ -279,6 +345,16 @@ html:has(.site) {
   [data-reveal-line] {
     transition-delay: calc(var(--reveal-index, 0) * var(--reveal-step, 70ms));
   }
+  [data-reveal-wipe] {
+    clip-path: inset(0);
+    transition: clip-path 0.6s ease-in-out calc(var(--reveal-index, 0) * var(--reveal-step, 70ms) + 350ms);
+  }
+  [data-draw] {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 1.2s ease-in-out
+      calc(var(--reveal-index, 0) * var(--reveal-step, 70ms) + 150ms);
+  }
 }
 [data-reveal='wait'] {
   &,
@@ -289,12 +365,22 @@ html:has(.site) {
   [data-reveal-line] {
     scale: 0 1;
   }
+  [data-reveal-wipe] {
+    clip-path: inset(0 100% 0 0);
+  }
+  [data-draw] {
+    stroke-dashoffset: 1;
+  }
 }
 @media print {
   [data-reveal],
   [data-reveal-item],
-  [data-reveal-line] {
+  [data-reveal-line],
+  [data-reveal-wipe],
+  [data-draw] {
     opacity: 1 !important;
+    clip-path: none !important;
+    stroke-dashoffset: 0 !important;
     translate: none !important;
     scale: none !important;
     transition: none !important;

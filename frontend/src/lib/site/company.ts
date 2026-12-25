@@ -31,11 +31,11 @@ export const company = {
   ],
   statsAsOf: 'tháng 12 năm 2026',
   stats: [
-    { value: '20', label: 'năm kinh nghiệm của đội ngũ' },
-    { value: '2 triệu+', label: 'khách hàng đã phục vụ' },
-    { value: '20+', label: 'doanh nghiệp đang đồng hành' },
-    { value: '98%', label: 'khách hàng hài lòng' },
-  ],
+    { icon: 'award', value: '20', label: 'năm kinh nghiệm của đội ngũ' },
+    { icon: 'people', value: '2.000.000+', label: 'khách hàng đã phục vụ' },
+    { icon: 'building', value: '20+', label: 'doanh nghiệp đang đồng hành' },
+    { icon: 'smile', value: '98%', label: 'khách hàng hài lòng' },
+  ] as const,
   testimonials: [
     '[Phản hồi thật của khách hàng, hai đến ba câu, đăng khi khách đã đồng ý.]',
     '[Phản hồi thứ hai, ưu tiên khách ở ngành khác để người đọc thấy mình trong đó.]',

@@ -95,7 +95,7 @@ export const pages: Dictionary = {
     '設立から事業拡大まで、継続して支援します。',
   ],
   'năm kinh nghiệm của đội ngũ': ['years of team experience', '年のチーム経験'],
-  '2 triệu+': ['2M+', '200万+'],
+  '2.000.000+': ['2,000,000+', '2,000,000+'],
   'khách hàng đã phục vụ': ['clients served', '社のお客様を支援'],
   'doanh nghiệp đang đồng hành': ['businesses we currently support', '社を現在サポート中'],
   'khách hàng hài lòng': ['of clients satisfied', 'のお客様が満足'],

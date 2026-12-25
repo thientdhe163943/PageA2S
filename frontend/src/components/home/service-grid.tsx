@@ -1,3 +1,5 @@
+import calculator from '@/assets/site/objects/calculator.webp';
+import { Drift } from '@/components/site/drift';
 import { Icon } from '@/components/site/icons';
 import { ArrowLink, MovingArrow } from '@/components/site/links';
 import { Reveal } from '@/components/site/reveal';
@@ -11,7 +13,16 @@ import { serviceList } from '@/lib/site/service-list';
 export async function ServiceGrid() {
   const { t } = await getI18n();
   return (
-    <Section tone="mist">
+    <Section
+      tone="mist"
+      backdrop={
+        <Drift
+          image={calculator}
+          from="right"
+          className="top-9 left-[36%] w-[250px] max-desk:hidden edge:top-[34%] edge:-right-14 edge:left-auto edge:w-(--edge-width)"
+        />
+      }
+    >
       <Reveal className="flex flex-col gap-12">
         <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
           <SectionTitle className="text-ink">{t('Dịch vụ')}</SectionTitle>
@@ -28,6 +39,7 @@ export async function ServiceGrid() {
               <Icon
                 name={icon}
                 stroke={1.5}
+                draw
                 className="size-[26px] text-navy max-pad:row-span-2 pad:size-8"
               />
               <h3 className="text-[19px] leading-snug font-medium text-ink pad:mt-5 pad:text-[22px]">

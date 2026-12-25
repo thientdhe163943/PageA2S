@@ -5,6 +5,7 @@ import { company, isFilled } from '@/lib/site/company';
 import { type NavLink, PATHS, servicePath } from '@/lib/site/navigation';
 import { serviceList } from '@/lib/site/service-list';
 import { BrandLogo } from './brand-logo';
+import { Icon } from './icons';
 import { SiteLink } from './site-link';
 
 const linkClass = 'flex min-h-9 items-center text-base text-pale transition-colors hover:text-white';
@@ -41,7 +42,8 @@ export async function SiteFooter() {
             <address className="text-base not-italic">
               {t(company.address)}
               {[company.phone, company.email].filter(isFilled).map((line) => (
-                <span key={line} className="block">
+                <span key={line} className="mt-2 flex items-center gap-2.5">
+                  {line === company.phone && <Icon name="phone" className="text-gold animate-ring" />}
                   {line}
                 </span>
               ))}
