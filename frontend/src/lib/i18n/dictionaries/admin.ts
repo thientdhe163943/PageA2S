@@ -621,6 +621,18 @@ export const admin: Dictionary = {
     'Summaries can have up to 400 characters.',
     '概要は400文字以内で入力してください。',
   ],
+  'Link video tối đa 500 ký tự.': [
+    'The video link can be up to 500 characters.',
+    '動画リンクは500文字以内で入力してください。',
+  ],
+  'Tên tác giả tối đa 150 ký tự.': [
+    'The author name can be up to 150 characters.',
+    '著者名は150文字以内で入力してください。',
+  ],
+  'Chức danh tác giả tối đa 150 ký tự.': [
+    'The author title can be up to 150 characters.',
+    '著者の肩書きは150文字以内で入力してください。',
+  ],
   'Tiêu đề bản dịch quá dài.': ['The translated title is too long.', '翻訳のタイトルが長すぎます。'],
   'Tóm tắt bản dịch quá dài.': ['The translated summary is too long.', '翻訳の概要が長すぎます。'],
   'Tối đa 12 thẻ.': ['Up to 12 tags.', 'タグは12個までです。'],

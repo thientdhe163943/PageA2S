@@ -1,18 +1,23 @@
 import axios, { AxiosError, type InternalAxiosRequestConfig } from 'axios';
 import { ApiError, type ApiResponse, type Paginated } from '@/types/api';
 
+const PUBLIC_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000/api/v1';
+
 /**
  * Trên Vercel, website và API chung một tên miền nên `NEXT_PUBLIC_API_URL` là đường dẫn `/api/v1`. Phần dựng trang ở
- * máy chủ không có tên miền để ghép vào, nên gọi thẳng API qua địa chỉ nội bộ do Vercel cấp (xem `vercel.json`).
+ * máy chủ không có tên miền để ghép vào, nên:
+ * - lúc chạy thì gọi thẳng API qua địa chỉ nội bộ do Vercel cấp (xem `vercel.json`);
+ * - lúc build chưa có địa chỉ nội bộ thì gọi API của bản đang chạy, để trang dựng sẵn có ngay bài viết.
  */
-const INTERNAL_URL = process.env.API_INTERNAL_URL;
-const API_URL = INTERNAL_URL
-  ? new URL('/api/v1', INTERNAL_URL).href
-  : (process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000/api/v1');
+function resolveApiUrl(): string {
+  if (typeof window !== 'undefined' || !PUBLIC_URL.startsWith('/')) return PUBLIC_URL;
+  const origin = process.env.API_INTERNAL_URL ?? process.env.NEXT_PUBLIC_SITE_URL;
+  return origin ? new URL(PUBLIC_URL, origin).href : PUBLIC_URL;
+}
 
 /** HTTP client duy nhất. Token nằm trong cookie httpOnly nên code ở đây không bao giờ thấy token. */
 export const client = axios.create({
-  baseURL: API_URL,
+  baseURL: resolveApiUrl(),
   withCredentials: true,
   timeout: 30_000,
 });

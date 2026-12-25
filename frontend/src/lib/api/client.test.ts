@@ -1,6 +1,6 @@
 import type { AxiosAdapter, InternalAxiosRequestConfig } from 'axios';
 import { AxiosError } from 'axios';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { client, setSessionExpiredHandler } from './client';
 
 let calls: string[];
@@ -63,5 +63,39 @@ describe('tự refresh khi gặp 401', () => {
   it('401 của chính endpoint đăng nhập không kích hoạt refresh', async () => {
     await expect(client.post('/auth/login')).rejects.toMatchObject({ status: 401 });
     expect(refreshCount()).toBe(0);
+  });
+});
+
+describe('địa chỉ API', () => {
+  const baseUrl = async (env: Record<string, string | undefined>) => {
+    for (const [name, value] of Object.entries(env)) vi.stubEnv(name, value);
+    vi.resetModules();
+    return (await import('./client')).client.defaults.baseURL;
+  };
+  const SITE = { NEXT_PUBLIC_API_URL: '/api/v1', NEXT_PUBLIC_SITE_URL: 'https://web.vn' };
+
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
+  });
+
+  it('chạy trên máy: giữ địa chỉ đầy đủ', async () => {
+    const NEXT_PUBLIC_API_URL = 'http://localhost:4000/api/v1';
+    expect(await baseUrl({ ...SITE, NEXT_PUBLIC_API_URL })).toBe(NEXT_PUBLIC_API_URL);
+  });
+
+  it('build trên Vercel: gọi API của website đang chạy', async () => {
+    expect(await baseUrl({ ...SITE, API_INTERNAL_URL: undefined })).toBe('https://web.vn/api/v1');
+  });
+
+  it('máy chủ trên Vercel: gọi qua địa chỉ nội bộ', async () => {
+    expect(await baseUrl({ ...SITE, API_INTERNAL_URL: 'https://noi-bo.vn' })).toBe(
+      'https://noi-bo.vn/api/v1',
+    );
+  });
+
+  it('trình duyệt: dùng đường dẫn cùng tên miền', async () => {
+    vi.stubGlobal('window', {});
+    expect(await baseUrl(SITE)).toBe('/api/v1');
   });
 });

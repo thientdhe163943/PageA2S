@@ -60,7 +60,7 @@ export class CreateArticleRequestDto {
   @IsOptional()
   @Transform(trimToNull)
   @IsString()
-  @MaxLength(500)
+  @MaxLength(500, { message: 'Link video tối đa 500 ký tự.' })
   videoUrl?: string | null;
 
   @IsOptional()
@@ -84,13 +84,13 @@ export class CreateArticleRequestDto {
   @IsOptional()
   @Transform(trimToNull)
   @IsString()
-  @MaxLength(150)
+  @MaxLength(150, { message: 'Tên tác giả tối đa 150 ký tự.' })
   authorName?: string | null;
 
   @IsOptional()
   @Transform(trimToNull)
   @IsString()
-  @MaxLength(150)
+  @MaxLength(150, { message: 'Chức danh tác giả tối đa 150 ký tự.' })
   authorTitle?: string | null;
 
   /** Các bản dịch. Khi sửa bài: bỏ trống thì giữ bản dịch cũ, có thì thay toàn bộ. */

@@ -35,6 +35,7 @@ Website và API nằm chung một dự án Vercel, chung tên miền (`vercel.js
 - Biến môi trường tự đặt: `JWT_SECRET`, `CORS_ORIGINS`, `WEB_URL`, `TRUST_PROXY_HOPS=1`, `NEXT_PUBLIC_API_URL=/api/v1`, `NEXT_PUBLIC_SITE_URL`, `NODE_OPTIONS=--experimental-require-module` (`@nestjs/throttler` là CommonJS nhưng gọi NestJS dạng ESM). Đổi tên miền thì sửa ba biến chứa địa chỉ rồi deploy lại.
 - Vercel tự đặt khi nối kho: `DATABASE_URL`, `DATABASE_URL_POOLED` (Prisma Postgres) và `BLOB_READ_WRITE_TOKEN` (ảnh tải lên).
 - Vercel lấy cấu hình tối ưu ảnh ở mục `images` của `vercel.json`, không đọc từ `next.config.ts`. Dùng `quality` khác 75 hoặc ảnh ở thư mục khác thì khai báo thêm ở đó, nếu không ảnh sẽ không hiện.
+- Lúc build, website lấy bài viết từ API của bản đang chạy ở `NEXT_PUBLIC_SITE_URL` để trang dựng sẵn có đủ tin tức. API không trả lời thì vẫn build được, trang chỉ thiếu tin cho tới lượt làm mới đầu tiên.
 - Deploy không tự chạy migration. Có migration mới thì chạy `npm run db:deploy` với `DATABASE_URL` của bản chính thức trước khi deploy.
 - Lịch dọn refresh token lúc 3 giờ sáng không chạy trên Vercel vì API chỉ thức khi có người gọi. Token hết hạn vẫn bị từ chối, chỉ còn nằm lại trong DB.
 
