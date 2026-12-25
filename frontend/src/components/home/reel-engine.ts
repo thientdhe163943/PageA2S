@@ -1,10 +1,11 @@
-import { cardBox, cardShape, LABEL_BOTTOM, MIDDLE, MIN_WIDTH, PITCH, unpush, wrap } from './reel-geometry';
+import { cardBox, cardShape, MIDDLE, MIN_WIDTH, PITCH, unpush, wrap } from './reel-geometry';
 
 const AUTO = -40; // u mỗi giây, phải sang trái
 const DECAY = 3; // đà mất 95% mỗi giây
 const MAX_FLING = 3000;
 const LABEL_INSET = 14;
-const LABEL_SIDES = 24; // lề trái và phải của nhãn trong thẻ
+const LABEL_LEFT = 14;
+const LABEL_RIGHT = 10;
 
 export interface Reel {
   setPaused(paused: boolean): void;
@@ -23,7 +24,7 @@ export function mountReel(reel: HTMLElement): Reel {
   const lifetime = new AbortController();
   const { signal } = lifetime;
 
-  const view = { px: 1, half: 720, radius: 706, maxD: 1.3 };
+  const view = { px: 1, half: 720, radius: 706, maxD: 1.3, labelWidth: 0 };
   let paused = false;
   let offset = 0;
   let momentum = 0;
@@ -32,8 +33,7 @@ export function mountReel(reel: HTMLElement): Reel {
   let drag: { id: number; t: number; trail: [time: number, t: number][] } | null = null;
 
   function draw() {
-    const { px, half } = view;
-    const labelY = Math.round(LABEL_BOTTOM * px) - LABEL_INSET;
+    const { px, half, labelWidth } = view;
     cards.forEach(({ el, label }, i) => {
       const shape = cardShape(wrap(i * PITCH + offset, span), view);
       const visible = shape.right > -half && shape.left < half;
@@ -41,13 +41,14 @@ export function mountReel(reel: HTMLElement): Reel {
       if (!visible) return;
 
       const box = cardBox(shape, px);
-      const top = Number(((MIDDLE - shape.lift) * px - box.height / 2).toFixed(2));
+      const top = (MIDDLE - shape.lift) * px - box.height / 2;
       el.style.width = `${box.width.toFixed(2)}px`;
       el.style.height = `${box.height.toFixed(2)}px`;
-      el.style.transform = `translate(${((shape.left + half) * px).toFixed(2)}px, ${top}px)`;
+      el.style.transform = `translate(${((shape.left + half) * px).toFixed(2)}px, ${top.toFixed(2)}px)`;
       el.style.clipPath = box.clipPath;
-      // Bù lại độ cao của thẻ để mọi nhãn luôn nằm trên một đường ngang, không lên xuống khi thẻ trôi.
-      label.style.transform = `translateY(${(labelY - top).toFixed(2)}px) translateY(-100%)`;
+      // Nhãn nằm sát cạnh đáy đang nghiêng. Dùng transform để nhãn đi mượt theo thẻ, không giật từng pixel.
+      const inset = Math.max(box.insetAt(LABEL_LEFT), box.insetAt(LABEL_LEFT + labelWidth));
+      label.style.transform = `translateY(${(box.height - inset - LABEL_INSET).toFixed(2)}px) translateY(-100%)`;
     });
   }
 
@@ -59,7 +60,8 @@ export function mountReel(reel: HTMLElement): Reel {
     view.half = w / view.px / 2;
     view.radius = (view.half * 706) / 720; // độ cong tính theo phần nhìn thấy
     // Bề rộng nhãn không đổi theo thẻ, để chữ không lúc một dòng lúc hai dòng.
-    for (const { label } of cards) label.style.width = `${Math.floor(MIN_WIDTH * view.px) - LABEL_SIDES}px`;
+    view.labelWidth = Math.floor(MIN_WIDTH * view.px) - LABEL_LEFT - LABEL_RIGHT;
+    for (const { label } of cards) label.style.width = `${view.labelWidth}px`;
     draw();
   }
 

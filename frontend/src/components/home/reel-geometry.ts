@@ -4,10 +4,8 @@ export const PITCH = 196;
 const PUSH = 0.083;
 /** Đường giữa của băng thẻ. */
 export const MIDDLE = 207;
-/** Thẻ ở tâm là thẻ nhỏ nhất: nhãn lấy theo nó thì nằm lọt trong mọi thẻ. */
+/** Bề rộng thẻ ở tâm, cũng là thẻ hẹp nhất: nhãn lấy theo nó thì vừa mọi thẻ. */
 export const MIN_WIDTH = 170;
-const MIN_HEIGHT = 280;
-export const LABEL_BOTTOM = MIDDLE + MIN_HEIGHT / 2;
 
 export interface Curve {
   /** Khoảng cách từ tâm mà tại đó d = 1. */
@@ -40,7 +38,7 @@ export function unpush(x: number, radius: number): number {
 /** Đưa t về [-span/2, span/2) để băng thẻ lặp liền mạch. */
 export const wrap = (t: number, span: number) => ((((t + span / 2) % span) + span) % span) - span / 2;
 
-const edgeHeight = (x: number, radius: number) => MIN_HEIGHT + 92 * (Math.abs(x) / radius) ** 2.6;
+const edgeHeight = (x: number, radius: number) => 280 + 92 * (Math.abs(x) / radius) ** 2.6;
 
 export function cardShape(t: number, { radius, maxD }: Curve): CardShape {
   const x = push(t, radius);
