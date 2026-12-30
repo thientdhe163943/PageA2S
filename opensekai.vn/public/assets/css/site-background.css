@@ -1,0 +1,30 @@
+/* A continuous pale surface; occasional cyan waves separate major chapters. */
+body.neural-site{background:#f5faf8}
+.neural-site main>section:not(.neural-hero):not(.facts-section){background:transparent}
+.neural-site main{background:linear-gradient(180deg,#f5faf8 0%,#f1f8f5 34%,#f5faf8 62%,#eff6f3 100%)}
+.neural-site .neural-hero{background-color:#f5faf8}
+.neural-site #platform,.neural-site #about,.neural-site #contact{position:relative;isolation:isolate;padding-top:142px}
+.neural-site #platform:before,.neural-site #about:before,.neural-site #contact:before{content:"";display:block;position:absolute;inset:0 0 auto;height:110px;background:url('/brand/cyan-section-wave.svg') center top/100% 110px no-repeat;pointer-events:none;z-index:-1}
+.neural-site #about:before{transform:scaleX(-1);opacity:.75}
+.neural-site #contact:before{opacity:.8}
+.neural-site footer{background:#eef6f2;border-top:1px solid #dcece4}
+@media(max-width:760px){.neural-site #platform,.neural-site #about,.neural-site #contact{padding-top:100px}.neural-site #platform:before,.neural-site #about:before,.neural-site #contact:before{height:65px;background-size:auto 65px}}
+
+.neural-site #platform:before,.neural-site #about:before,.neural-site #contact:before{width:100%;max-width:none;left:0;right:0;margin:0;border:0;border-radius:0;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+
+
+/* Dissolve the raster artwork into the shared page surface. */
+.neural-site main{background:#f5faf8}
+.neural-site .neural-hero:after{content:'';position:absolute;inset:auto 0 0;height:clamp(70px,7vw,130px);z-index:1;pointer-events:none;background:linear-gradient(180deg,#f5faf800 0%,#f5faf855 38%,#f5faf8df 80%,#f5faf8 100%)}
+
+
+/* Reuse the banner's own wave, cropped by CSS with no extra illustration. */
+.neural-site #platform:before,.neural-site #about:before,.neural-site #contact:before{background-image:url('/brand/neural-palette-light.webp');background-size:200% 541px;background-position:left bottom;mask-image:linear-gradient(180deg,transparent,#000 18%,#000 66%,transparent);-webkit-mask-image:linear-gradient(180deg,transparent,#000 18%,#000 66%,transparent)}
+@media(max-width:760px){.neural-site #platform:before,.neural-site #about:before,.neural-site #contact:before{background-size:200% 320px}}
+
+/* Match the adjacent white surfaces without changing the artwork coordinates. */
+.neural-site .neural-hero,.neural-site .neural-hero .neural-art{background-color:#fff}
+.neural-site .neural-hero .neural-art:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#fff 0,#fff var(--neural-image-left,0px),transparent calc(var(--neural-image-left,0px) + 180px)),linear-gradient(180deg,#fff 0,transparent 85px,transparent calc(100% - 85px),#fff 100%)}
+.neural-site .neural-hero:after{background:linear-gradient(180deg,#ffffff00 0%,#ffffff55 38%,#ffffffdf 80%,#fff 100%)}
+@media(max-width:850px){.neural-site .neural-hero .neural-art:after{background:linear-gradient(180deg,#fff 0,transparent 45px,transparent calc(100% - 45px),#fff 100%)}}
+@media(min-width:851px){.neural-site .neural-hero .neural-art:after{--art-edge:max(0px,calc((100% - 100vw * 941 / 1670) / 2));background:linear-gradient(90deg,#fff 0,#fff var(--neural-image-left,0px),transparent calc(var(--neural-image-left,0px) + 180px)),linear-gradient(180deg,#fff 0,#fff var(--art-edge),transparent calc(var(--art-edge) + 90px),transparent calc(100% - var(--art-edge) - 70px),#fff calc(100% - var(--art-edge)),#fff 100%)}}

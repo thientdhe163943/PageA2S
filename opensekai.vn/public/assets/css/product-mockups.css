@@ -1,0 +1,131 @@
+/* Product hero mockups: designed UI cards built from each product's real sample data.
+   Each scene takes the product's own UI palette through --acc / --acc-soft. */
+.mock{--acc:#8a4f45;--acc-soft:#f6ece9;--ink:#24201e;--muted:#6f6763;--line:#ece6e2;--ok:#1f7a52;--ok-soft:#e3f2ea;--warn:#a5650f;--warn-soft:#fbf0dc;--bad:#b42318;--bad-soft:#fde7e5;
+  position:relative;aspect-ratio:1.15;margin:0;font-family:"Segoe UI Variable Text","Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.mock-auto{--acc:#0b5cad;--acc-soft:#e6f0fb}
+.mock-fnb{--acc:#4a2f24;--acc-soft:#f3ece7}
+.mock-golf{--acc:#1f5f3a;--acc-soft:#e7f1ea}
+.mock-card{position:absolute;background:#fff;border-radius:18px;padding:18px 20px;box-shadow:0 1px 2px rgba(0,0,0,.08),0 18px 40px rgba(0,10,40,.35);animation:mock-in .7s cubic-bezier(.19,1,.22,1) both}
+.mock-card h4{margin:0 0 10px;font-size:13px;font-weight:600;color:var(--muted);letter-spacing:0}
+.mock-dash{left:0;top:2%;width:60%;z-index:1;animation-delay:.05s}
+.mock-list{left:5%;top:60%;width:56%;z-index:2;animation-delay:.18s}
+.mock-side{right:0;top:66%;width:35%;z-index:4;animation-delay:.3s}
+.mock-phone{position:absolute;right:2%;top:0;width:31%;aspect-ratio:9/18.5;z-index:3;border-radius:34px;background:#161b26;padding:9px;box-shadow:0 26px 60px rgba(0,10,40,.5);animation:mock-in .7s cubic-bezier(.19,1,.22,1) .12s both}
+@keyframes mock-in{from{opacity:0;transform:translateY(16px)}}
+@media(prefers-reduced-motion:reduce){.mock-card,.mock-phone{animation:none}}
+/* dashboard */
+.mock-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.mock-head h4{margin:0}
+.mock-chip{font-size:12px;color:var(--muted);padding:4px 10px;border:1px solid var(--line);border-radius:999px;white-space:nowrap}
+.mock-big{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin-bottom:12px}
+.mock-big b{font-size:32px;line-height:1.1;letter-spacing:-.02em}
+.mock-big span{font-size:13px;font-weight:600;color:var(--ok)}
+.mock-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.mock-kpis div{background:var(--acc-soft);border-radius:12px;padding:10px 12px}
+.mock-kpis b{display:block;font-size:19px;line-height:1.2}
+.mock-kpis small{font-size:12px;line-height:1.3;color:var(--muted)}
+.mock-bars{display:flex;align-items:flex-end;gap:8px;height:76px;padding-top:6px;border-top:1px solid var(--line)}
+.mock-bars i{flex:1;min-height:4px;border-radius:6px 6px 2px 2px;background:color-mix(in srgb,var(--acc) 22%,#fff)}
+.mock-bars i.on{background:var(--acc)}
+.mock-axis{display:flex;gap:8px;margin-top:6px}.mock-axis span{flex:1;text-align:center;font-size:11px;color:var(--muted)}
+/* rows */
+.mock-row{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.mock-row:first-of-type{border-top:0}
+.mock-row time{font-weight:600;font-size:14px}
+.mock-row b{display:block;font-size:14px;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mock-row small{display:block;font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mock-row.no-time{grid-template-columns:minmax(0,1fr) auto}
+.mock-amt{font-weight:600;font-size:14px;white-space:nowrap}
+.mock-tag{font-size:11px;font-weight:600;padding:4px 8px;border-radius:999px;white-space:nowrap}
+.mock-tag.ok{background:var(--ok-soft);color:var(--ok)}.mock-tag.wait{background:var(--warn-soft);color:var(--warn)}.mock-tag.bad{background:var(--bad-soft);color:var(--bad)}.mock-tag.acc{background:var(--acc-soft);color:var(--acc)}
+/* side card */
+.mock-line{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:6px 0;border-top:1px dashed var(--line)}
+.mock-line:first-of-type{border-top:0}
+.mock-total{display:flex;justify-content:space-between;align-items:baseline;margin-top:8px;padding-top:10px;border-top:1px solid var(--line);font-size:13px}
+.mock-total b{font-size:22px;color:var(--acc)}
+.mock-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.mock-pills span{font-size:11px;font-weight:600;padding:5px 9px;border-radius:8px;border:1px solid var(--line)}
+.mock-pills span.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.mock-share{display:grid;gap:8px}
+.mock-share div{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:13px}
+.mock-share i{grid-column:1/-1;height:6px;border-radius:3px;background:var(--acc-soft);overflow:hidden}
+.mock-share i::after{content:"";display:block;height:100%;width:var(--w);background:var(--acc);border-radius:3px}
+/* phone */
+.mock-screen{height:100%;border-radius:26px;background:#faf8f6;overflow:hidden;display:flex;flex-direction:column}
+.mock-pbar{background:var(--acc);color:#fff;padding:22px 14px 10px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px}
+.mock-pbar.line{background:#06c755}
+.mock-pbar i{width:22px;height:22px;border-radius:50%;background:#fff;color:var(--acc);display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:800;flex:none}
+.mock-pbar.line i{color:#06c755}
+.mock-pbody{padding:12px 10px;display:grid;gap:8px;align-content:start;flex:1}
+.mock-bubble{background:#fff;border-radius:14px 14px 14px 4px;padding:8px 10px;font-size:12px;line-height:1.45;box-shadow:0 1px 1px rgba(0,0,0,.05);max-width:88%}
+.mock-svc{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.mock-svc img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.mock-svc div{padding:8px 10px}
+.mock-svc b{display:block;font-size:13px}
+.mock-svc small{font-size:11px;color:var(--muted)}
+.mock-price{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-weight:700;font-size:13px}
+.mock-btn{background:var(--acc);color:#fff;border-radius:999px;padding:5px 12px;font-size:11px;font-weight:600}
+.mock-note{font-size:11px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 8px;color:var(--muted)}
+.mock-note b{color:var(--ink)}
+.mock-tile{background:#fff;border-radius:12px;padding:10px;box-shadow:0 1px 2px rgba(0,0,0,.06);font-size:12px}
+.mock-tile b{font-size:13px}
+.mock-tile .n{float:right;font-size:22px;font-weight:700;color:var(--acc);line-height:1}
+.mock-menu{display:grid;grid-template-columns:44px 1fr auto;gap:8px;align-items:center;background:#fff;border-radius:12px;padding:6px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.mock-menu img{width:44px;height:44px;border-radius:10px;object-fit:cover}
+.mock-menu b{display:block;font-size:12px}.mock-menu small{font-size:11px;font-weight:700}
+.mock-plus{width:24px;height:24px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:15px;font-weight:700;line-height:1}
+.mock-timer{background:#fff;border-radius:12px;padding:10px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.mock-timer small{display:block;font-size:11px;color:var(--muted)}
+.mock-timer b{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:28px;color:var(--acc);letter-spacing:.02em;line-height:1.2}
+.mock-caption{position:absolute;right:0;bottom:-30px;margin:0;font-size:13px;color:#b3daf0}
+/* phones and narrow columns: plain stack, no phone frame */
+@media(max-width:900px){
+  .mock{aspect-ratio:auto;display:grid;gap:14px}
+  .mock .mock-card{position:relative;inset:auto;width:auto;box-shadow:0 12px 30px rgba(0,10,40,.35)}
+  .mock-phone{display:none}
+  .mock-caption{position:static;margin-top:2px}
+}
+@media(max-width:520px){
+  .mock-card{padding:14px 16px}
+  .mock-big b{font-size:26px}
+  .mock-kpis b{font-size:16px}.mock-kpis small{font-size:11px}
+  .mock-bars{height:56px}
+  .mock-row{grid-template-columns:44px minmax(0,1fr)}
+  .mock-row.no-time{grid-template-columns:minmax(0,1fr) auto}
+  .mock-row:not(.no-time) .mock-tag,.mock-row:not(.no-time) .mock-amt{display:none}
+  .mock-total b{font-size:20px}
+}
+.mock>div{display:contents}
+/* The hero's theme rules recolour every span/small/p; inside the mock UI the UI's own colours win. */
+html body .page-hero .mock .mock-card,html body .page-hero .mock .mock-screen{color:var(--ink)!important}
+html body .page-hero .mock :is(.mock-card,.mock-screen) :is(b,time,h4,.mock-amt,.mock-line span,.mock-row b){color:var(--ink)!important}
+html body .page-hero .mock :is(.mock-card,.mock-screen) h4,html body .page-hero .mock :is(small,.mock-chip,.mock-axis span,.mock-total>span,.mock-note){color:var(--muted)!important}
+html body .page-hero .mock .mock-note b{color:var(--ink)!important}
+html body .page-hero .mock .mock-big span{color:var(--ok)!important}
+html body .page-hero .mock .mock-tag.ok{color:var(--ok)!important}
+html body .page-hero .mock .mock-tag.wait{color:var(--warn)!important}
+html body .page-hero .mock .mock-tag.bad{color:var(--bad)!important}
+html body .page-hero .mock .mock-tag.acc{color:var(--acc)!important}
+html body .page-hero .mock :is(.mock-total b,.mock-timer b,.mock-tile .n){color:var(--acc)!important}
+html body .page-hero .mock .mock-pills span{color:var(--ink)!important}
+html body .page-hero .mock .mock-pills span.on,html body .page-hero .mock :is(.mock-pbar,.mock-pbar *,.mock-btn,.mock-plus){color:#fff!important}
+html body .page-hero .mock .mock-pbar i{color:var(--acc)!important}
+html body .page-hero .mock .mock-pbar.line i{color:#06c755!important}
+html body .page-hero .mock .mock-menu small{color:var(--ink)!important}
+html body .page-hero .mock .mock-caption{color:#b3daf0!important}
+html body .page-hero .mock :is(small,span,b,p,time){line-height:inherit;letter-spacing:0}
+/* keep the chart visible above the overlapping list */
+@media(min-width:901px){.mock{aspect-ratio:1.02}.mock-list{top:64%}.mock-side{top:70%}}
+/* polish */
+html body .page-hero .mock{line-height:1.4}
+html body .page-hero .mock .mock-kpis small{display:block;line-height:1.3;margin-top:2px}
+html body .page-hero .mock .mock-caption{background:none!important;padding:0!important}
+.mock-side .mock-row.no-time{grid-template-columns:minmax(0,1fr);gap:6px}
+.mock-side .mock-row.no-time .mock-tag{justify-self:start}
+.mock-side .mock-row b{white-space:normal}
+.mock-svc img{aspect-ratio:16/9}
+.mock-price .mock-btn{white-space:nowrap}
+.mock-pbar{font-size:12px;line-height:1.3}
+@media(min-width:901px){.mock-side{top:60%}.mock-caption{left:0;right:auto;bottom:-34px}}
+html body .page-hero h1{text-wrap:balance}
+@media(min-width:901px){.mock{aspect-ratio:.96}.mock-list{top:61%}.mock-caption{left:auto;right:0;bottom:-30px}}

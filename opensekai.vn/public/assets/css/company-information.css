@@ -1,0 +1,28 @@
+/* Company information uses the existing navy/cyan typography and pale surface. */
+.company-intro{max-width:760px;color:#486b77;font-size:17px;line-height:1.8}
+.company-services{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:38px;margin-top:36px}
+.company-services article{border-top:2px solid #b5dccc;padding:22px 0 0}
+.company-services .company-index{color:#00522d;font-size:12px;letter-spacing:.12em;font-weight:700}
+.company-services h3{font-size:22px;color:#072531;line-height:1.35;margin:12px 0}
+.company-services p,.company-offices p{color:#486b77;line-height:1.8;margin:0}
+.company-geography{display:grid;grid-template-columns:1fr 1.4fr;gap:48px;margin-top:48px;padding-top:30px;border-top:1px solid #d7eae1;align-items:start}
+.company-geography h3{font-size:23px;margin:8px 0 12px;color:#072531}
+.company-office-list{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.company-office-list strong{display:block;color:#072531;font-size:17px;margin-bottom:7px}
+.company-office-list span{color:#486b77;font-size:14px;line-height:1.7}
+.company-heart{margin-top:34px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px}
+.company-heart article{padding-top:18px;border-top:1px solid #bfe0d2}
+.company-heart b{font-size:40px;line-height:1;color:#00522d}
+.company-heart h3{font-size:16px;color:#072531;line-height:1.5;margin:16px 0 8px}
+.company-heart p{font-size:14px;color:#486b77;line-height:1.7}
+.company-detail-link{display:inline-flex;margin-top:24px;gap:10px;color:#00522d;font-weight:650;text-decoration:none}
+.company-detail-link:hover{text-decoration:underline}
+.company-footer-info{display:grid;grid-template-columns:1.5fr 1fr;gap:48px;padding:28px 0;border-top:1px solid #d5e9df;border-bottom:1px solid #d5e9df;margin:24px 0}
+.company-footer-info strong{color:#0a3646;display:block;font-size:13px;line-height:1.8;letter-spacing:.025em}
+.company-footer-info p{font-size:13px;line-height:1.8;color:#486b77;margin:8px 0 0}
+.company-footer-info a{color:#00522d;text-decoration:none;font-weight:600}
+.company-contact-offices{margin-top:32px;padding-top:24px;border-top:1px solid #d3e8de}
+.company-contact-offices h3{font-size:21px;color:#072531}
+.company-contact-offices dl{margin:14px 0 0}.company-contact-offices dt{font-weight:650;color:#0a3646;margin-top:16px}.company-contact-offices dd{margin:4px 0 0;color:#486b77;font-size:14px}
+@media(max-width:900px){.company-heart{grid-template-columns:repeat(3,1fr)}.company-geography{grid-template-columns:1fr;gap:22px}.company-services{gap:24px}}
+@media(max-width:600px){.company-services{grid-template-columns:1fr;gap:24px}.company-office-list{grid-template-columns:1fr;gap:20px}.company-heart{grid-template-columns:1fr 1fr;gap:22px}.company-footer-info{grid-template-columns:1fr;gap:20px}.company-intro{font-size:16px}.company-geography{margin-top:34px}.company-services h3{font-size:21px}}

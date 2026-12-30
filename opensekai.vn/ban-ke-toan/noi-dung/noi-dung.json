@@ -1,0 +1,1111 @@
+{
+ "company": {
+  "name": "Asia Accounting Service",
+  "slogan": "Trung thực - Tận tâm - Chính xác",
+  "legalName": "Công ty TNHH Dịch vụ Kế toán Á Châu A2S",
+  "englishName": "Asia Accounting Service Company Limited",
+  "shortName": "Asia Accounting Service Co., Ltd",
+  "taxCode": "2500723970",
+  "activeSince": "2024-08-15",
+  "representative": "Trần Thị Yến",
+  "taxOffice": "Thuế cơ sở 8 tỉnh Phú Thọ",
+  "phone": "058 749 6666",
+  "zalo": "058 749 6666",
+  "email": "",
+  "address": "Asia Group Building 3F, Lô 787 khu đô thị Nam Vĩnh Yên, phường Vĩnh Yên, tỉnh Phú Thọ",
+  "formerArea": "Trước sáp nhập: phường Khai Quang, thành phố Vĩnh Yên, tỉnh Vĩnh Phúc",
+  "workingHours": "Thứ Hai đến Thứ Bảy, 8:00 đến 17:00",
+  "description": "Kế toán, thuế và tư vấn tài chính cho doanh nghiệp tại Việt Nam.",
+  "story": [
+   "Công ty bắt đầu hoạt động từ tháng 8 năm 2024 tại Vĩnh Yên, trong hệ sinh thái Asia Group. Người trực tiếp làm hồ sơ cho bạn thuộc đội ngũ có 20 năm kinh nghiệm.",
+   "Hiện chúng tôi đồng hành cùng hơn 20 doanh nghiệp, từ ghi sổ, khai thuế hằng kỳ đến báo cáo tài chính và quyết toán. Việc nào cũng giữ ba điều: trung thực, tận tâm, chính xác."
+  ],
+  "statsAsOf": "tháng 12 năm 2026",
+  "stats": [
+   {
+    "icon": "award",
+    "value": "20",
+    "label": "năm kinh nghiệm của đội ngũ"
+   },
+   {
+    "icon": "people",
+    "value": "2.000.000+",
+    "label": "khách hàng đã phục vụ"
+   },
+   {
+    "icon": "building",
+    "value": "20+",
+    "label": "doanh nghiệp đang đồng hành"
+   },
+   {
+    "icon": "smile",
+    "value": "98%",
+    "label": "khách hàng hài lòng"
+   }
+  ]
+ },
+ "services": [
+  {
+   "slug": "ke-toan-tron-goi",
+   "code": "FULL_ACCOUNTING",
+   "icon": "book",
+   "name": "Kế toán trọn gói",
+   "short": "Ghi sổ, kê khai và lập báo cáo hằng tháng thay cho phòng kế toán.",
+   "fit": "chưa có phòng kế toán hoặc muốn giao trọn việc này ra ngoài.",
+   "intro": "Chúng tôi ghi sổ, kê khai và lập báo cáo thay cho phòng kế toán. Bạn gửi chứng từ, nhận lại sổ sách sạch và con số dễ hiểu.",
+   "overview": "Dịch vụ dành cho doanh nghiệp chưa có phòng kế toán, hoặc muốn giao trọn phần việc này để tập trung kinh doanh. Chúng tôi phụ trách từ chứng từ hằng ngày đến báo cáo tài chính và quyết toán cuối năm.",
+   "problems": [
+    [
+     "Hóa đơn, chứng từ thiếu hoặc thất lạc",
+     "Kiểm tra chứng từ ngay khi nhận và báo phần còn thiếu trong tháng, không để dồn đến cuối năm."
+    ],
+    [
+     "Nộp tờ khai trễ hạn",
+     "Lập lịch kê khai riêng cho doanh nghiệp và nhắc trước mỗi hạn nộp."
+    ],
+    [
+     "Kế toán nghỉ việc, không ai nắm sổ sách",
+     "Tiếp nhận hồ sơ cũ, đối chiếu số dư và lưu theo một cấu trúc thống nhất."
+    ],
+    [
+     "Cuối năm mới biết lãi hay lỗ",
+     "Gửi báo cáo định kỳ kèm phần giải thích ngắn bằng ngôn ngữ dễ hiểu."
+    ]
+   ],
+   "workTitle": "Công việc theo từng kỳ",
+   "work": [
+    {
+     "title": "Hằng tháng",
+     "items": [
+      "Nhận và kiểm tra hóa đơn, chứng từ",
+      "Ghi sổ, theo dõi công nợ và tiền",
+      "Tính lương, bảo hiểm",
+      "Kê khai thuế nếu thuộc diện khai tháng"
+     ]
+    },
+    {
+     "title": "Hằng quý",
+     "items": [
+      "Kê khai thuế nếu thuộc diện khai quý",
+      "Đối chiếu công nợ, hàng tồn kho",
+      "Gửi báo cáo tình hình tài chính"
+     ]
+    },
+    {
+     "title": "Hằng năm",
+     "items": [
+      "Kiểm kê, khóa sổ",
+      "Lập báo cáo tài chính",
+      "Lập hồ sơ quyết toán thuế",
+      "Lưu trữ hồ sơ, chứng từ"
+     ]
+    }
+   ],
+   "steps": [
+    [
+     "Tiếp nhận hồ sơ",
+     "Nhận sổ sách, tờ khai và tài khoản thuế hiện có qua biên bản bàn giao."
+    ],
+    [
+     "Rà soát ban đầu",
+     "Đối chiếu số dư, liệt kê sai sót và việc cần xử lý trước."
+    ],
+    [
+     "Thống nhất lịch làm việc",
+     "Chốt ngày gửi chứng từ, ngày nhận báo cáo và người liên hệ hai bên."
+    ],
+    [
+     "Ghi sổ và kê khai",
+     "Thực hiện công việc theo tháng và quý, gửi bạn duyệt trước khi nộp."
+    ],
+    [
+     "Báo cáo và trao đổi",
+     "Gửi báo cáo, giải thích số liệu và nhắc hạn của kỳ kế tiếp."
+    ]
+   ],
+   "benefits": [
+    [
+     "Không phải tự nhớ hạn nộp",
+     "Mỗi kỳ khai đều có lịch và người theo dõi."
+    ],
+    [
+     "Chi phí biết trước",
+     "Phí theo khối lượng công việc đã thống nhất trong hợp đồng."
+    ],
+    [
+     "Số liệu dùng được ngay",
+     "Báo cáo đủ rõ để quyết định giá bán, chi phí, tuyển dụng."
+    ],
+    [
+     "Sẵn sàng khi bị kiểm tra",
+     "Hồ sơ lưu theo kỳ, tìm lại được khi cơ quan thuế yêu cầu."
+    ]
+   ],
+   "faqs": [
+    [
+     "Công ty mới lập, chưa có doanh thu thì có cần kế toán không?",
+     "Thông thường vẫn cần. Doanh nghiệp vẫn phải lưu sổ sách, và nhiều loại hồ sơ thuế vẫn phải nộp dù chưa phát sinh doanh thu. Chúng tôi sẽ kiểm tra nghĩa vụ cụ thể theo hồ sơ của bạn."
+    ],
+    [
+     "Phí dịch vụ được tính thế nào?",
+     "Phí phụ thuộc vào ngành nghề, số lượng hóa đơn và số lao động. Bạn nhận báo giá bằng văn bản sau khi chúng tôi xem hồ sơ."
+    ],
+    [
+     "Đang có kế toán nội bộ thì chuyển giao ra sao?",
+     "Hai bên lập biên bản bàn giao sổ sách, tờ khai và số dư. Chúng tôi rà soát trước khi nhận trách nhiệm cho kỳ tiếp theo."
+    ],
+    [
+     "Tôi gửi chứng từ bằng cách nào?",
+     "Cách gửi được thống nhất khi bắt đầu hợp đồng, theo cách doanh nghiệp của bạn đang lưu chứng từ. Người phụ trách sẽ hướng dẫn cụ thể."
+    ],
+    [
+     "Thông tin của công ty tôi được bảo mật thế nào?",
+     "Cam kết bảo mật được ký cùng hợp đồng. Hồ sơ chỉ mở cho người trực tiếp phụ trách."
+    ]
+   ],
+   "related": [
+    "bao-cao-tai-chinh",
+    "quyet-toan-thue",
+    "ra-soat-so-sach"
+   ],
+   "image": "sign",
+   "imageAlt": "Kiểm tra và ký hồ sơ kế toán"
+  },
+  {
+   "slug": "ke-toan-thue",
+   "code": "TAX_ACCOUNTING",
+   "icon": "percent",
+   "name": "Kế toán thuế",
+   "short": "Kê khai và nộp hồ sơ thuế đúng hạn, đúng quy định hiện hành.",
+   "fit": "đã có người ghi sổ, cần người chịu trách nhiệm phần thuế.",
+   "intro": "Bạn giữ người ghi sổ, chúng tôi phụ trách phần thuế: kiểm tra hóa đơn, lập tờ khai, nộp đúng hạn và lưu lại bằng chứng đã nộp.",
+   "overview": "Dịch vụ dành cho doanh nghiệp đã có người ghi sổ nhưng chưa có người chuyên về thuế. Chúng tôi nhận số liệu theo kỳ, kiểm tra điều kiện khấu trừ và chi phí, lập tờ khai để bạn duyệt rồi nộp qua hệ thống điện tử.",
+   "problems": [
+    [
+     "Không chắc mình phải nộp những tờ khai nào",
+     "Lập danh sách nghĩa vụ thuế theo hồ sơ đăng ký và hoạt động thực tế của doanh nghiệp."
+    ],
+    [
+     "Hóa đơn đầu vào sai thông tin",
+     "Kiểm tra hóa đơn trước khi kê khai và báo ngay phần cần bên bán xử lý."
+    ],
+    [
+     "Số trên tờ khai lệch với sổ kế toán",
+     "Đối chiếu hai bên mỗi kỳ và ghi lại lý do của từng khoản chênh lệch."
+    ],
+    [
+     "Quy định đổi mà không ai theo dõi",
+     "Cập nhật thay đổi có ảnh hưởng đến doanh nghiệp và nói rõ việc cần làm."
+    ]
+   ],
+   "workTitle": "Công việc theo từng kỳ",
+   "work": [
+    {
+     "title": "Trước hạn nộp",
+     "items": [
+      "Nhắc lịch gửi hóa đơn, bảng lương",
+      "Kiểm tra hóa đơn đầu vào, đầu ra",
+      "Báo phần còn thiếu hoặc sai"
+     ]
+    },
+    {
+     "title": "Khi kê khai",
+     "items": [
+      "Lập tờ khai theo tháng hoặc quý",
+      "Giải thích số thuế phát sinh",
+      "Gửi bạn duyệt rồi mới nộp"
+     ]
+    },
+    {
+     "title": "Sau khi nộp",
+     "items": [
+      "Lưu thông báo tiếp nhận",
+      "Theo dõi số thuế còn phải nộp",
+      "Lập hồ sơ khai bổ sung khi cần"
+     ]
+    }
+   ],
+   "steps": [
+    [
+     "Xem hồ sơ thuế hiện có",
+     "Kiểm tra đăng ký thuế, các tờ khai đã nộp và số thuế còn treo."
+    ],
+    [
+     "Lập danh sách nghĩa vụ",
+     "Thống nhất loại tờ khai, kỳ khai và người duyệt."
+    ],
+    [
+     "Nhận số liệu theo kỳ",
+     "Bạn hoặc kế toán nội bộ gửi hóa đơn, bảng lương theo lịch."
+    ],
+    [
+     "Lập và nộp tờ khai",
+     "Gửi bản nháp để duyệt, nộp điện tử và gửi lại thông báo tiếp nhận."
+    ],
+    [
+     "Tổng kết kỳ",
+     "Nêu số thuế đã nộp, rủi ro cần xử lý và hạn của kỳ sau."
+    ]
+   ],
+   "benefits": [
+    [
+     "Biết trước số thuế phải nộp",
+     "Bạn có thời gian chuẩn bị tiền trước hạn."
+    ],
+    [
+     "Có người chịu trách nhiệm rõ ràng",
+     "Mỗi tờ khai có người lập và người kiểm tra."
+    ],
+    [
+     "Ít phải khai bổ sung",
+     "Sai sót được phát hiện trước khi nộp."
+    ],
+    [
+     "Hồ sơ tra lại được",
+     "Tờ khai và thông báo tiếp nhận được lưu theo từng kỳ."
+    ]
+   ],
+   "faqs": [
+    [
+     "Công ty tôi khai thuế theo tháng hay theo quý?",
+     "Tùy loại thuế, quy mô doanh thu và thời điểm bắt đầu hoạt động. Chúng tôi kiểm tra theo hồ sơ đăng ký và thông báo của cơ quan thuế trước khi lập lịch."
+    ],
+    [
+     "Không phát sinh hóa đơn thì có phải nộp tờ khai không?",
+     "Nhiều trường hợp vẫn phải nộp. Chúng tôi xem nghĩa vụ cụ thể của doanh nghiệp để không bỏ sót."
+    ],
+    [
+     "Tờ khai đã nộp bị sai thì xử lý thế nào?",
+     "Xác định kỳ và chỉ tiêu bị sai, tính lại số thuế rồi lập hồ sơ khai bổ sung theo quy định hiện hành."
+    ],
+    [
+     "Phí dịch vụ được tính thế nào?",
+     "Phí phụ thuộc vào khối lượng hồ sơ và mức độ phức tạp. Bạn nhận báo giá bằng văn bản sau khi chúng tôi xem hồ sơ."
+    ],
+    [
+     "Thông tin của công ty tôi được bảo mật thế nào?",
+     "Cam kết bảo mật được ký cùng hợp đồng. Hồ sơ chỉ mở cho người trực tiếp phụ trách."
+    ]
+   ],
+   "related": [
+    "quyet-toan-thue",
+    "tu-van-phap-ly-thue",
+    "ke-toan-tron-goi"
+   ],
+   "image": "towers",
+   "imageAlt": "Các tòa nhà văn phòng nhìn từ dưới lên"
+  },
+  {
+   "slug": "bao-cao-tai-chinh",
+   "code": "FINANCIAL_REPORTING",
+   "icon": "chart",
+   "name": "Báo cáo tài chính",
+   "short": "Lập và giải trình báo cáo tài chính cuối năm.",
+   "fit": "cần báo cáo để nộp, vay vốn hoặc làm việc với nhà đầu tư.",
+   "intro": "Chúng tôi kiểm tra số liệu, lập bộ báo cáo và giải thích từng phần quan trọng, để bạn tự tin khi nộp hoặc khi ngồi trước ngân hàng.",
+   "overview": "Dịch vụ dành cho doanh nghiệp cần một bộ báo cáo tài chính lập đúng chế độ kế toán đang áp dụng. Chúng tôi đối chiếu số liệu trước khi lập báo cáo, ghi rõ các điều chỉnh và chuẩn bị phần giải trình cho người đọc.",
+   "problems": [
+    [
+     "Số dư trên sổ không khớp thực tế",
+     "Đối chiếu ngân hàng, công nợ, hàng tồn kho và tài sản trước khi khóa sổ."
+    ],
+    [
+     "Báo cáo lập xong nhưng không ai giải thích được",
+     "Kèm bản tóm tắt các biến động lớn và nguyên nhân."
+    ],
+    [
+     "Ngân hàng yêu cầu bổ sung nhiều lần",
+     "Xem trước yêu cầu của bên nhận và chuẩn bị tài liệu đi kèm."
+    ],
+    [
+     "Số liệu năm nay không so được với năm trước",
+     "Kiểm tra cách phân loại giữa hai năm và ghi chú phần thay đổi."
+    ]
+   ],
+   "workTitle": "Bộ hồ sơ bạn nhận được",
+   "work": [
+    {
+     "title": "Báo cáo",
+     "items": [
+      "Báo cáo tình hình tài chính",
+      "Báo cáo kết quả kinh doanh",
+      "Báo cáo lưu chuyển tiền tệ nếu áp dụng",
+      "Bản thuyết minh"
+     ]
+    },
+    {
+     "title": "Tài liệu đối chiếu",
+     "items": [
+      "Bảng cân đối số phát sinh",
+      "Chi tiết công nợ, tồn kho, tài sản",
+      "Danh sách bút toán điều chỉnh"
+     ]
+    },
+    {
+     "title": "Phần giải thích",
+     "items": [
+      "Tóm tắt các biến động lớn",
+      "Chỉ số ngân hàng thường quan tâm",
+      "Điểm cần cải thiện trong năm tới"
+     ]
+    }
+   ],
+   "steps": [
+    [
+     "Xác định mục đích",
+     "Báo cáo để nộp, để vay hay để gọi vốn sẽ cần tài liệu đi kèm khác nhau."
+    ],
+    [
+     "Nhận sổ sách",
+     "Tiếp nhận sổ kế toán, sao kê và các biên bản đối chiếu."
+    ],
+    [
+     "Đối chiếu và điều chỉnh",
+     "Kiểm tra số dư, đề xuất bút toán và chờ bạn đồng ý."
+    ],
+    [
+     "Lập báo cáo",
+     "Hoàn thiện bộ báo cáo và gửi bạn đọc trước khi ký."
+    ],
+    [
+     "Giải trình",
+     "Trao đổi về số liệu và hỗ trợ trả lời câu hỏi của bên nhận."
+    ]
+   ],
+   "benefits": [
+    [
+     "Số liệu có căn cứ",
+     "Mỗi con số lớn đều dẫn được về chứng từ hoặc biên bản."
+    ],
+    [
+     "Người đọc hiểu nhanh",
+     "Phần tóm tắt nói rõ điều gì đã thay đổi và vì sao."
+    ],
+    [
+     "Chuẩn bị sớm cho quyết toán",
+     "Sai lệch được xử lý trước khi lập hồ sơ thuế."
+    ],
+    [
+     "Dùng lại cho năm sau",
+     "Bảng đối chiếu được lưu làm điểm bắt đầu của kỳ tiếp theo."
+    ]
+   ],
+   "faqs": [
+    [
+     "Báo cáo tài chính có bắt buộc kiểm toán không?",
+     "Chỉ một số loại hình doanh nghiệp thuộc diện bắt buộc. Chúng tôi kiểm tra theo loại hình của bạn và nói rõ nếu cần đơn vị kiểm toán độc lập."
+    ],
+    [
+     "Sổ sách chưa đầy đủ có lập được báo cáo không?",
+     "Cần bổ sung phần thiếu trước. Nếu sai sót nhiều, chúng tôi đề nghị rà soát sổ sách rồi mới lập báo cáo."
+    ],
+    [
+     "Mất bao lâu để hoàn thành?",
+     "Tùy số lượng giao dịch và tình trạng hồ sơ. Thời gian cụ thể được ghi trong đề xuất sau khi xem sổ sách."
+    ],
+    [
+     "Phí dịch vụ được tính thế nào?",
+     "Phí phụ thuộc vào khối lượng hồ sơ và mức độ phức tạp. Bạn nhận báo giá bằng văn bản sau khi chúng tôi xem hồ sơ."
+    ],
+    [
+     "Thông tin của công ty tôi được bảo mật thế nào?",
+     "Cam kết bảo mật được ký cùng hợp đồng. Hồ sơ chỉ mở cho người trực tiếp phụ trách."
+    ]
+   ],
+   "related": [
+    "quyet-toan-thue",
+    "tu-van-tai-chinh",
+    "ra-soat-so-sach"
+   ],
+   "image": "room",
+   "imageAlt": "Phòng họp nhìn ra khung cửa kính lớn"
+  },
+  {
+   "slug": "quyet-toan-thue",
+   "code": "TAX_FINALIZATION",
+   "icon": "check",
+   "name": "Quyết toán thuế",
+   "short": "Chuẩn bị hồ sơ, rà soát rủi ro và làm việc cùng cơ quan thuế.",
+   "fit": "kết thúc năm tài chính hoặc nhận quyết định kiểm tra.",
+   "intro": "Chúng tôi rà soát số liệu cả năm, chỉ ra khoản dễ bị loại, lập hồ sơ quyết toán và cùng bạn làm việc với cơ quan thuế khi có yêu cầu.",
+   "overview": "Dịch vụ dành cho doanh nghiệp cần lập hồ sơ quyết toán cuối năm, hoặc vừa nhận quyết định kiểm tra. Phần quan trọng nhất là rà soát trước: khoản nào thiếu căn cứ thì bổ sung hoặc điều chỉnh khi còn kịp.",
+   "problems": [
+    [
+     "Không biết khoản chi nào có thể bị loại",
+     "Rà soát theo nhóm chi phí và xếp mức rủi ro để xử lý phần lớn trước."
+    ],
+    [
+     "Doanh thu trên hóa đơn lệch với sổ",
+     "Đối chiếu theo từng tháng và lập bảng giải thích chênh lệch."
+    ],
+    [
+     "Thiếu hợp đồng, biên bản đi kèm hóa đơn",
+     "Lập danh sách tài liệu cần bổ sung, có người phụ trách và thời hạn."
+    ],
+    [
+     "Lúng túng khi đoàn kiểm tra đặt câu hỏi",
+     "Chuẩn bị trước hồ sơ, người trả lời và phần giải trình bằng văn bản."
+    ]
+   ],
+   "workTitle": "Công việc theo giai đoạn",
+   "work": [
+    {
+     "title": "Rà soát",
+     "items": [
+      "Đối chiếu hóa đơn, sổ và tờ khai",
+      "Kiểm tra chi phí, tiền lương, tài sản",
+      "Lập bảng rủi ro kèm cách xử lý"
+     ]
+    },
+    {
+     "title": "Lập hồ sơ",
+     "items": [
+      "Tính lại nghĩa vụ thuế cả năm",
+      "Lập hồ sơ quyết toán",
+      "Gửi bạn duyệt và nộp điện tử"
+     ]
+    },
+    {
+     "title": "Khi kiểm tra",
+     "items": [
+      "Sắp xếp hồ sơ theo yêu cầu",
+      "Soạn văn bản giải trình",
+      "Cùng làm việc với cơ quan thuế"
+     ]
+    }
+   ],
+   "steps": [
+    [
+     "Nhận dữ liệu cả năm",
+     "Sổ sách, hóa đơn, tờ khai và các thông báo của cơ quan thuế."
+    ],
+    [
+     "Đánh giá rủi ro",
+     "Trao đổi các khoản đáng chú ý và số thuế có thể thay đổi."
+    ],
+    [
+     "Bổ sung và điều chỉnh",
+     "Hoàn thiện chứng từ, điều chỉnh sổ hoặc khai bổ sung khi cần."
+    ],
+    [
+     "Lập và nộp hồ sơ",
+     "Bạn duyệt số liệu cuối cùng trước khi nộp."
+    ],
+    [
+     "Theo dõi sau nộp",
+     "Lưu hồ sơ và hỗ trợ khi cơ quan thuế có yêu cầu."
+    ]
+   ],
+   "benefits": [
+    [
+     "Không bất ngờ về số thuế",
+     "Bạn biết mức dự kiến trước khi nộp hồ sơ."
+    ],
+    [
+     "Hồ sơ có thứ tự",
+     "Tài liệu được đánh dấu theo từng khoản mục."
+    ],
+    [
+     "Có người đi cùng",
+     "Bạn không phải tự trả lời các câu hỏi chuyên môn."
+    ],
+    [
+     "Kinh nghiệm cho năm sau",
+     "Mỗi điểm yếu trong quy trình chứng từ đều có đề xuất khắc phục."
+    ]
+   ],
+   "faqs": [
+    [
+     "Nên bắt đầu chuẩn bị quyết toán từ khi nào?",
+     "Càng sớm càng dễ, tốt nhất là trước khi năm tài chính kết thúc. Khi đó vẫn còn thời gian bổ sung hợp đồng, biên bản và đối chiếu công nợ."
+    ],
+    [
+     "Các năm trước do đơn vị khác làm thì có nhận không?",
+     "Có thể. Chúng tôi rà soát hồ sơ cũ trước và ghi rõ phạm vi trách nhiệm trong hợp đồng."
+    ],
+    [
+     "Dịch vụ có cam kết không bị xử phạt không?",
+     "Không. Kết quả phụ thuộc vào hồ sơ thực tế và quyết định của cơ quan thuế. Chúng tôi cam kết chỉ ra rủi ro đã phát hiện và cách xử lý."
+    ],
+    [
+     "Phí dịch vụ được tính thế nào?",
+     "Phí phụ thuộc vào khối lượng hồ sơ và mức độ phức tạp. Bạn nhận báo giá bằng văn bản sau khi chúng tôi xem hồ sơ."
+    ],
+    [
+     "Thông tin của công ty tôi được bảo mật thế nào?",
+     "Cam kết bảo mật được ký cùng hợp đồng. Hồ sơ chỉ mở cho người trực tiếp phụ trách."
+    ]
+   ],
+   "related": [
+    "ra-soat-so-sach",
+    "bao-cao-tai-chinh",
+    "tu-van-phap-ly-thue"
+   ],
+   "image": "sign",
+   "imageAlt": "Kiểm tra và ký hồ sơ kế toán"
+  },
+  {
+   "slug": "thanh-lap-doanh-nghiep",
+   "code": "COMPANY_FORMATION",
+   "icon": "building",
+   "name": "Thành lập doanh nghiệp",
+   "short": "Tư vấn loại hình, đăng ký và thiết lập thuế ban đầu.",
+   "fit": "chuẩn bị mở công ty và chưa rõ thủ tục.",
+   "intro": "Chúng tôi giúp bạn chọn loại hình phù hợp, chuẩn bị hồ sơ đăng ký và làm xong phần thuế ban đầu, để công ty có thể xuất hóa đơn đúng cách.",
+   "overview": "Dịch vụ dành cho người sắp mở công ty hoặc chuyển từ hộ kinh doanh. Chúng tôi trao đổi về người góp vốn, ngành nghề và kế hoạch hoạt động trước, sau đó mới chọn loại hình và lập hồ sơ.",
+   "problems": [
+    [
+     "Phân vân giữa các loại hình doanh nghiệp",
+     "So sánh trách nhiệm, cách góp vốn và việc quản lý theo tình huống của bạn."
+    ],
+    [
+     "Chọn ngành nghề thiếu hoặc sai mã",
+     "Rà soát hoạt động dự kiến và lưu ý ngành nghề có điều kiện."
+    ],
+    [
+     "Có giấy đăng ký nhưng chưa biết làm gì tiếp",
+     "Lập danh sách việc sau thành lập kèm thứ tự và thời hạn."
+    ],
+    [
+     "Quên nghĩa vụ thuế trong thời gian đầu",
+     "Lập lịch kê khai từ ngày đầu hoạt động."
+    ]
+   ],
+   "workTitle": "Công việc theo giai đoạn",
+   "work": [
+    {
+     "title": "Trước khi đăng ký",
+     "items": [
+      "Chọn loại hình, tên và địa chỉ",
+      "Thống nhất vốn và người góp vốn",
+      "Xác định ngành nghề kinh doanh"
+     ]
+    },
+    {
+     "title": "Đăng ký",
+     "items": [
+      "Soạn hồ sơ và điều lệ",
+      "Nộp hồ sơ, theo dõi kết quả",
+      "Bổ sung khi có yêu cầu"
+     ]
+    },
+    {
+     "title": "Sau thành lập",
+     "items": [
+      "Chữ ký số, tài khoản ngân hàng",
+      "Đăng ký thuế và hóa đơn điện tử",
+      "Lập lịch kê khai đầu tiên"
+     ]
+    }
+   ],
+   "steps": [
+    [
+     "Trao đổi kế hoạch",
+     "Hỏi về sản phẩm, người góp vốn và quy mô dự kiến."
+    ],
+    [
+     "Đề xuất loại hình",
+     "Nêu ưu điểm, hạn chế và phần việc phải làm của từng lựa chọn."
+    ],
+    [
+     "Soạn và nộp hồ sơ",
+     "Bạn kiểm tra thông tin, ký và chúng tôi theo dõi đến khi có kết quả."
+    ],
+    [
+     "Thiết lập ban đầu",
+     "Hoàn thành chữ ký số, thuế, hóa đơn và các đăng ký liên quan."
+    ],
+    [
+     "Bàn giao",
+     "Giao hồ sơ gốc, danh sách tài khoản và lịch nghĩa vụ sắp tới."
+    ]
+   ],
+   "benefits": [
+    [
+     "Chọn đúng ngay từ đầu",
+     "Giảm việc phải thay đổi đăng ký sau vài tháng."
+    ],
+    [
+     "Biết đủ việc cần làm",
+     "Danh sách sau thành lập có thời hạn rõ ràng."
+    ],
+    [
+     "Hoạt động đúng quy định",
+     "Hóa đơn và thuế được thiết lập trước giao dịch đầu tiên."
+    ],
+    [
+     "Có người hỏi khi vướng",
+     "Đầu mối phụ trách tiếp tục hỗ trợ trong giai đoạn đầu."
+    ]
+   ],
+   "faqs": [
+    [
+     "Nên mở công ty hay đăng ký hộ kinh doanh?",
+     "Tùy quy mô, nhu cầu xuất hóa đơn, số người góp vốn và mức trách nhiệm bạn muốn nhận. Chúng tôi so sánh theo kế hoạch cụ thể của bạn."
+    ],
+    [
+     "Vốn điều lệ bao nhiêu là phù hợp?",
+     "Nên dựa trên nhu cầu vốn thật và khả năng góp đủ đúng hạn. Một số ngành nghề có yêu cầu riêng về vốn."
+    ],
+    [
+     "Cần chuẩn bị giấy tờ gì?",
+     "Giấy tờ định danh của người góp vốn, địa chỉ trụ sở và thông tin ngành nghề. Danh sách đầy đủ được gửi sau buổi trao đổi đầu tiên."
+    ],
+    [
+     "Phí dịch vụ được tính thế nào?",
+     "Phí phụ thuộc vào khối lượng hồ sơ và mức độ phức tạp. Bạn nhận báo giá bằng văn bản sau khi chúng tôi xem hồ sơ."
+    ],
+    [
+     "Thông tin của công ty tôi được bảo mật thế nào?",
+     "Cam kết bảo mật được ký cùng hợp đồng. Hồ sơ chỉ mở cho người trực tiếp phụ trách."
+    ]
+   ],
+   "related": [
+    "ke-toan-tron-goi",
+    "ke-toan-thue",
+    "tu-van-tai-chinh"
+   ],
+   "image": "city",
+   "imageAlt": "Trung tâm Thành phố Hồ Chí Minh lúc hoàng hôn"
+  },
+  {
+   "slug": "tu-van-tai-chinh",
+   "code": "FINANCIAL_ADVISORY",
+   "icon": "trend",
+   "name": "Tư vấn tài chính doanh nghiệp",
+   "short": "Dòng tiền, chi phí và kế hoạch vốn dựa trên số liệu thật.",
+   "fit": "muốn kiểm soát chi phí, dòng tiền hoặc lập kế hoạch vốn.",
+   "intro": "Chúng tôi đọc số liệu cùng bạn, tìm chỗ tiền đang kẹt và lập kế hoạch vài tháng tới đủ cụ thể để làm theo.",
+   "overview": "Dịch vụ dành cho chủ doanh nghiệp cần quyết định dựa trên con số: giá bán, tuyển người, mở thêm điểm hay vay vốn. Chúng tôi bắt đầu từ sổ sách hiện có, sau đó lập mô hình đơn giản mà bạn tự cập nhật được.",
+   "problems": [
+    [
+     "Có lãi trên sổ nhưng thiếu tiền",
+     "Tách lợi nhuận khỏi dòng tiền, chỉ ra tiền đang nằm ở công nợ hay hàng tồn."
+    ],
+    [
+     "Không rõ sản phẩm nào thật sự có lãi",
+     "Phân bổ chi phí và tính biên lợi nhuận theo nhóm sản phẩm hoặc khách hàng."
+    ],
+    [
+     "Chi phí tăng dần mà không ai để ý",
+     "Đặt ngân sách theo nhóm và so sánh thực tế mỗi tháng."
+    ],
+    [
+     "Cần vay vốn nhưng chưa có kế hoạch",
+     "Lập dự báo dòng tiền và phương án trả nợ dựa trên giả định rõ ràng."
+    ]
+   ],
+   "workTitle": "Nội dung tư vấn",
+   "work": [
+    {
+     "title": "Dòng tiền",
+     "items": [
+      "Dự báo thu chi theo tuần hoặc tháng",
+      "Theo dõi công nợ quá hạn",
+      "Mức tiền dự phòng cần giữ"
+     ]
+    },
+    {
+     "title": "Lợi nhuận",
+     "items": [
+      "Biên lợi nhuận theo nhóm",
+      "Điểm hòa vốn",
+      "Ngân sách và so sánh thực tế"
+     ]
+    },
+    {
+     "title": "Kế hoạch vốn",
+     "items": [
+      "Nhu cầu vốn theo kịch bản",
+      "So sánh các nguồn vốn",
+      "Tài liệu làm việc với bên cho vay"
+     ]
+    }
+   ],
+   "steps": [
+    [
+     "Nghe mục tiêu",
+     "Xác định quyết định bạn cần đưa ra và thời điểm."
+    ],
+    [
+     "Kiểm tra số liệu",
+     "Đánh giá sổ sách có đủ tin cậy để phân tích hay chưa."
+    ],
+    [
+     "Phân tích",
+     "Tìm nguyên nhân chính và trình bày bằng vài con số trọng tâm."
+    ],
+    [
+     "Lập phương án",
+     "So sánh kịch bản, nêu giả định và rủi ro."
+    ],
+    [
+     "Theo dõi",
+     "Gặp định kỳ để so kết quả với kế hoạch và điều chỉnh."
+    ]
+   ],
+   "benefits": [
+    [
+     "Quyết định có căn cứ",
+     "Mỗi phương án đi kèm con số và giả định."
+    ],
+    [
+     "Nhìn trước điểm thiếu tiền",
+     "Có thời gian đàm phán thay vì xử lý gấp."
+    ],
+    [
+     "Biết nên cắt chi phí ở đâu",
+     "Giữ phần tạo ra doanh thu, giảm phần không hiệu quả."
+    ],
+    [
+     "Công cụ dùng tiếp được",
+     "Bảng theo dõi được bàn giao kèm hướng dẫn."
+    ]
+   ],
+   "faqs": [
+    [
+     "Doanh nghiệp nhỏ có cần tư vấn tài chính không?",
+     "Có ích khi bạn chuẩn bị quyết định lớn hoặc thường xuyên thiếu tiền dù bán được hàng. Phạm vi có thể chỉ gồm một vấn đề cụ thể."
+    ],
+    [
+     "Sổ sách chưa chuẩn thì có tư vấn được không?",
+     "Có, nhưng cần chỉnh phần ảnh hưởng đến kết luận trước. Chúng tôi nói rõ mức tin cậy của số liệu trong báo cáo."
+    ],
+    [
+     "Có bảo đảm vay được vốn không?",
+     "Không. Quyết định thuộc về bên cho vay. Chúng tôi giúp số liệu và kế hoạch rõ ràng, đúng thực tế."
+    ],
+    [
+     "Phí dịch vụ được tính thế nào?",
+     "Phí phụ thuộc vào khối lượng hồ sơ và mức độ phức tạp. Bạn nhận báo giá bằng văn bản sau khi chúng tôi xem hồ sơ."
+    ],
+    [
+     "Thông tin của công ty tôi được bảo mật thế nào?",
+     "Cam kết bảo mật được ký cùng hợp đồng. Hồ sơ chỉ mở cho người trực tiếp phụ trách."
+    ]
+   ],
+   "related": [
+    "bao-cao-tai-chinh",
+    "ke-toan-tron-goi",
+    "ra-soat-so-sach"
+   ],
+   "image": "city",
+   "imageAlt": "Trung tâm Thành phố Hồ Chí Minh lúc hoàng hôn"
+  },
+  {
+   "slug": "ra-soat-so-sach",
+   "code": "BOOKKEEPING_REVIEW",
+   "icon": "search",
+   "name": "Rà soát sổ sách",
+   "short": "Tìm và khắc phục sai sót trước kỳ thanh tra, kiểm tra thuế.",
+   "fit": "vừa đổi kế toán hoặc nghi ngờ số liệu cũ.",
+   "intro": "Chúng tôi kiểm tra độc lập sổ sách và tờ khai của các kỳ đã qua, xếp thứ tự rủi ro và cùng bạn xử lý từng phần.",
+   "overview": "Dịch vụ dành cho doanh nghiệp vừa đổi kế toán, chuẩn bị làm việc với cơ quan thuế hoặc không chắc số liệu cũ có đúng không. Bạn nhận một báo cáo dễ đọc: sai ở đâu, ảnh hưởng thế nào, nên sửa gì trước.",
+   "problems": [
+    [
+     "Người cũ nghỉ mà không bàn giao",
+     "Dựng lại hồ sơ từ hóa đơn, sao kê và dữ liệu trên hệ thống thuế."
+    ],
+    [
+     "Công nợ, hàng tồn âm hoặc treo lâu",
+     "Truy về giao dịch gốc và đề xuất cách điều chỉnh có căn cứ."
+    ],
+    [
+     "Tờ khai và sổ kế toán không khớp",
+     "Đối chiếu theo từng kỳ, tính ảnh hưởng đến số thuế."
+    ],
+    [
+     "Không biết nên sửa từ đâu",
+     "Xếp lỗi theo mức ảnh hưởng và thời hạn xử lý."
+    ]
+   ],
+   "workTitle": "Phạm vi rà soát",
+   "work": [
+    {
+     "title": "Chứng từ",
+     "items": [
+      "Hóa đơn đầu vào, đầu ra",
+      "Hợp đồng, biên bản, phiếu thu chi",
+      "Bảng lương và bảo hiểm"
+     ]
+    },
+    {
+     "title": "Sổ kế toán",
+     "items": [
+      "Tiền, công nợ, tồn kho",
+      "Tài sản, chi phí trả trước",
+      "Doanh thu và giá vốn"
+     ]
+    },
+    {
+     "title": "Hồ sơ thuế",
+     "items": [
+      "Tờ khai các kỳ",
+      "Quyết toán đã nộp",
+      "Thông báo của cơ quan thuế"
+     ]
+    }
+   ],
+   "steps": [
+    [
+     "Chốt phạm vi",
+     "Thống nhất số năm, khoản mục và mục đích rà soát."
+    ],
+    [
+     "Thu thập hồ sơ",
+     "Nhận dữ liệu qua biên bản và liệt kê phần còn thiếu."
+    ],
+    [
+     "Kiểm tra",
+     "Đối chiếu ba nguồn: chứng từ, sổ kế toán và tờ khai."
+    ],
+    [
+     "Báo cáo kết quả",
+     "Trình bày lỗi, mức ảnh hưởng và phương án xử lý."
+    ],
+    [
+     "Khắc phục",
+     "Điều chỉnh sổ, bổ sung chứng từ hoặc khai bổ sung nếu bạn yêu cầu."
+    ]
+   ],
+   "benefits": [
+    [
+     "Biết đúng tình trạng",
+     "Một báo cáo rõ ràng thay cho cảm giác không yên tâm."
+    ],
+    [
+     "Xử lý đúng thứ tự",
+     "Phần rủi ro lớn được giải quyết trước."
+    ],
+    [
+     "Người mới tiếp quản dễ hơn",
+     "Số dư đầu kỳ đã được kiểm tra và ghi chú."
+    ],
+    [
+     "Chủ động trước kỳ kiểm tra",
+     "Hồ sơ và phần giải trình được chuẩn bị sẵn."
+    ]
+   ],
+   "faqs": [
+    [
+     "Rà soát khác kiểm toán ở điểm nào?",
+     "Rà soát giúp doanh nghiệp tìm và sửa sai sót nội bộ, không đưa ra ý kiến kiểm toán độc lập cho bên thứ ba."
+    ],
+    [
+     "Nên rà soát bao nhiêu năm?",
+     "Thường bắt đầu từ các năm chưa được kiểm tra thuế hoặc từ lúc đổi kế toán. Chúng tôi đề xuất phạm vi sau khi xem hồ sơ ban đầu."
+    ],
+    [
+     "Phát hiện sai sót thì có bắt buộc sửa ngay không?",
+     "Chúng tôi nêu nghĩa vụ và hệ quả của từng lỗi để bạn quyết định. Một số trường hợp nên khai bổ sung sớm."
+    ],
+    [
+     "Phí dịch vụ được tính thế nào?",
+     "Phí phụ thuộc vào khối lượng hồ sơ và mức độ phức tạp. Bạn nhận báo giá bằng văn bản sau khi chúng tôi xem hồ sơ."
+    ],
+    [
+     "Thông tin của công ty tôi được bảo mật thế nào?",
+     "Cam kết bảo mật được ký cùng hợp đồng. Hồ sơ chỉ mở cho người trực tiếp phụ trách."
+    ]
+   ],
+   "related": [
+    "quyet-toan-thue",
+    "ke-toan-tron-goi",
+    "bao-cao-tai-chinh"
+   ],
+   "image": "room",
+   "imageAlt": "Phòng họp nhìn ra khung cửa kính lớn"
+  },
+  {
+   "slug": "tu-van-phap-ly-thue",
+   "code": "TAX_LEGAL_ADVISORY",
+   "icon": "scale",
+   "name": "Tư vấn pháp lý về thuế",
+   "short": "Giải đáp và hỗ trợ các vấn đề pháp lý liên quan đến thuế.",
+   "fit": "có vướng mắc với cơ quan thuế và cần căn cứ pháp lý.",
+   "intro": "Chúng tôi tìm quy định áp dụng cho tình huống của bạn, giải thích bằng lời dễ hiểu và soạn văn bản khi cần làm việc với cơ quan thuế.",
+   "overview": "Dịch vụ dành cho doanh nghiệp gặp tình huống chưa rõ cách áp dụng quy định, nhận thông báo cần trả lời, hoặc muốn kiểm tra ảnh hưởng thuế trước khi ký hợp đồng. Ý kiến tư vấn được viết thành văn bản, có dẫn căn cứ.",
+   "problems": [
+    [
+     "Nhận thông báo mà không hiểu phải làm gì",
+     "Giải thích nội dung, thời hạn trả lời và các lựa chọn."
+    ],
+    [
+     "Mỗi người hiểu quy định một kiểu",
+     "Dẫn điều khoản đang có hiệu lực và nêu rõ điểm còn khác nhau."
+    ],
+    [
+     "Ký hợp đồng rồi mới thấy phát sinh thuế",
+     "Xem trước điều khoản có ảnh hưởng đến thuế và đề xuất cách viết rõ hơn."
+    ],
+    [
+     "Không đồng ý với kết luận kiểm tra",
+     "Đánh giá căn cứ, soạn giải trình và nêu thủ tục khiếu nại theo quy định."
+    ]
+   ],
+   "workTitle": "Nội dung hỗ trợ",
+   "work": [
+    {
+     "title": "Hỏi đáp",
+     "items": [
+      "Xác định quy định áp dụng",
+      "Trả lời bằng văn bản",
+      "Cập nhật khi quy định thay đổi"
+     ]
+    },
+    {
+     "title": "Giao dịch",
+     "items": [
+      "Ảnh hưởng thuế của hợp đồng",
+      "Giao dịch với bên nước ngoài",
+      "Thay đổi cơ cấu doanh nghiệp"
+     ]
+    },
+    {
+     "title": "Làm việc với cơ quan thuế",
+     "items": [
+      "Soạn công văn hỏi hoặc trả lời",
+      "Chuẩn bị hồ sơ giải trình",
+      "Theo dõi thời hạn phản hồi"
+     ]
+    }
+   ],
+   "steps": [
+    [
+     "Nghe tình huống",
+     "Thu thập tài liệu và làm rõ câu hỏi cần trả lời."
+    ],
+    [
+     "Tra cứu căn cứ",
+     "Tìm văn bản đang có hiệu lực và hướng dẫn liên quan."
+    ],
+    [
+     "Phân tích phương án",
+     "Nêu từng lựa chọn, rủi ro và chi phí thuế."
+    ],
+    [
+     "Gửi ý kiến tư vấn",
+     "Văn bản ngắn gọn, có kết luận và căn cứ."
+    ],
+    [
+     "Hỗ trợ thực hiện",
+     "Soạn công văn, hoàn thiện hồ sơ và theo dõi kết quả."
+    ]
+   ],
+   "benefits": [
+    [
+     "Có căn cứ để quyết định",
+     "Kết luận đi kèm điều khoản cụ thể."
+    ],
+    [
+     "Trả lời đúng hạn",
+     "Thời hạn của từng thông báo đều được theo dõi."
+    ],
+    [
+     "Phát hiện rủi ro trước khi ký",
+     "Vấn đề thuế được xem xét cùng lúc với thương mại."
+    ],
+    [
+     "Dễ trao đổi nội bộ",
+     "Văn bản viết để người không chuyên cũng hiểu."
+    ]
+   ],
+   "faqs": [
+    [
+     "Có tư vấn một câu hỏi riêng lẻ không?",
+     "Có. Bạn mô tả tình huống, chúng tôi báo phạm vi và phí trước khi bắt đầu."
+    ],
+    [
+     "Ý kiến tư vấn có thay cho trả lời của cơ quan thuế không?",
+     "Không. Với vấn đề còn nhiều cách hiểu, chúng tôi đề xuất gửi văn bản hỏi cơ quan có thẩm quyền."
+    ],
+    [
+     "Công ty có đại diện doanh nghiệp tại tòa án không?",
+     "Việc tranh tụng cần luật sư hoặc tổ chức hành nghề luật phụ trách. Chúng tôi hỗ trợ phần số liệu, sổ sách và hồ sơ thuế liên quan."
+    ],
+    [
+     "Phí dịch vụ được tính thế nào?",
+     "Phí phụ thuộc vào khối lượng hồ sơ và mức độ phức tạp. Bạn nhận báo giá bằng văn bản sau khi chúng tôi xem hồ sơ."
+    ],
+    [
+     "Thông tin của công ty tôi được bảo mật thế nào?",
+     "Cam kết bảo mật được ký cùng hợp đồng. Hồ sơ chỉ mở cho người trực tiếp phụ trách."
+    ]
+   ],
+   "related": [
+    "quyet-toan-thue",
+    "ke-toan-thue",
+    "ra-soat-so-sach"
+   ],
+   "image": "towers",
+   "imageAlt": "Các tòa nhà văn phòng nhìn từ dưới lên"
+  }
+ ],
+ "news": [
+  {
+   "slug": "thue-gtgt-tro-lai-10-tu-ngay-1-1-2027-viec-can-lam-truoc-khi-sang-nam",
+   "category": "Tin tức thuế",
+   "cover": "receipt",
+   "tags": [
+    "Thuế GTGT",
+    "Hóa đơn điện tử",
+    "Năm 2027"
+   ],
+   "title": "Thuế GTGT trở lại 10% từ ngày 1/1/2027: việc cần làm trước khi sang năm",
+   "summary": "Chính sách giảm 2% thuế GTGT hết hiệu lực sau ngày 31/12/2026. Bảng giá, hợp đồng và phần mềm hóa đơn cần được rà lại trước hóa đơn đầu tiên của năm mới.",
+   "content": "<p>Từ giữa năm 2025, nhiều hàng hóa, dịch vụ đang chịu thuế giá trị gia tăng (GTGT) 10% được áp dụng mức 8% theo Nghị quyết 204/2025/QH15 và Nghị định 174/2025/NĐ-CP. Chính sách này chỉ kéo dài đến hết ngày 31/12/2026.</p>\n<div class=\"asa-callout\"><p><strong>Cập nhật đến ngày 25/12/2026.</strong> Chúng tôi chưa thấy văn bản nào gia hạn việc giảm thuế sang năm 2027. Nếu có văn bản mới, doanh nghiệp áp dụng theo văn bản đó.</p></div>\n<h2>Mức thuế nào áp dụng cho giao dịch nào</h2>\n<div class=\"asa-table\"><table><thead><tr><th scope=\"col\">Giao dịch</th><th scope=\"col\">Thuế suất</th></tr></thead><tbody><tr><td>Giao hàng, hoàn thành dịch vụ và lập hóa đơn trong năm 2026, thuộc diện được giảm</td><td>8%</td></tr><tr><td>Giao hàng, hoàn thành dịch vụ từ ngày 1/1/2027</td><td>10%</td></tr><tr><td>Nhóm không thuộc diện được giảm</td><td>Giữ mức đang áp dụng</td></tr></tbody></table></div>\n<p>Nhóm không được giảm trong giai đoạn vừa qua gồm viễn thông, tài chính, ngân hàng, chứng khoán, bảo hiểm, kinh doanh bất động sản, sản phẩm kim loại, sản phẩm khai khoáng (trừ than) và hàng hóa, dịch vụ chịu thuế tiêu thụ đặc biệt (trừ xăng).</p>\n<h2>Năm việc nên làm trong tuần cuối năm</h2>\n<ol><li>Rà danh mục hàng hóa, dịch vụ đang để 8% trong phần mềm hóa đơn và phần mềm bán hàng.</li><li>Chốt biên bản giao hàng, nghiệm thu của các đơn hoàn thành trong tháng 12 và lập hóa đơn đúng thời điểm.</li><li>Xem lại hợp đồng kéo dài qua hai năm: giá ghi trong hợp đồng đã gồm thuế hay chưa, bên nào chịu phần chênh lệch.</li><li>Cập nhật bảng giá, báo giá và báo trước cho khách hàng thường xuyên.</li><li>Kiểm tra kỹ hóa đơn đầu tiên lập trong ngày 1/1/2027 trước khi gửi khách.</li></ol>\n<h2>Hộ kinh doanh tính thuế theo tỷ lệ</h2>\n<p>Hộ và cá nhân kinh doanh nộp thuế GTGT theo tỷ lệ phần trăm trên doanh thu đang được giảm 20% mức tỷ lệ với hàng hóa, dịch vụ thuộc diện giảm. Khi chính sách hết hạn, phần giảm này cũng không còn.</p>\n<h2>Trường hợp dễ nhầm</h2>\n<p>Hàng trả lại, chiết khấu sau bán hoặc hóa đơn năm 2026 cần điều chỉnh trong năm 2027 đều liên quan đến mức thuế của giao dịch gốc. Hãy giữ đủ chứng từ của giao dịch ban đầu và <a href=\"/contact\">hỏi người phụ trách thuế</a> trước khi lập hóa đơn mới.</p>\n<h2>Nguồn tham khảo</h2>\n<ul><li><a href=\"https://vov.vn/kinh-te/chinh-sach-giam-2-thue-gia-tri-gia-tang-sap-het-han-post1359820.vov\" target=\"_blank\" rel=\"noopener\">VOV: Chính sách giảm 2% thuế giá trị gia tăng sắp hết hạn</a></li><li><a href=\"https://cafef.vn/toan-bo-ca-nhan-ho-kinh-doanh-doanh-nghiep-chu-y-nhieu-quy-dinh-ve-thue-se-chinh-thuc-het-hieu-luc-tu-1-1-2027-188261206235536026.chn\" target=\"_blank\" rel=\"noopener\">CafeF: Các quy định về thuế hết hiệu lực từ 1/1/2027</a></li><li><a href=\"https://thuehaiquan.tapchikinhtetaichinh.vn/doanh-nghiep-don-dau-chinh-sach-thue-nam-2027-175946.html\" target=\"_blank\" rel=\"noopener\">Tạp chí Kinh tế - Tài chính: Doanh nghiệp đón đầu chính sách thuế năm 2027</a></li></ul>"
+  },
+  {
+   "slug": "lich-nop-ho-so-thue-dau-nam-2027-nam-moc-can-ghi-vao-lich",
+   "category": "Kiến thức kế toán",
+   "cover": "calculator",
+   "tags": [
+    "Lịch thuế",
+    "Quyết toán thuế",
+    "Báo cáo tài chính"
+   ],
+   "title": "Lịch nộp hồ sơ thuế đầu năm 2027: năm mốc cần ghi vào lịch",
+   "summary": "Từ tờ khai tháng 12/2026 đến quyết toán năm, kèm cách tính khi hạn nộp rơi vào ngày nghỉ và việc nên làm trước mỗi mốc.",
+   "content": "<p>Bốn tháng đầu năm là lúc nhiều hạn nộp dồn vào nhau: tờ khai kỳ cuối của năm cũ, tạm nộp thuế quý IV, báo cáo tài chính và quyết toán năm. Các mốc dưới đây tính theo Nghị định 252/2026/NĐ-CP, áp dụng cho doanh nghiệp có năm tài chính trùng năm dương lịch.</p>\n<h2>Các mốc từ tháng 1 đến tháng 5</h2>\n<div class=\"asa-table\"><table><thead><tr><th scope=\"col\">Hạn nộp</th><th scope=\"col\">Việc cần làm</th><th scope=\"col\">Ai cần làm</th></tr></thead><tbody><tr><td>20/1/2027</td><td>Tờ khai thuế tháng 12/2026</td><td>Doanh nghiệp khai theo tháng</td></tr><tr><td>1/2/2027</td><td>Tờ khai thuế quý IV/2026 và tạm nộp thuế thu nhập doanh nghiệp quý IV</td><td>Doanh nghiệp khai theo quý; doanh nghiệp có thuế tạm nộp</td></tr><tr><td>31/3/2027</td><td>Quyết toán thuế thu nhập doanh nghiệp năm 2026, kèm báo cáo tài chính</td><td>Doanh nghiệp</td></tr><tr><td>31/3/2027</td><td>Quyết toán thuế thu nhập cá nhân năm 2026</td><td>Tổ chức trả thu nhập</td></tr><tr><td>Ngày làm việc đầu tiên sau kỳ nghỉ lễ 30/4 và 1/5/2027</td><td>Quyết toán thuế thu nhập cá nhân năm 2026</td><td>Cá nhân tự quyết toán</td></tr></tbody></table></div>\n<h2>Vì sao hạn quý IV là ngày 1/2</h2>\n<p>Hạn nộp tờ khai quý là ngày cuối cùng của tháng đầu quý sau, tức ngày 31/1/2027. Ngày này là Chủ nhật nên hạn chuyển sang ngày làm việc tiếp theo, thứ Hai ngày 1/2. Dù vậy, đừng chờ đến ngày cuối vì hệ thống nộp hồ sơ điện tử thường chậm hơn khi nhiều người cùng nộp.</p>\n<h2>Kiểm tra số thuế đã tạm nộp</h2>\n<p>Tổng số thuế thu nhập doanh nghiệp tạm nộp của bốn quý không được thấp hơn 80% số thuế phải nộp theo quyết toán năm. Phần thiếu có thể bị tính tiền chậm nộp. Vì vậy nên ước tính kết quả cả năm trước hạn tạm nộp quý IV, thay vì đợi đến tháng 3.</p>\n<h2>Chuẩn bị theo từng tháng</h2>\n<ul><li><strong>Tháng 1: </strong>đối chiếu hóa đơn đầu vào, đầu ra của cả năm; xác nhận công nợ; chốt tồn kho và quỹ tiền mặt.</li><li><strong>Tháng 2: </strong>rà các khoản chi thiếu chứng từ, hợp đồng lao động, bảng lương và đăng ký người phụ thuộc.</li><li><strong>Tháng 3: </strong>lập báo cáo tài chính, người có thẩm quyền xem số liệu ít nhất một tuần trước ngày 31/3.</li></ul>\n<div class=\"asa-callout\"><p><strong>Lưu ý.</strong> Doanh nghiệp có năm tài chính khác năm dương lịch tính hạn quyết toán từ ngày kết thúc năm tài chính của mình. Lịch nghỉ lễ chính thức cũng có thể làm thay đổi ngày nộp cuối cùng.</p></div>\n<h2>Nguồn tham khảo</h2>\n<ul><li><a href=\"https://vov.vn/kinh-te/10-moc-thoi-han-nop-ho-so-khai-thue-nguoi-nop-thue-can-luu-y-tu-172026-post1315704.vov\" target=\"_blank\" rel=\"noopener\">VOV: 10 mốc thời hạn nộp hồ sơ khai thuế từ 1/7/2026</a></li><li><a href=\"https://newca.vn/thoi-han-nop-bao-cao-thue/\" target=\"_blank\" rel=\"noopener\">NewCA: Lịch nộp tờ khai thuế 2026–2027</a></li><li><a href=\"https://amis.misa.vn/76287/thoi-han-nop-bao-cao-tai-chinh/\" target=\"_blank\" rel=\"noopener\">MISA AMIS: Thời hạn nộp báo cáo tài chính năm 2026</a></li></ul>"
+  },
+  {
+   "slug": "doanh-thu-khong-qua-10-ty-dong-hai-thay-doi-ve-thue-thu-nhap-doanh-nghiep",
+   "category": "Chính sách doanh nghiệp",
+   "cover": "spreadsheet",
+   "tags": [
+    "Thuế TNDN",
+    "Doanh nghiệp nhỏ",
+    "Ưu đãi thuế"
+   ],
+   "title": "Doanh thu không quá 10 tỷ đồng: hai thay đổi về thuế thu nhập doanh nghiệp",
+   "summary": "Giảm 30% số thuế phải nộp của năm 2026 và 2027, và quyền chọn cách tính thuế từ kỳ tính thuế năm 2027. Điều kiện và cách chuẩn bị số liệu để so sánh.",
+   "content": "<p>Doanh nghiệp có doanh thu năm không quá 10 tỷ đồng có hai thay đổi cần biết trước kỳ quyết toán sắp tới. Hai chính sách này độc lập với nhau và bắt đầu ở hai thời điểm khác nhau.</p>\n<div class=\"asa-table\"><table><thead><tr><th scope=\"col\">Điểm so sánh</th><th scope=\"col\">Giảm 30% thuế</th><th scope=\"col\">Chọn cách tính thuế</th></tr></thead><tbody><tr><td>Áp dụng cho</td><td>Năm 2026 và năm 2027</td><td>Từ kỳ tính thuế năm 2027</td></tr><tr><td>Văn bản</td><td>Nghị quyết 43/2026/QH16, Nghị định 398/2026/NĐ-CP</td><td>Luật số 33/2026/QH16</td></tr><tr><td>Nội dung</td><td>Giảm 30% số thuế thu nhập doanh nghiệp phải nộp</td><td>Tính theo thu nhập tính thuế hoặc theo tỷ lệ phần trăm trên doanh thu</td></tr></tbody></table></div>\n<h2>Giảm 30%: tính trên số thuế, không phải doanh thu</h2>\n<p>Ví dụ minh họa: doanh nghiệp có số thuế phải nộp của năm là 60 triệu đồng thì được giảm 18 triệu đồng và còn nộp 42 triệu đồng. Nếu đang hưởng ưu đãi thuế khác, phần giảm 30% tính trên số thuế còn lại sau ưu đãi đó.</p>\n<p>Ba điểm cần kiểm tra:</p>\n<ul><li>Doanh thu xét riêng cho từng năm. Năm 2026 đủ điều kiện không có nghĩa năm 2027 cũng đủ.</li><li>Nếu đã tạm tính giảm mà doanh thu cả năm vượt 10 tỷ đồng, doanh nghiệp phải nộp bổ sung phần thiếu và có thể phải nộp thêm tiền chậm nộp.</li><li>Doanh nghiệp hình thành từ chia, tách sau khi Nghị quyết 43/2026/QH16 có hiệu lực không được hưởng nếu tổng doanh thu sau chia, tách vượt 10 tỷ đồng.</li></ul>\n<h2>Chọn cách tính thuế từ năm 2027</h2>\n<p>Trước đây ngưỡng doanh thu để tính theo tỷ lệ là 3 tỷ đồng và chỉ dùng khi không xác định được chi phí. Từ kỳ tính thuế năm 2027, doanh nghiệp có doanh thu đến 10 tỷ đồng được quyền chọn. Tỷ lệ cụ thể và thời gian phải giữ ổn định cách tính sẽ do Chính phủ hướng dẫn.</p>\n<ul><li><strong>Tính theo thu nhập </strong>thường hợp với doanh nghiệp có biên lợi nhuận thấp, chứng từ chi phí đầy đủ, hoặc năm có khả năng lỗ.</li><li><strong>Tính theo tỷ lệ trên doanh thu </strong>đơn giản hơn, nhưng vẫn phát sinh thuế cả khi doanh nghiệp không có lãi.</li></ul>\n<h2>Nên chuẩn bị gì từ bây giờ</h2>\n<ol><li>Chốt doanh thu năm 2026 và ước tính doanh thu năm 2027.</li><li>Tách chi phí có đủ chứng từ và chi phí còn thiếu để biết lợi nhuận tính thuế thực tế.</li><li>Khi có tỷ lệ chính thức, tính thử cả hai cách trên số liệu năm 2026 rồi mới quyết định.</li><li>Dù chọn cách nào, vẫn giữ sổ sách và hóa đơn đầy đủ.</li></ol>\n<div class=\"asa-callout\"><p><strong>Với hộ và cá nhân kinh doanh.</strong> Chính sách giảm 30% và quyền chọn cách tính thuế cũng có quy định riêng cho hộ, cá nhân kinh doanh. Các nguồn chúng tôi đọc chưa thống nhất về ngày bắt đầu quyền chọn, nên hãy kiểm tra văn bản hướng dẫn trước khi áp dụng.</p></div>\n<h2>Nguồn tham khảo</h2>\n<ul><li><a href=\"https://hatinh.gov.vn/vi/bai-viet/chinh-thuc-giam-30-thue-thu-nhap-doanh-nghiep-ho-kinh-doanh\" target=\"_blank\" rel=\"noopener\">Cổng thông tin điện tử Hà Tĩnh: Chính thức giảm 30% thuế thu nhập doanh nghiệp, hộ kinh doanh</a></li><li><a href=\"https://lsvn.vn/huong-dan-ke-khai-giam-thue-30-so-thue-tndn-nam-2026-va-nam-2027-a181907.html\" target=\"_blank\" rel=\"noopener\">Tạp chí Luật sư Việt Nam: Hướng dẫn kê khai giảm 30% số thuế TNDN năm 2026 và năm 2027</a></li><li><a href=\"https://baophapluat.vn/luat-hoa-chinh-sach-mien-thue-tndn-3-nam-doanh-nghiep-doanh-thu-den-10-ty-dong-duoc-chon-cach-tinh-thue-tu-nam-2027.html\" target=\"_blank\" rel=\"noopener\">Báo Pháp luật Việt Nam: Doanh nghiệp doanh thu đến 10 tỷ đồng được chọn cách tính thuế từ năm 2027</a></li></ul>"
+  },
+  {
+   "slug": "bao-cao-tai-chinh-nam-2026-nam-dau-tien-lap-theo-thong-tu-99",
+   "category": "Báo cáo tài chính",
+   "cover": "dashboard",
+   "tags": [
+    "Thông tư 99",
+    "Báo cáo tài chính",
+    "Chế độ kế toán"
+   ],
+   "title": "Báo cáo tài chính năm 2026: năm đầu tiên lập theo Thông tư 99",
+   "summary": "Bảng cân đối kế toán đổi tên, một số tài khoản thay đổi và doanh nghiệp tự chịu trách nhiệm nhiều hơn về quy chế nội bộ. Những điểm cần rà trước khi khóa sổ.",
+   "content": "<p>Thông tư 99/2025/TT-BTC thay thế Thông tư 200/2014/TT-BTC và áp dụng cho năm tài chính bắt đầu từ hoặc sau ngày 1/1/2026. Với doanh nghiệp theo năm dương lịch, báo cáo tài chính năm 2026 là bộ báo cáo năm đầu tiên lập theo quy định mới.</p>\n<h2>Bộ báo cáo năm gồm những gì</h2>\n<ul><li>Báo cáo tình hình tài chính, tên mới của Bảng cân đối kế toán.</li><li>Báo cáo kết quả hoạt động kinh doanh.</li><li>Báo cáo lưu chuyển tiền tệ.</li><li>Bản thuyết minh báo cáo tài chính.</li></ul>\n<p>Một số chỉ tiêu trên Báo cáo tình hình tài chính được thêm, bỏ hoặc đánh số lại. Vì vậy không nên chép thẳng số liệu từ mẫu cũ sang mẫu mới.</p>\n<h2>Một số tài khoản đã thay đổi</h2>\n<div class=\"asa-table\"><table><thead><tr><th scope=\"col\">Tài khoản</th><th scope=\"col\">Tên trước đây</th><th scope=\"col\">Tên theo Thông tư 99</th></tr></thead><tbody><tr><td>112</td><td>Tiền gửi Ngân hàng</td><td>Tiền gửi không kỳ hạn</td></tr><tr><td>155</td><td>Thành phẩm</td><td>Sản phẩm</td></tr><tr><td>242</td><td>Chi phí trả trước</td><td>Chi phí chờ phân bổ</td></tr><tr><td>419</td><td>Cổ phiếu quỹ</td><td>Cổ phiếu mua lại của chính mình</td></tr></tbody></table></div>\n<p>Thông tư cũng bổ sung tài khoản mới, trong đó có tài khoản 215 cho tài sản sinh học và tài khoản 332 cho cổ tức, lợi nhuận phải trả.</p>\n<h2>Tự chủ hơn, kèm theo quy chế</h2>\n<p>Doanh nghiệp được sửa mẫu chứng từ, tài khoản và sổ kế toán cho phù hợp với hoạt động của mình, nhưng phải ban hành quy chế hạch toán kế toán làm căn cứ. Thông tư cũng giao doanh nghiệp tự xây dựng quy chế quản trị nội bộ hoặc tài liệu tương đương và tổ chức kiểm soát nội bộ.</p>\n<h2>Doanh nghiệp nhỏ và vừa có phải chuyển không</h2>\n<p>Theo các nguồn chúng tôi đọc, doanh nghiệp nhỏ và vừa đang dùng Thông tư 133 được quyền lựa chọn áp dụng Thông tư 99, không bắt buộc. Nếu chuyển, doanh nghiệp cần áp dụng nhất quán ít nhất trong một năm, trình bày lại số liệu so sánh và giải thích trong thuyết minh.</p>\n<h2>Danh sách kiểm tra trước khi khóa sổ</h2>\n<ol><li>Xác nhận doanh nghiệp đang áp dụng chế độ kế toán nào.</li><li>Kiểm tra phần mềm kế toán đã cập nhật tài khoản và mẫu báo cáo mới.</li><li>Đối chiếu số dư đầu năm đã chuyển sang tài khoản mới.</li><li>Rà quy chế hạch toán nếu đã sửa mẫu chứng từ, tài khoản hoặc sổ.</li><li>Chuẩn bị phần giải thích thay đổi trong bản thuyết minh.</li></ol>\n<div class=\"asa-callout\"><p><strong>Hạn nộp.</strong> Với năm tài chính trùng năm dương lịch, báo cáo tài chính năm 2026 nộp chậm nhất ngày 31/3/2027.</p></div>\n<h2>Nguồn tham khảo</h2>\n<ul><li><a href=\"https://kpmg.com/vn/vi/insights/2025/11/key-changes-in-vietnamese-accounting-system-for-enterprises.html\" target=\"_blank\" rel=\"noopener\">KPMG Việt Nam: Điểm nổi bật trong Thông tư số 99/2025/TT-BTC</a></li><li><a href=\"https://luatvietnam.vn/thue-phi-le-phi/diem-moi-cua-thong-tu-99-ve-che-do-ke-toan-doanh-nghiep-565-105064-article.html\" target=\"_blank\" rel=\"noopener\">LuatVietnam: Điểm mới của Thông tư 99 về chế độ kế toán doanh nghiệp</a></li><li><a href=\"https://luatvietnam.vn/tin-van-ban-moi/tu-01-01-2026-co-the-ap-dung-che-do-ke-toan-doanh-nghiep-cho-doanh-nghiep-vua-va-nho-186-105084-article.html\" target=\"_blank\" rel=\"noopener\">LuatVietnam: Doanh nghiệp vừa và nhỏ có thể áp dụng chế độ kế toán doanh nghiệp từ 1/1/2026</a></li></ul>"
+  },
+  {
+   "slug": "co-lai-tren-so-nhung-thieu-tien-mat-tim-nguyen-nhan-o-dau",
+   "category": "Phân tích chuyên môn",
+   "cover": "coins",
+   "tags": [
+    "Dòng tiền",
+    "Quản trị tài chính",
+    "Doanh nghiệp nhỏ"
+   ],
+   "title": "Có lãi trên sổ nhưng thiếu tiền mặt: tìm nguyên nhân ở đâu",
+   "summary": "Lợi nhuận và tiền trong tài khoản trả lời hai câu hỏi khác nhau. Một ví dụ bằng số và bốn chỗ nên kiểm tra trước khi nghĩ đến vay thêm.",
+   "content": "<p>Báo cáo cho thấy tháng này có lãi, nhưng đến ngày trả lương tài khoản lại không đủ. Điều này không nhất thiết là sổ sách sai. Lợi nhuận ghi nhận khi bán hàng và phát sinh chi phí, còn tiền chỉ thay đổi khi thực sự thu hoặc trả.</p>\n<h2>Một ví dụ bằng số</h2>\n<p>Số liệu dưới đây chỉ để minh họa. Một xưởng bán được 1 tỷ đồng trong tháng, chi phí 800 triệu đồng, vậy lãi 200 triệu đồng. Tiền trong tài khoản lại giảm 300 triệu đồng:</p>\n<div class=\"asa-table\"><table><thead><tr><th scope=\"col\">Khoản mục</th><th scope=\"col\">Ảnh hưởng đến tiền (triệu đồng)</th></tr></thead><tbody><tr><td>Lãi trong tháng</td><td>+200</td></tr><tr><td>Khách hàng chưa thanh toán</td><td>−400</td></tr><tr><td>Chi phí đã ghi nhận nhưng chưa phải trả ngay</td><td>+50</td></tr><tr><td>Mua máy mới</td><td>−100</td></tr><tr><td>Trả nợ gốc ngân hàng</td><td>−50</td></tr><tr><td>Tiền thay đổi trong tháng</td><td>−300</td></tr></tbody></table></div>\n<p>Mua máy và trả nợ gốc không nằm trong chi phí của tháng nên không làm giảm lãi, nhưng tiền vẫn ra khỏi tài khoản. Để dễ theo dõi, ví dụ bỏ qua khấu hao và thuế.</p>\n<h2>Bốn chỗ nên kiểm tra</h2>\n<ul><li><strong>Công nợ phải thu. </strong>Khách nào quá hạn, quá bao lâu, ai đang phụ trách nhắc?</li><li><strong>Hàng tồn kho. </strong>Mặt hàng nào nằm lâu? Tiền đã trả cho nhà cung cấp nhưng chưa quay về.</li><li><strong>Mua sắm tài sản. </strong>Khoản đầu tư dài hạn có đang dùng tiền cần cho hoạt động hằng ngày?</li><li><strong>Lịch trả nợ và thuế. </strong>Các khoản này thường dồn vào vài ngày cố định và có thể biết trước.</li></ul>\n<h2>Bắt đầu bằng một bảng dự báo 13 tuần</h2>\n<p>Không cần phần mềm phức tạp. Một bảng tính ghi số tiền dự kiến thu và chi của từng tuần trong ba tháng tới đủ để thấy tuần nào có nguy cơ thiếu tiền. Cập nhật mỗi thứ Hai, so số thực tế với dự kiến và ghi lại lý do chênh lệch.</p>\n<h2>Xử lý theo thứ tự nào</h2>\n<ol><li>Thu các khoản quá hạn và gửi hóa đơn, chứng từ thanh toán sớm hơn.</li><li>Thống nhất lại thời hạn thanh toán với khách hàng và nhà cung cấp.</li><li>Giảm hàng tồn chậm bán trước khi nhập thêm.</li><li>Dùng vốn dài hạn cho tài sản dài hạn.</li><li>Sau các bước trên mới xem xét vay ngắn hạn, với số tiền và thời gian lấy từ bảng dự báo.</li></ol>\n<div class=\"asa-callout\"><p><strong>Câu hỏi nên hỏi kế toán mỗi tháng.</strong> Lãi tháng này đang nằm ở đâu: trong tài khoản, ở khách hàng, trong kho hay trong máy móc?</p></div>\n<p>Nếu báo cáo hiện tại chưa trả lời được câu hỏi này, bạn có thể <a href=\"/contact\">gửi yêu cầu tư vấn</a> để chúng tôi cùng xem lại cách lập báo cáo.</p>"
+  }
+ ]
+}

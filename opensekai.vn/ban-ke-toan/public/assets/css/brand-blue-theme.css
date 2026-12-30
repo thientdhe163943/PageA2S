@@ -1,0 +1,46 @@
+/* Shared UI palette drawn from the supplied Open Sekai logo. */
+:root{--brand-blue:#006236;--brand-cyan:#005d33;--brand-navy:#0b3b4c;--brand-blue-dark:#005730;--brand-blue-mid:#006236;--brand-accent:#006236;--brand-ink:#093342;--brand-muted:#537c8b;--brand-line:#e6f1ec;--surface-soft:#f7fbf9;--surface-light:#f3f9f6;--heading-gradient:linear-gradient(105deg,#006135,#006437 65%,#005d33);--focus-ring:#006236}
+body{accent-color:var(--brand-blue)}
+::selection{background:#dfeee6;color:#0b3b4c}
+body>.neural-header{border-color:#e8f3ee;box-shadow:0 3px 24px #0062360a}
+body .neural-header .header-topbar{background:linear-gradient(105deg,#00502c,#006236 65%,#005e33);color:#fff}
+body .neural-header .main-nav{color:#0b3b4c}
+body .neural-header .main-nav>a:hover,body .neural-header .main-nav>a[aria-current=page]{color:#006236}
+body .neural-header .main-nav>a:after{background:linear-gradient(90deg,#006236,#005d33)}
+body .neural-header .header-contact-button{background:linear-gradient(110deg,#006336,#006638 65%,#005a31);border-color:#ffffff45;box-shadow:0 4px 14px #00623620;color:#fff}
+body .neural-header .header-contact-button:hover{background:linear-gradient(110deg,#005630,#005e34 65%,#00522d)}
+body .neural-header .mobile-toggle{background:#f6faf8;border-color:#d9ebe2;color:#006236}
+body .neural-header .mega-menu{border-color:#e6f1ec}
+body .neural-header .mega-menu a:hover{background:#f5faf8;color:#006236}
+body.neural-site main{background:linear-gradient(180deg,#f8fbfa,#f3f9f6 35%,#f9fcfa 65%,#f3f9f6)}
+body .home-content .grad,body .home-news-heading h2{background:linear-gradient(100deg,#005e33,#006437 65%,#005d33);background-clip:text;-webkit-background-clip:text;color:transparent}
+body .home-content .section-title,body .core-team h2,body .core-team h3{color:#0b3b4c}
+body .home-content .section-title .grad{color:transparent}
+body .home-content .link-more,body .home-content .text-link,body .core-team h2 span,body .core-team-role,body .core-team-eyebrow{color:#006236}
+body .core-team-avatar{background:#eef6f2;color:#006236;box-shadow:inset 0 0 0 1px #d9eae2}
+body .core-team-member{border-color:#e2efe9}
+body.neural-site main>section.core-team{background:linear-gradient(120deg,#f8fbfa,#f3f8f6 65%,#fafdfc)}
+body .neural-copy h1,body .neural-copy h2{color:#0b3b4c}
+body .neural-copy h1 em,body .neural-copy h1 span{background-image:linear-gradient(100deg,#006638,#006437 70%,#005d33)}
+body.button-polish main :is(.button:not(.outline),.btn-primary),body .ai-insights .insight-button:not(.insight-button-outline),body .neural-actions a:first-child{background:linear-gradient(110deg,#006336,#006638 65%,#005b32);border-color:#006839;color:#fff;box-shadow:0 4px 13px #00623619}
+body.button-polish main :is(.button:not(.outline),.btn-primary):hover,body .ai-insights .insight-button:not(.insight-button-outline):hover{background:linear-gradient(110deg,#005730,#005d33 65%,#00542e);color:#fff}
+body.button-polish main :is(.button.outline,.btn-outline,.btn-ghost),body .ai-insights .insight-button-outline{background:#fff;color:#005e34;border-color:#cae2d6}
+body.button-polish main :is(.button.outline,.btn-outline,.btn-ghost):hover,body .ai-insights .insight-button-outline:hover{background:#f3f9f6;border-color:#8fc9b1;color:#00552f}
+body .ai-insights{--insight-ink:#093342;--insight-muted:#537c8b;--insight-blue:#006236;--insight-line:#e6f1ec}
+body .ai-insights :is(.insight-read,.insight-kicker),body .home-news-heading>a{color:#006236}
+body #features .feature-summary h3{color:#0b3b4c}
+body #features .feature-summary-list li:before{background:#006537}
+body .reference-page .page-hero,body.reference-page .page-hero{background:#f5f9f7}
+body.reference-page main :is(h1,h2,h3){color:#0b3b4c}
+body #page-main.live-about-original{--brand-blue:#006236;--brand-blue-dark:#005730;--brand-blue-mid:#006236;--brand-cyan:#005d33;--brand-accent:#006236;--brand-navy:#0b3b4c;--heading-gradient:linear-gradient(100deg,#006135,#005d33);--surface-soft:#f7fbf9;--surface-light:#f3f9f6}
+body #page-main.live-about-original .section-title{color:#005730}
+body footer.home-footer#site-contact,body footer.home-footer#contact{background:radial-gradient(65% 90% at 100% 0%,#0063365c,transparent 65%),linear-gradient(110deg,#0b3b4c,#00532e 65%,#005c32);border-top-color:#006839;color:#ebf5f0}
+body footer.home-footer :is(p,.home-footer-grid>div>a:not(.brand)){color:#d7eae1}
+body footer.home-footer .home-footer-bottom{border-color:#ffffff26;color:#c8e2d5}
+body footer.home-footer .home-footer-cta{color:#99ceb8!important}
+body footer.home-footer a:hover{color:#fff}
+body footer.home-footer .home-footer-locale{color:#bee0d2}
+body.button-polish .neural-header .header-contact-button,body.button-polish main .neural-hero .neural-actions .neural-primary{background:linear-gradient(110deg,#006336,#006638 65%,#005a31);border-color:#006839;color:#fff}
+body.button-polish .neural-header .header-contact-button:hover,body.button-polish main .neural-hero .neural-actions .neural-primary:hover{background:linear-gradient(110deg,#005630,#005e34 65%,#00522d)}
+body.button-polish main .neural-hero .neural-actions .neural-secondary{border-color:#add7c6;color:#005e34;background:#ffffffbd}
+@media(max-width:760px){body.button-polish .neural-header .header-contact-button{gap:7px;padding-inline:12px}body .neural-header .header-contact-button>span{display:grid;width:22px;height:22px;border:0;background:transparent}body .neural-header .header-contact-button>span svg{width:17px;height:17px}}

@@ -1,0 +1,44 @@
+/* OPEN SEKAI neural reference Hero: scoped, buildless and responsive. */
+.neural-hero{position:relative;isolation:isolate;overflow:hidden;background:#f5faf8;color:#072531;font-family:"Segoe UI",Arial,sans-serif}
+.neural-hero *{box-sizing:border-box}
+.neural-hero .neural-inner{width:min(1760px,89%);margin:auto;min-height:clamp(660px,calc(100svh - 64px),970px);display:flex;align-items:center;padding:60px 0 80px}
+.neural-hero .neural-copy{position:relative;z-index:2;width:40%;max-width:660px}
+.neural-hero .neural-brand{display:flex;gap:14px;align-items:center;margin:0 0 30px;font-size:clamp(16px,1.45vw,26px);font-weight:700;line-height:1.4;letter-spacing:.015em;color:#072531;animation:neural-ref-enter .7s both}
+.neural-hero .neural-brand:before{content:"";width:44px;height:3px;background:linear-gradient(90deg,#00552f,#00522d);flex:none}
+.neural-hero h1{font-size:clamp(48px,4.35vw,82px);font-weight:750;line-height:1.08;letter-spacing:-.035em;color:#072531;margin:0 0 28px;max-width:none;animation:neural-ref-enter .8s .08s both}
+.neural-hero h1>span{display:inline-block;background:linear-gradient(100deg,#00522d,#00552f);background-clip:text;-webkit-background-clip:text;color:transparent;padding-bottom:.1em;margin-bottom:-.1em}
+.neural-hero .neural-description{font-size:clamp(16px,1.35vw,23px);line-height:1.6;color:#486b77;margin:0 0 36px;max-width:590px;animation:neural-ref-enter .8s .16s both}
+.neural-hero .neural-actions{display:flex;gap:20px;flex-wrap:wrap;align-items:center;animation:neural-ref-enter .8s .24s both}
+.neural-hero .neural-actions a{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:14px 28px;min-height:54px;font-size:16px;line-height:1.3;font-weight:650;border-radius:999px;text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s}
+.neural-hero .neural-primary{color:white;background:linear-gradient(105deg,#00522d,#00552f);border:1px solid #00663855;box-shadow:0 6px 24px #0066381c}
+.neural-hero .neural-primary svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.neural-hero .neural-secondary{min-width:152px;border:1px solid #00522d;color:#072531;background:#f5faf81a}
+.neural-hero .neural-actions a:hover{transform:translateY(-2px);box-shadow:0 6px 24px #00663830}
+.neural-hero .neural-secondary:hover{background:#ffffff70}
+.neural-hero .neural-actions a:focus-visible{outline:2px solid #00733f;outline-offset:5px}
+.neural-hero .neural-art{position:absolute;inset:0;z-index:0;background:#f5faf8 url('/brand/neural-background-head-separated.svg') right center/cover no-repeat}
+.neural-hero .neural-app-icons{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.neural-hero .neural-ambient{position:absolute;z-index:1;left:55%;top:15%;width:30%;height:60%;pointer-events:none;background:radial-gradient(ellipse,#00522d0d,transparent 65%);mix-blend-mode:screen;animation:neural-ref-breathe 7s ease-in-out infinite}
+@keyframes neural-ref-enter{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes neural-ref-breathe{0%,100%{opacity:.3}50%{opacity:1}}
+@media(min-width:1700px){.neural-hero .neural-actions a{font-size:19px;min-height:60px;padding:15px 34px}.neural-hero .neural-description{margin-bottom:42px}.neural-hero .neural-brand{margin-bottom:36px}}
+@media(max-width:1280px){.neural-hero .neural-inner{min-height:650px;width:90%;padding:46px 0 60px}.neural-hero .neural-copy{width:43%}.neural-hero h1{font-size:clamp(41px,4.35vw,56px)}.neural-hero .neural-brand{font-size:17px;margin-bottom:24px}.neural-hero .neural-description{font-size:16px;line-height:1.65;margin-bottom:30px}.neural-hero .neural-actions{gap:14px}.neural-hero .neural-actions a{font-size:14px;min-height:48px;padding:12px 23px}.neural-hero .neural-secondary{min-width:130px}}
+@media(max-width:850px){.neural-hero .neural-inner{position:relative;z-index:1;width:90%;min-height:0;display:flex;flex-direction:column;align-items:stretch;padding:38px 0 0}.neural-hero .neural-copy{width:100%;max-width:600px}.neural-hero .neural-brand{font-size:17px}.neural-hero h1{font-size:clamp(42px,7.2vw,60px)}.neural-hero .neural-description{font-size:17px;max-width:540px}.neural-hero .neural-art{position:relative;inset:auto;width:111.12%;aspect-ratio:1.12;margin:12px -5.56% 0;background-size:auto 100%;background-position:right center;mask-image:linear-gradient(0deg,#000 88%,transparent);-webkit-mask-image:linear-gradient(0deg,#000 88%,transparent)}.neural-hero .neural-ambient{left:15%;top:auto;bottom:0;width:85%;height:40%}}
+@media(max-width:440px){.neural-hero .neural-brand{font-size:15px;margin-bottom:22px;gap:12px}.neural-hero .neural-brand:before{width:32px}.neural-hero h1{font-size:43px;line-height:1.09;margin-bottom:24px}.neural-hero .neural-description{font-size:15px;line-height:1.65;margin-bottom:26px}.neural-hero .neural-actions{gap:12px}.neural-hero .neural-actions a{font-size:13px;padding:12px 21px;min-height:46px}.neural-hero .neural-secondary{min-width:122px}.neural-hero .neural-primary svg{width:18px}}
+@media(prefers-reduced-motion:reduce){.neural-hero .neural-brand,.neural-hero h1,.neural-hero .neural-description,.neural-hero .neural-actions,.neural-hero .neural-ambient{animation:none}.neural-hero .neural-actions a{transition:none}}
+
+.neural-hero .neural-reference-data path{fill:none;stroke-width:1.5;stroke-linecap:round;stroke-dasharray:4 96;opacity:.5;animation:neural-reference-flow 8s linear infinite}.neural-hero .neural-reference-data path+path{animation-duration:11s;animation-delay:-4s}@keyframes neural-reference-flow{to{stroke-dashoffset:-100}}@media(prefers-reduced-motion:reduce){.neural-hero .neural-reference-data path{animation:none;opacity:0}}
+
+/* Original Vietnamese OpenSekai content fitted to the reference artwork. */
+.neural-hero .neural-brand{font-size:clamp(10px,.85vw,15px);letter-spacing:.07em}.neural-hero h1{font-size:clamp(36px,3.2vw,60px);line-height:1.18}.neural-hero .neural-description{font-size:clamp(15px,1.12vw,20px);line-height:1.7}.neural-hero .neural-note{display:flex;align-items:center;gap:8px;margin:24px 0 0;font-size:11px;line-height:1.6;color:#486b77}.neural-hero .neural-note>span{width:5px;height:5px;flex:none;background:#006839;border-radius:50%}.neural-hero .reference-cta-arrow{font-size:22px;line-height:1}@media(max-width:850px){.neural-hero h1{font-size:clamp(34px,5.6vw,48px)}.neural-hero .neural-description{font-size:16px}.neural-hero .neural-brand{font-size:11px}}@media(max-width:440px){.neural-hero h1{font-size:34px}.neural-hero .neural-description{font-size:14px}.neural-hero .neural-brand{font-size:9px;gap:8px}.neural-hero .neural-brand:before{width:23px}.neural-hero .neural-actions{gap:12px}.neural-hero .neural-actions a{font-size:12px;padding:12px 20px;min-height:46px}.neural-hero .neural-secondary{min-width:0}.neural-hero .neural-note{font-size:10px}}
+
+/* Keep the complete artwork and all device overlays visible on wide windows. */
+@media(min-width:851px){.neural-hero .neural-art{background-size:contain;background-position:right center}}
+
+@media(min-width:851px){.neural-hero .neural-art:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#f5faf8 0,#f5faf8 var(--neural-image-left,0px),transparent calc(var(--neural-image-left,0px) + 180px))}}
+
+/* Independent supplied PNG, aligned to the original 1670 x 941 artwork. */
+.neural-hero .neural-head-layer{pointer-events:none}
+.neural-hero .neural-head-image{display:block;width:100%;height:100%;object-fit:contain;background:transparent;border:0;border-radius:0;box-shadow:none}
+
+.neural-hero .brain-signal-layer{z-index:1}

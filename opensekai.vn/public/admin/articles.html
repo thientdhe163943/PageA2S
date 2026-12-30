@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Quản trị tin tức | Asia Accounting Service</title>
+  <link rel="stylesheet" href="/brand/reference/fonts.css">
+  <link rel="stylesheet" href="/admin/articles/admin.css">
+  <script defer src="/admin/articles/admin.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <h1><span class="brand-mark" aria-hidden="true">S</span><span class="brand">Asia Accounting Service</span><span class="topbar-section">Quản trị tin tức</span></h1>
+      <div class="topbar-actions">
+        <a href="/" target="_blank" rel="noopener">Xem website <span aria-hidden="true">↗</span></a>
+        <button id="logout" type="button" hidden>Đăng xuất</button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div id="main-feedback">
+      <div id="feedback">
+        <p id="status" class="notice" role="status">Đang kiểm tra phiên đăng nhập…</p>
+        <p id="error" class="notice error" role="alert"></p>
+      </div>
+    </div>
+    <section id="login-panel" class="login" aria-labelledby="login-heading" hidden>
+      <h2 id="login-heading">Đăng nhập</h2>
+      <p class="login-intro">Đăng nhập để soạn và đăng tin trên Asia Accounting Service.</p>
+      <form id="login-form" method="post">
+        <label for="username">Tài khoản quản trị</label>
+        <input id="username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="128" required>
+        <label for="password">Mật khẩu quản trị</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <button class="primary" type="submit">Đăng nhập</button>
+      </form>
+    </section>
+    <div id="workspace" class="workspace" hidden>
+      <section id="articles-panel" class="articles-panel" aria-labelledby="list-heading">
+        <div class="articles-heading">
+          <h2 id="list-heading">Bài viết</h2>
+          <button id="new-article" class="primary" type="button">Tạo bài mới</button>
+        </div>
+        <div class="article-search" role="search">
+          <label class="visually-hidden" for="article-search">Tìm theo tiêu đề</label>
+          <input id="article-search" type="search" placeholder="Tìm theo tiêu đề…" autocomplete="off" aria-controls="article-list">
+          <p id="search-count" role="status"></p>
+        </div>
+        <div class="article-directory">
+          <div id="list-columns" class="article-row list-columns" aria-hidden="true" hidden>
+            <span>Tiêu đề</span><span>Trạng thái</span><span>Ngày đăng</span><span>Thao tác</span>
+          </div>
+          <p id="empty-list" hidden>Chưa có bài viết. Chọn “Tạo bài mới” để bắt đầu.</p>
+          <p id="no-results" hidden>Không tìm thấy bài viết phù hợp.</p>
+          <ul id="article-list" class="article-list"></ul>
+        </div>
+      </section>
+      <section id="editor" class="editor" aria-labelledby="editor-heading" hidden>
+        <button id="back-to-list" class="back-to-list" type="button">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 12H5m7-7-7 7 7 7"/></svg>
+          Tất cả bài viết
+        </button>
+        <h2 id="editor-heading" tabindex="-1">Bài mới</h2>
+        <form id="article-form">
+          <fieldset id="editor-fields">
+            <div class="publish-bar">
+              <div class="publish-row">
+                <div class="publish-state"><strong id="article-state"></strong><span id="unsaved-note" hidden>Chưa lưu thay đổi</span></div>
+                <div class="publish-actions" role="group" aria-label="Thao tác bài viết">
+                  <button id="save-draft" type="submit" value="draft" formnovalidate>Lưu nháp</button>
+                  <button id="preview-toggle" type="button" aria-expanded="false" aria-controls="article-preview">Xem trước</button>
+                  <button id="publish" class="primary" type="submit" value="publish">Đăng bài</button>
+                </div>
+              </div>
+              <div id="editor-feedback"></div>
+            </div>
+            <div class="editor-layout">
+              <div class="writing-area">
+                <div id="writing-canvas">
+                  <label class="visually-hidden" for="title">Tiêu đề</label>
+                  <textarea id="title" name="title" class="article-title" rows="2" maxlength="200" placeholder="Nhập tiêu đề bài viết…" required></textarea>
+                  <div id="editor-tools">
+                    <div class="classic-chrome">
+                      <div class="classic-top">
+                        <button id="insert-media" class="media-button" type="button" aria-haspopup="dialog" aria-controls="media-dialog">
+                          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1"/><circle cx="8.5" cy="9" r="1.5"/><path d="m4 18 5-5 3 3 4-6 4 5"/></svg>
+                          Thêm ảnh
+                        </button>
+                        <small class="paste-hint">Dán ảnh bằng Ctrl/Cmd + V hoặc kéo thả</small>
+                        <div class="classic-tabs" role="group" aria-label="Chế độ soạn thảo">
+                          <button id="classic-visual-tab" type="button" aria-pressed="true" aria-controls="classic-editor">Trực quan</button>
+                          <button id="classic-source-tab" type="button" aria-pressed="false" aria-controls="classic-source">Mã</button>
+                        </div>
+                      </div>
+                      <div id="classic-toolbar" role="group" aria-label="Định dạng nội dung">
+                        <select id="classic-format" aria-label="Kiểu đoạn văn">
+                          <option value="p">Đoạn văn</option>
+                          <option value="h2">Tiêu đề 2</option>
+                          <option value="h3">Tiêu đề 3</option>
+                          <option value="blockquote">Trích dẫn</option>
+                        </select>
+                        <span class="toolbar-set">
+                          <button type="button" data-edit-command="bold" aria-label="In đậm" aria-pressed="false" title="In đậm"><strong aria-hidden="true">B</strong></button>
+                          <button type="button" data-edit-command="italic" aria-label="In nghiêng" aria-pressed="false" title="In nghiêng"><em aria-hidden="true">I</em></button>
+                          <button type="button" data-edit-command="insertUnorderedList" aria-label="Danh sách dấu đầu dòng" aria-pressed="false" title="Danh sách dấu đầu dòng">
+                            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M4 6h.1M4 12h.1M4 18h.1"/></svg>
+                          </button>
+                          <button type="button" data-edit-command="insertDashList" aria-label="Danh sách gạch ngang" aria-pressed="false" title="Danh sách gạch ngang">
+                            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h3m-3 6h3m-3 6h3m4-12h11m-11 6h11m-11 6h11"/></svg>
+                          </button>
+                          <button type="button" data-edit-command="insertOrderedList" aria-label="Danh sách đánh số" aria-pressed="false" title="Danh sách đánh số">
+                            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 6h11m-11 6h11m-11 6h11M3 5l2-1v5M3 13c0-2 4-2 4 0 0 1-4 3-4 4h4"/></svg>
+                          </button>
+                        </span>
+                        <span class="toolbar-set">
+                          <button type="button" data-edit-command="createLink" aria-label="Thêm hoặc sửa liên kết" title="Thêm hoặc sửa liên kết" aria-haspopup="dialog" aria-controls="link-dialog">
+                            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m10 7 3-3a4 4 0 0 1 6 6l-3 3M14 17l-3 3a4 4 0 0 1-6-6l3-3m1 4 6-6"/></svg>
+                          </button>
+                          <button type="button" data-edit-command="unlink" aria-label="Gỡ liên kết" title="Gỡ liên kết">
+                            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m13 9 3-3a3 3 0 0 1 4 4l-3 3M11 15l-3 3a3 3 0 0 1-4-4l3-3M3 3l18 18"/></svg>
+                          </button>
+                        </span>
+                        <span class="toolbar-set">
+                          <button type="button" data-edit-command="undo" aria-label="Hoàn tác" title="Hoàn tác">
+                            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m8 4-5 5 5 5M3 9h11a5 5 0 0 1 0 10h-3"/></svg>
+                          </button>
+                          <button type="button" data-edit-command="redo" aria-label="Làm lại" title="Làm lại">
+                            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m16 4 5 5-5 5m5-5H10a5 5 0 0 0 0 10h3"/></svg>
+                          </button>
+                        </span>
+                      </div>
+                      <p id="editor-upload-status" class="upload-status" role="status"></p>
+                    </div>
+                    <div id="classic-editor" class="classic-editor" role="textbox" contenteditable="true" lang="vi" spellcheck="false" aria-multiline="true" aria-label="Nội dung bài viết" aria-describedby="editor-upload-status"></div>
+                    <textarea id="classic-source" class="classic-source" aria-label="Mã nội dung bài viết" spellcheck="false" hidden></textarea>
+                    <div class="classic-footer">
+                      <output id="classic-word-count" aria-live="off">Số từ: 0</output>
+                    </div>
+                  </div>
+                </div>
+                <article id="article-preview" class="article-preview" tabindex="-1" aria-label="Bản xem trước bài viết" hidden></article>
+              </div>
+              <aside id="article-settings" class="article-settings" aria-label="Cài đặt bài viết">
+                <section class="settings-card" aria-labelledby="cover-heading">
+                  <div class="settings-heading">
+                    <h3 id="cover-heading">Ảnh bìa</h3>
+                    <button id="remove-cover" class="remove-cover" type="button" hidden>Xóa ảnh bìa</button>
+                  </div>
+                  <input id="cover" name="cover" type="hidden">
+                  <input id="cover-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+                  <img id="cover-preview" class="cover-preview" alt="" hidden>
+                  <button id="upload-cover" class="upload-cover" type="button" aria-describedby="cover-upload-status">Tải ảnh bìa</button>
+                  <div id="cover-visibility" hidden>
+                    <label class="cover-checkbox"><input id="hide-cover" type="checkbox" name="hideCover" aria-describedby="cover-visibility-help"> Ẩn ảnh bìa trong bài</label>
+                    <small id="cover-visibility-help">Ảnh vẫn hiện trong danh sách tin tức và khi chia sẻ.</small>
+                  </div>
+                  <p id="cover-upload-status" class="upload-status" role="status"></p>
+                </section>
+                <section class="settings-card" aria-labelledby="properties-heading">
+                  <div class="settings-heading">
+                    <h3 id="properties-heading">Thông tin bài viết</h3>
+                    <a id="public-link" hidden>Xem bài đã đăng</a>
+                  </div>
+                  <div class="settings-fields">
+                    <div>
+                      <label for="date">Ngày đăng</label>
+                      <input id="date" name="date" type="date" required>
+                    </div>
+                    <div>
+                      <label for="category">Chuyên mục</label>
+                      <input id="category" name="category" list="categories" required><datalist id="categories"></datalist>
+                    </div>
+                  </div>
+                  <label for="excerpt">Mô tả ngắn</label>
+                  <textarea id="excerpt" class="excerpt" name="excerpt" rows="3" aria-describedby="excerpt-help" required></textarea>
+                  <small id="excerpt-help">Tối đa 180 ký tự khi đăng.</small>
+                  <details class="settings-extra">
+                    <summary>Tùy chọn thêm</summary>
+                    <label for="tags">Thẻ (cách nhau bằng dấu phẩy)</label>
+                    <input id="tags" name="tags">
+                    <label for="alt">Mô tả ảnh bìa</label>
+                    <input id="alt" name="alt" placeholder="Dùng mô tả mặc định nếu để trống">
+                  </details>
+                </section>
+              </aside>
+            </div>
+          </fieldset>
+        </form>
+      </section>
+    </div>
+  </main>
+  <dialog id="media-dialog" aria-labelledby="media-heading">
+    <form id="media-form" method="dialog">
+      <h2 id="media-heading">Thêm ảnh</h2>
+      <label for="media-file">Tải ảnh từ máy</label>
+      <input id="media-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" aria-describedby="media-file-help">
+      <small id="media-file-help">PNG, JPG, WebP hoặc GIF (khung hình đầu tiên).</small>
+      <p id="media-upload-status" class="upload-status" role="status"></p>
+      <label for="media-choice">Hoặc chọn ảnh trong thư viện</label>
+      <select id="media-choice" autofocus></select>
+      <label for="media-alt">Mô tả ảnh</label>
+      <input id="media-alt" aria-describedby="media-alt-help">
+      <small id="media-alt-help">Để trống để dùng mô tả mặc định.</small>
+      <label for="media-width">Chiều rộng (%)</label>
+      <input id="media-width" type="number" min="10" max="100" step="5" placeholder="Tự động" aria-describedby="media-width-help">
+      <small id="media-width-help">Để trống để dùng kích thước gốc; 100% là hết chiều rộng cột bài.</small>
+      <div class="dialog-actions">
+        <button id="media-remove" type="button" hidden>Xóa ảnh</button>
+        <button id="media-cancel" type="button">Hủy</button>
+        <button id="media-submit" class="primary" type="submit">Chèn ảnh</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="link-dialog" aria-labelledby="link-heading">
+    <form id="link-form" method="dialog">
+      <h2 id="link-heading">Liên kết</h2>
+      <label for="classic-link-url">Địa chỉ liên kết</label>
+      <input id="classic-link-url" type="text" inputmode="url" autocapitalize="none" spellcheck="false" maxlength="2048" aria-describedby="link-help link-error" required autofocus>
+      <small id="link-help">Dùng địa chỉ http(s), đường dẫn bắt đầu bằng / hoặc liên kết bắt đầu bằng #.</small>
+      <p id="link-error" class="link-error" role="alert"></p>
+      <div class="dialog-actions">
+        <button id="link-cancel" type="button">Hủy</button>
+        <button class="primary" type="submit">Áp dụng</button>
+      </div>
+    </form>
+  </dialog>
+
+</body>
+</html>

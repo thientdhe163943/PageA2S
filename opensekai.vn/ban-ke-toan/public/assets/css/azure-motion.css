@@ -1,0 +1,51 @@
+/* Azure-style Fluent motion. Layout and content remain usable without JavaScript. */
+:root{--az-motion-fast:200ms;--az-motion-medium:350ms;--az-motion-slow:600ms;--az-ease:cubic-bezier(.19,1,.22,1)}
+.button{transition:background-color var(--az-motion-fast) ease,border-color var(--az-motion-fast) ease,color var(--az-motion-fast) ease,box-shadow var(--az-motion-fast) ease;transform:none}
+.button:hover{transform:none;box-shadow:0 2px 5px #0725301f}
+.arrow,.button>span:last-child,.accordion summary span{transition:transform var(--az-motion-slow) var(--az-ease),background-color var(--az-motion-fast) ease}
+.text-link:hover .arrow,.text-link:focus-visible .arrow,.button:hover>span:last-child{transform:translateX(4px)}
+.text-link:hover .arrow{background:#0b3b4c}
+.main-nav a{position:relative;padding:5px 0}
+.main-nav a:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform var(--az-motion-fast) ease}
+.main-nav a:hover:after,.main-nav a:focus-visible:after{transform:scaleX(1)}
+.product-card,.contact-grid article,.steps article{transition:box-shadow var(--az-motion-medium) ease,border-color var(--az-motion-medium) ease,transform var(--az-motion-medium) var(--az-ease)}
+.product-card:hover,.product-card:focus-within{transform:translateY(-4px);border-color:#b1d9c8;box-shadow:0 12px 28px #0a35451c}
+.contact-grid article:hover,.contact-grid article:focus-within{border-color:#b4dbcb;box-shadow:0 8px 24px #0a354514}
+.steps article:hover{border-color:#bfe0d2;box-shadow:0 5px 18px #0a354510}
+.card-image{overflow:hidden}
+.card-image img{transition:transform var(--az-motion-slow) var(--az-ease);transform-origin:center}
+@media(hover:hover) and (pointer:fine){.card-image:hover img,.card-image:focus-visible img{transform:scale(1.025)}}
+.tabs button{transition:background-color var(--az-motion-fast) ease,color var(--az-motion-fast) ease,box-shadow var(--az-motion-fast) ease}
+.tabs button:hover{background:#d0e5db;box-shadow:inset 0 0 0 1px #8ec8b0}
+.tabs button[aria-selected=true]:hover{background:#0b3b4c}
+.section-nav a:not(.button){transition:color var(--az-motion-fast) ease}
+.section-nav a:not(.button):hover{color:#00552f}
+.section-nav a.active:after{animation:az-underline 350ms var(--az-ease) both;transform-origin:left}
+.accordion summary{transition:color var(--az-motion-fast) ease}
+.accordion summary:hover{color:#00552f}
+@supports(interpolate-size:allow-keywords){
+ .accordion details{interpolate-size:allow-keywords}
+ .accordion details::details-content{height:0;overflow:clip;opacity:0;transition:height 350ms ease,opacity 200ms ease,content-visibility 350ms allow-discrete}
+ .accordion details[open]::details-content{height:auto;opacity:1}
+}
+dialog[open]{animation:az-dialog 250ms var(--az-ease) both}
+dialog[open]::backdrop{animation:az-backdrop 200ms ease both}
+.main-nav.open{animation:az-menu 200ms ease both}
+@keyframes az-underline{from{transform:scaleX(.25);opacity:.35}to{transform:scaleX(1);opacity:1}}
+@keyframes az-dialog{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes az-backdrop{from{opacity:0}to{opacity:1}}
+@keyframes az-menu{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after,*::backdrop{animation:none!important;transition:none!important;scroll-behavior:auto!important}.product-card:hover,.text-link:hover .arrow,.button:hover>span:last-child,.card-image:hover img{transform:none}}
+
+/* Motion measured with Playwright on the Azure reference page. */
+.hero-copy{animation:azure-first-load 1200ms ease-in-out both}
+.azure-heading-block{min-width:0}.azure-heading-block .section-intro{margin-bottom:36px}
+.contact .azure-heading-block>.eyebrow{text-align:center}
+[data-azure-state="pending"]{opacity:0}
+.azure-nav-stuck{box-shadow:0 4px 16px #0829351a}
+@keyframes azure-first-load{from{opacity:0;transform:translateY(100px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.hero-copy{animation:none!important}[data-azure-state="pending"]{opacity:1!important}}
+
+/* Responsive QA: reserve space for the rotating accordion icon. */
+.accordion summary{display:grid;grid-template-columns:minmax(0,1fr) 24px;align-items:center;gap:14px;padding-right:8px;overflow-wrap:break-word}
+.accordion summary>span{display:grid;place-items:center;width:24px;height:24px;line-height:1;font-size:20px;justify-self:end}

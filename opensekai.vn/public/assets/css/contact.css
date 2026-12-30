@@ -1,0 +1,48 @@
+/* Contact: keep the form first, with a direct-email option alongside it. */
+.contact-main{--contact-text:var(--os-text);--contact-link:var(--az-blue-hover);--contact-line:var(--az-line);color:var(--contact-text);padding-bottom:clamp(44px,6vw,84px)}
+.contact-main [hidden]{display:none!important}
+html body .contact-main :is(h1,h2){font-family:"Exo 2",var(--az-font);color:var(--os-ink);font-weight:600;letter-spacing:-.02em}
+.contact-intro{padding-block:20px clamp(24px,3.7vw,48px);border-bottom:1px solid var(--contact-line)}
+.contact-intro .crumb{display:flex;align-items:center;flex-wrap:wrap;gap:0 8px;color:var(--az-muted)}
+.contact-intro h1{margin:0;font-size:clamp(34px,4.3vw,64px);line-height:1.1;text-wrap:balance}
+html body .contact-intro h1 span{font:inherit;color:var(--os-accent)!important}
+.contact-intro p{max-width:64ch;margin:14px 0 0;font-size:17px;line-height:1.6}
+.contact-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(270px,1fr);gap:clamp(24px,6vw,84px);align-items:start;padding-top:clamp(24px,3.5vw,44px)}
+.contact-main #tu-van{scroll-margin-top:0;min-width:0}
+.contact-main h2{margin:0 0 12px;font-size:clamp(23px,2.25vw,32px);line-height:1.2}
+.contact-main p{line-height:1.6}
+.contact-main a:not(.button){color:var(--contact-link);text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
+.contact-main a:not(.button):hover{text-decoration-thickness:2px}
+.contact-main :is(a,button,input,select,textarea,[tabindex]):focus-visible{outline:2px solid var(--contact-link);outline-offset:3px}
+.contact-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+.contact-field{display:grid;gap:6px;align-content:start;min-width:0}
+.contact-field-wide{grid-column:1/-1}
+.contact-main label{font-size:15px;font-weight:600;line-height:1.4;color:var(--os-ink);margin:0}
+.contact-main .contact-optional{font-size:14px;font-weight:400;color:var(--az-muted)}
+html body #page-main.contact-main .contact-field :is(input,select,textarea){width:100%;min-width:0;min-height:46px;margin:0;padding:10px 12px;outline-offset:3px;color:var(--os-ink);font-size:16px;line-height:1.5}
+html body #page-main.contact-main .contact-field :is(input,select,textarea):focus-visible{outline:2px solid var(--contact-link);outline-offset:3px}
+.contact-main textarea{display:block;resize:vertical}
+.contact-main .contact-note{margin:0;color:var(--az-muted);font-size:14px}
+.contact-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin:16px 0 10px}
+html body.page--contact #page-main .contact-actions .contact-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 14px;border-radius:8px!important;background:var(--contact-link)!important;color:#fff!important}
+html body.page--contact #page-main .contact-actions .contact-primary:hover{background:var(--az-blue-press)!important}
+.contact-secondary{min-height:44px;padding:8px 14px;border:1px solid #8297aa;border-radius:8px;background:#fff;color:var(--contact-link);font-size:15px;font-weight:600}
+.contact-secondary:hover{background:#f2f8f5}
+.contact-sidebar{display:grid;gap:28px;min-width:0}
+.contact-details,.contact-draft{border:1px solid var(--contact-line);border-radius:12px;padding:clamp(16px,2vw,24px);background:#f5f9f7}
+.contact-details h2,.contact-next h2{font-size:clamp(22px,1.8vw,27px)}
+.contact-details a{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:clamp(16px,1.5vw,20px);font-weight:650}
+.contact-details svg{flex:none}
+.contact-details dl{display:grid;gap:12px;margin:12px 0 0}
+.contact-details dl div{display:grid;gap:2px}
+.contact-details dt{font-weight:650;color:var(--os-ink)}
+.contact-details dd{margin:0;color:var(--contact-text);font-size:15px;line-height:1.6}
+.contact-next ol{display:grid;gap:12px;margin:12px 0 16px;padding-inline-start:22px;font-size:15px;line-height:1.6}
+.contact-next li::marker{color:var(--contact-link);font-weight:650}
+.contact-next>a{display:inline-flex;min-height:44px;align-items:center;gap:8px}
+.contact-draft{margin-top:22px}
+.contact-draft p{margin:0 0 12px}
+.contact-draft .contact-field textarea{min-height:132px}
+.contact-draft #contact-copy-status:empty{margin:0}
+@media(max-width:850px){.contact-layout{grid-template-columns:minmax(0,1fr)}.contact-sidebar{gap:24px}}
+@media(max-width:540px){.contact-intro p{font-size:16px}.contact-fields{grid-template-columns:minmax(0,1fr);gap:14px}.contact-layout{padding-top:24px}}
